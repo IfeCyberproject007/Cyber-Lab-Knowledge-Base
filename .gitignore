@@ -1,0 +1,67 @@
+# ============================================================
+# Cyber-Lab-Knowledge-Base
+# Files that should never be committed to the repository
+# ============================================================
+
+# Credentials and secrets
+*.key
+*.pem
+*.pfx
+*.p12
+*.ppk
+*.kdbx
+*.ovpn
+*.env
+.env
+.env.*
+
+# Certificates
+*.cer
+*.crt
+
+# Configuration files that may contain secrets
+secrets.*
+credentials.*
+credentials/
+secrets/
+
+# PowerShell / script temporary files
+*.tmp
+*.temp
+*.log
+*.bak
+
+# Windows files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS files
+.DS_Store
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python cache (if scripts are added later)
+__pycache__/
+*.pyc
+
+# Local exports / backups
+backup/
+backups/
+exports/
+*.zip
+*.7z
+
+# Azure / Terraform local state if added later
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Private local working files
+private/
+local/

@@ -1,0 +1,29 @@
+// ============================================================
+// Failed Logon Investigation
+// ============================================================
+// Purpose:
+// Identify failed authentication attempts recorded by
+// Microsoft Defender for Endpoint.
+//
+// Useful for:
+// - Brute-force investigation
+// - Account investigation
+// - Remote logon analysis
+// - Authentication monitoring
+//
+// Adjust the time range and threshold as required.
+// ============================================================
+
+DeviceLogonEvents
+| where Timestamp > ago(1d)
+| where ActionType == "LogonFailed"
+| project
+    Timestamp,
+    DeviceName,
+    AccountName,
+    AccountDomain,
+    LogonType,
+    RemoteIP,
+    RemoteDeviceName,
+    InitiatingProcessFileName
+| order by Timestamp desc

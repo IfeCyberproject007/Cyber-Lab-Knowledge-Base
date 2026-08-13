@@ -1,0 +1,44 @@
+// ============================================================
+// Suspicious PowerShell Investigation
+// ============================================================
+// Purpose:
+// Identify PowerShell executions containing command-line
+// characteristics commonly associated with suspicious activity.
+//
+// This query also excludes known Azure Arc gc_worker.exe
+// activity that was validated as legitimate in the lab.
+//
+// Important:
+// These indicators are not automatically malicious.
+// Results should be investigated and correlated with other
+// endpoint and network telemetry.
+// ============================================================
+
+DeviceProcessEvents
+| where Timestamp > ago(1d)
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+
+// Known legitimate Azure Arc activity excluded to reduce noise
+| where InitiatingProcessFileName !~ "gc_worker.exe"
+
+| where ProcessCommandLine has_any (
+    "-EncodedCommand",
+    "-ExecutionPolicy Bypass",
+    "-WindowStyle Hidden",
+    "DownloadString",
+    "Invoke-WebRequest",
+    "IEX",
+    "FromBase64String"
+)
+
+| project
+    Timestamp,
+    DeviceName,
+    AccountName,
+    FileName,
+    ProcessCommandLine,
+    InitiatingProcessFileName,
+    InitiatingProcessFolderPath,
+    SHA256
+
+| order by Timestamp desc

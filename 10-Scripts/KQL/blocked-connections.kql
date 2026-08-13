@@ -1,0 +1,54 @@
+// ============================================================
+// Excessive Blocked Firewall Connections - pfSense
+// ============================================================
+// Purpose:
+// Identify source IP addresses generating a high volume of
+// blocked connections on the pfSense firewall.
+//
+// Data Source:
+// pfSense firewall logs forwarded through rsyslog and ingested
+// into Microsoft Sentinel using Azure Monitor Agent.
+//
+// Useful for:
+// - Firewall monitoring
+// - Network scanning investigation
+// - Repeated blocked connection analysis
+// - Detection engineering
+// - Identifying noisy or misconfigured hosts
+//
+// Note:
+// The threshold should be tuned to the normal traffic baseline
+// of the environment.
+// ============================================================
+
+Syslog
+| where TimeGenerated > ago(1d)
+| where ProcessName == "filterlog"
+| where SyslogMessage contains ",block,"
+
+// Split the pfSense filterlog message into individual fields
+| extend Fields = split(SyslogMessage, ",")
+
+// Extract source IP from the pfSense log structure
+| extend SourceIP = tostring(Fields[18])
+
+// Remove empty or invalid results
+| where isnotempty(SourceIP)
+
+// Exclude known legitimate/noisy infrastructure where validated
+| where SourceIP !in (
+    "192.168.0.1",
+    "10.1.30.103"
+)
+
+// Count blocked connections by source IP
+| summarize
+    BlockedConnections = count(),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated)
+    by SourceIP
+
+// Detection threshold
+| where BlockedConnections > 150
+
+| order by BlockedConnections desc
