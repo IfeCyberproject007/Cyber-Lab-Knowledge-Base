@@ -1,4 +1,4 @@
-\# Linux Firewall – firewalld
+\# Linux Firewall – firewall
 
 
 
@@ -30,7 +30,7 @@ It provides a structured way to control network traffic using:
 
 
 
-In the lab, `firewalld` is particularly important on the RHEL Syslog server receiving firewall logs from pfSense before forwarding telemetry through Azure Monitor Agent to Microsoft Sentinel.
+In the lab, `firewall` is particularly important on the RHEL Syslog server receiving firewall logs from pfSense before forwarding telemetry through Azure Monitor Agent to Microsoft Sentinel.
 
 
 
