@@ -24,95 +24,95 @@ In my cyber lab, Microsoft Sentinel provides centralised security monitoring acr
 
 ```text
 
-&#x20;                   CYBER LAB
+                    CYBER LAB
 
-&#x20;                       |
+                        |
 
-&#x20;       +---------------+---------------+
+        +---------------+---------------+
 
-&#x20;       |                               |
+        |                               |
 
-&#x20;Windows / Endpoints              Network Devices
+ Windows / Endpoints              Network Devices
 
-&#x20;       |                         pfSense / Cisco
+        |                         pfSense / Cisco
 
-&#x20;       |                               |
+        |                               |
 
-&#x20;       |                          Syslog / CEF
+        |                          Syslog / CEF
 
-&#x20;       |                               |
+        |                               |
 
-&#x20;       |                               v
+        |                               v
 
-&#x20;       |                     RHEL Syslog Collector
+        |                     RHEL Syslog Collector
 
-&#x20;       |                               |
+        |                               |
 
-&#x20;       |                         Azure Arc
+        |                         Azure Arc
 
-&#x20;       |                               |
+        |                               |
 
-&#x20;       |                              AMA
+        |                              AMA
 
-&#x20;       |                               |
+        |                               |
 
-&#x20;       +---------------+---------------+
+        +---------------+---------------+
 
-&#x20;                       |
+                        |
 
-&#x20;                       v
+                        v
 
-&#x20;             Data Collection Rules
+              Data Collection Rules
 
-&#x20;                       |
+                        |
 
-&#x20;                       v
+                        v
 
-&#x20;             Log Analytics Workspace
+              Log Analytics Workspace
 
-&#x20;                       |
+                        |
 
-&#x20;                       v
+                        v
 
-&#x20;               Microsoft Sentinel
+                Microsoft Sentinel
 
-&#x20;                       |
+                        |
 
-&#x20;         +-------------+-------------+
+          +-------------+-------------+
 
-&#x20;         |                           |
+          |                           |
 
-&#x20;    Analytics Rules              Hunting
+     Analytics Rules              Hunting
 
-&#x20;         |
+          |
 
-&#x20;         v
+          v
 
-&#x20;       Alerts
+        Alerts
 
-&#x20;         |
+          |
 
-&#x20;         v
+          v
 
-&#x20;      Incidents
+       Incidents
 
-&#x20;         |
+          |
 
-&#x20;         v
+          v
 
-&#x20;   Automation Rules
+    Automation Rules
 
-&#x20;         |
+          |
 
-&#x20;         v
+          v
 
-&#x20;  Logic Apps / Playbooks
+   Logic Apps / Playbooks
 
-&#x20;         |
+          |
 
-&#x20;         v
+          v
 
-&#x20;Email / Response Actions
+ Email / Response Actions
 
 ```
 
@@ -244,37 +244,37 @@ In the lab, Syslog/CEF collection is particularly important for network security
 
 pfSense / Cisco
 
-&#x20;     |
+      |
 
-&#x20;     | Syslog
+      | Syslog
 
-&#x20;     v
+      v
 
 RHEL Collector
 
-&#x20;     |
+      |
 
-&#x20;     | rsyslog
+      | rsyslog
 
-&#x20;     v
+      v
 
 Azure Monitor Agent
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Data Collection Rule
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Log Analytics
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Microsoft Sentinel
 
@@ -346,13 +346,13 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress
+    IpAddress
 
 | order by TimeGenerated desc
 
@@ -424,27 +424,27 @@ Basic workflow:
 
 Security Logs
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 KQL Query
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 Analytics Rule
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 Alert
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 Incident
 
@@ -496,7 +496,7 @@ SecurityEvent
 
 | summarize FailedAttempts=count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | where FailedAttempts > 5
 
@@ -552,7 +552,7 @@ The objective is:
 
 Useful Signal
 
-&#x20;    >
+     >
 
 Unnecessary Noise
 
@@ -580,11 +580,11 @@ Related alerts can then form a Sentinel incident.
 
 Detection
 
-&#x20;  ↓
+   ↓
 
 Alert
 
-&#x20;  ↓
+   ↓
 
 Incident
 
@@ -690,27 +690,27 @@ Example:
 
 Incident Created
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Automation Rule
 
-&#x20;     |
+      |
 
-&#x20;     +--> Change Severity
+      +--> Change Severity
 
-&#x20;     |
+      |
 
-&#x20;     +--> Assign Owner
+      +--> Assign Owner
 
-&#x20;     |
+      |
 
-&#x20;     +--> Add Tag
+      +--> Add Tag
 
-&#x20;     |
+      |
 
-&#x20;     +--> Run Playbook
+      +--> Run Playbook
 
 ```
 
@@ -736,27 +736,27 @@ Example workflow:
 
 Sentinel Incident
 
-&#x20;      |
+       |
 
-&#x20;      v
+       v
 
 Automation Rule
 
-&#x20;      |
+       |
 
-&#x20;      v
+       v
 
 Playbook
 
-&#x20;      |
+       |
 
-&#x20;      v
+       v
 
 Logic App
 
-&#x20;      |
+       |
 
-&#x20;      v
+       v
 
 Email Notification
 
@@ -826,33 +826,33 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessAccountName,
+    InitiatingProcessAccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -874,35 +874,35 @@ Queries should be tuned to the environment because legitimate administrative too
 
 Alert
 
-&#x20; ↓
+  ↓
 
 Validate
 
-&#x20; ↓
+  ↓
 
 Investigate
 
-&#x20; ↓
+  ↓
 
 Determine Scope
 
-&#x20; ↓
+  ↓
 
 Contain
 
-&#x20; ↓
+  ↓
 
 Remediate
 
-&#x20; ↓
+  ↓
 
 Recover
 
-&#x20; ↓
+  ↓
 
 Document
 
-&#x20; ↓
+  ↓
 
 Tune Detection
 
@@ -926,35 +926,35 @@ If a detection produces no results, troubleshoot from the data backwards.
 
 Is the source generating events?
 
-&#x20;           ↓
+            ↓
 
 Are logs reaching the collector?
 
-&#x20;           ↓
+            ↓
 
 Is AMA healthy?
 
-&#x20;           ↓
+            ↓
 
 Is the DCR correct?
 
-&#x20;           ↓
+            ↓
 
 Is data reaching Log Analytics?
 
-&#x20;           ↓
+            ↓
 
 Is the correct table being queried?
 
-&#x20;           ↓
+            ↓
 
 Is the query time range correct?
 
-&#x20;           ↓
+            ↓
 
 Does the KQL return results?
 
-&#x20;           ↓
+            ↓
 
 Is the Analytics Rule configured correctly?
 

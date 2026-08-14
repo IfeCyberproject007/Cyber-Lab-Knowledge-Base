@@ -22,19 +22,19 @@ A useful first distinction is:
 
 Can the device reach an IP address?
 
-&#x20;       ↓
+        ↓
 
-&#x20;      YES
+       YES
 
-&#x20;       ↓
+        ↓
 
 Can the device resolve a hostname?
 
-&#x20;       ↓
+        ↓
 
-&#x20;      NO
+       NO
 
-&#x20;       ↓
+        ↓
 
 Investigate DNS
 
@@ -328,27 +328,27 @@ Compare the result with the IP connectivity test.
 
 ping 8.8.8.8
 
-&#x20;     |
+      |
 
-&#x20;     +---- Fails ----> Investigate network/routing/firewall
+      +---- Fails ----> Investigate network/routing/firewall
 
-&#x20;     |
+      |
 
-&#x20;     +---- Works
+      +---- Works
 
-&#x20;             |
+              |
 
-&#x20;             v
+              v
 
-&#x20;    Resolve microsoft.com
+     Resolve microsoft.com
 
-&#x20;             |
+              |
 
-&#x20;             +---- Fails ----> Investigate DNS
+              +---- Fails ----> Investigate DNS
 
-&#x20;             |
+              |
 
-&#x20;             +---- Works ----> DNS likely operational
+              +---- Works ----> DNS likely operational
 
 ```
 
@@ -482,7 +482,7 @@ Example:
 
 Configured DNS
 
-&#x20;     ↓
+      ↓
 
 Resolution fails
 
@@ -490,7 +490,7 @@ Resolution fails
 
 Alternative known DNS
 
-&#x20;     ↓
+      ↓
 
 Resolution succeeds
 
@@ -910,11 +910,11 @@ For example:
 
 VLAN 10
 
-&#x20;  ↓
+   ↓
 
 DHCP
 
-&#x20;  ↓
+   ↓
 
 Internal DNS server
 
@@ -1024,11 +1024,11 @@ For example:
 
 VLAN 10 Client
 
-&#x20;     ↓
+      ↓
 
 UDP/TCP 53
 
-&#x20;     ↓
+      ↓
 
 DNS Server on VLAN 30
 
@@ -1534,7 +1534,7 @@ The investigation separated:
 
 Network connectivity
 
-&#x20;       from
+        from
 
 DNS resolution
 
@@ -1676,23 +1676,23 @@ After correcting a DNS problem, validate:
 
 Correct IP configuration
 
-&#x20;       ↓
+        ↓
 
 Correct DNS server assigned
 
-&#x20;       ↓
+        ↓
 
 DNS server reachable
 
-&#x20;       ↓
+        ↓
 
 Internal names resolve
 
-&#x20;       ↓
+        ↓
 
 External names resolve
 
-&#x20;       ↓
+        ↓
 
 Required application works
 

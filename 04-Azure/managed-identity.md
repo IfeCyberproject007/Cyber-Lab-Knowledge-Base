@@ -30,13 +30,13 @@ Without managed identity, an application may require credentials such as:
 
 Application
 
-&#x20;   |
+    |
 
-&#x20;   | Client ID
+    | Client ID
 
-&#x20;   | Client Secret
+    | Client Secret
 
-&#x20;   v
+    v
 
 Azure Resource
 
@@ -56,13 +56,13 @@ With managed identity:
 
 Azure Resource
 
-&#x20;     |
+      |
 
-&#x20;     | Microsoft Entra ID
+      | Microsoft Entra ID
 
-&#x20;     | Authentication
+      | Authentication
 
-&#x20;     v
+      v
 
 Target Azure Resource
 
@@ -112,9 +112,9 @@ A system-assigned identity is tied directly to a particular Azure resource.
 
 Azure Resource
 
-&#x20;     |
+      |
 
-&#x20;     +── System-Assigned Identity
+      +── System-Assigned Identity
 
 ```
 
@@ -154,17 +154,17 @@ A user-assigned identity is created as a separate Azure resource.
 
 User-Assigned Identity
 
-&#x20;       |
+        |
 
-&#x20;       +------ Resource A
+        +------ Resource A
 
-&#x20;       |
+        |
 
-&#x20;       +------ Resource B
+        +------ Resource B
 
-&#x20;       |
+        |
 
-&#x20;       +------ Resource C
+        +------ Resource C
 
 ```
 
@@ -266,11 +266,11 @@ Example:
 
 Managed Identity
 
-&#x20;      |
+       |
 
-&#x20;      | RBAC Role
+       | RBAC Role
 
-&#x20;      v
+       v
 
 Azure Resource
 
@@ -420,11 +420,11 @@ Example:
 
 Logic App
 
-&#x20;   |
+    |
 
-&#x20;   | Managed Identity
+    | Managed Identity
 
-&#x20;   v
+    v
 
 Azure Resource
 
@@ -518,23 +518,23 @@ Architecture:
 
 Sentinel Incident
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Automation Rule
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Logic App
 
-&#x20;     |
+      |
 
-&#x20;     | Managed Identity
+      | Managed Identity
 
-&#x20;     v
+      v
 
 Azure Resource
 
@@ -704,15 +704,15 @@ RBAC can be assigned at different levels:
 
 Management Group
 
-&#x20;      ↓
+       ↓
 
 Subscription
 
-&#x20;      ↓
+       ↓
 
 Resource Group
 
-&#x20;      ↓
+       ↓
 
 Resource
 
@@ -772,13 +772,13 @@ Instead of:
 
 Logic App
 
-&#x20;  |
+   |
 
 Username + Password
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Azure Resource
 
@@ -794,21 +794,21 @@ Prefer:
 
 Logic App
 
-&#x20;  |
+   |
 
 Managed Identity
 
-&#x20;  |
+   |
 
 Microsoft Entra ID
 
-&#x20;  |
+   |
 
 RBAC
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Azure Resource
 

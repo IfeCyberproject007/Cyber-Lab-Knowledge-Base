@@ -18,23 +18,23 @@ The lab architecture uses pfSense to forward firewall logs to a RHEL 9 Syslog se
 
 pfSense Firewall
 
-&#x20;     ↓
+      ↓
 
 UDP/TCP 514
 
-&#x20;     ↓
+      ↓
 
 Network / VLAN
 
-&#x20;     ↓
+      ↓
 
 RHEL Server
 
-&#x20;     ↓
+      ↓
 
 rsyslog
 
-&#x20;     ↓
+      ↓
 
 Local Log File
 
@@ -384,15 +384,15 @@ If packets appear, the path is:
 
 pfSense
 
-&#x20;  ↓
+   ↓
 
 Network
 
-&#x20;  ↓
+   ↓
 
 RHEL NIC
 
-&#x20;  ✓
+   ✓
 
 ```
 
@@ -1062,23 +1062,23 @@ If new entries appear:
 
 pfSense
 
-&#x20;  ↓
+   ↓
 
 Network
 
-&#x20;  ↓
+   ↓
 
 RHEL
 
-&#x20;  ↓
+   ↓
 
 rsyslog
 
-&#x20;  ↓
+   ↓
 
 Log file
 
-&#x20;  ✓
+   ✓
 
 ```
 
@@ -1498,49 +1498,49 @@ filterlog
 
 Are pfSense logs missing?
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Is pfSense configured to send?
 
-&#x20;  |                 |
+   |                 |
 
-&#x20; No                Yes
+  No                Yes
 
-&#x20;  |                 |
+   |                 |
 
 Fix sender      Run tcpdump
 
-&#x20;                    |
+                     |
 
-&#x20;            Are packets visible?
+             Are packets visible?
 
-&#x20;               |          |
+                |          |
 
-&#x20;              No         Yes
+               No         Yes
 
-&#x20;               |          |
+                |          |
 
-&#x20;         Check network   Check firewalld
+          Check network   Check firewalld
 
-&#x20;         VLAN/routing         |
+          VLAN/routing         |
 
-&#x20;                              v
+                               v
 
-&#x20;                      Check port 514
+                       Check port 514
 
-&#x20;                              |
+                               |
 
-&#x20;                              v
+                               v
 
-&#x20;                      Check rsyslog
+                       Check rsyslog
 
-&#x20;                              |
+                               |
 
-&#x20;                              v
+                               v
 
-&#x20;                      Check local logs
+                       Check local logs
 
 ```
 
@@ -1754,27 +1754,27 @@ A successful fix should be validated from beginning to end:
 
 Generate network activity
 
-&#x20;       ↓
+        ↓
 
 pfSense creates firewall event
 
-&#x20;       ↓
+        ↓
 
 pfSense sends Syslog
 
-&#x20;       ↓
+        ↓
 
 tcpdump observes packet
 
-&#x20;       ↓
+        ↓
 
 RHEL accepts packet
 
-&#x20;       ↓
+        ↓
 
 rsyslog processes message
 
-&#x20;       ↓
+        ↓
 
 pfsense.log receives event
 

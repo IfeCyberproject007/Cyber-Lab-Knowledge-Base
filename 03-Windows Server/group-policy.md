@@ -296,7 +296,7 @@ Forest
 
 └── Domains
 
-&#x20;   └── yourdomain.local
+    └── yourdomain.local
 
 ```
 
@@ -372,7 +372,7 @@ Domain
 
 └── Workstations OU
 
-&#x20;     └── Workstation Security Policy
+      └── Workstation Security Policy
 
 ```
 

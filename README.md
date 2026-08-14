@@ -146,31 +146,31 @@ Example flow:
 
 pfSense Firewall
 
-&#x20;      ↓
+       ↓
 
 RHEL Syslog Collector
 
-&#x20;      ↓
+       ↓
 
 rsyslog
 
-&#x20;      ↓
+       ↓
 
 Azure Monitor Agent
 
-&#x20;      ↓
+       ↓
 
 Data Collection Rule
 
-&#x20;      ↓
+       ↓
 
 Log Analytics Workspace
 
-&#x20;      ↓
+       ↓
 
 Microsoft Sentinel
 
-&#x20;      ↓
+       ↓
 
 Analytics • Hunting • Incidents • Automation
 

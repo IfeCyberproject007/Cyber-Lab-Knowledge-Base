@@ -22,31 +22,31 @@ The basic investigation approach is:
 
 Security Question
 
-&#x20;     ↓
+      ↓
 
 Identify Data Source
 
-&#x20;     ↓
+      ↓
 
 Select Table
 
-&#x20;     ↓
+      ↓
 
 Start Broad
 
-&#x20;     ↓
+      ↓
 
 Filter
 
-&#x20;     ↓
+      ↓
 
 Build Timeline
 
-&#x20;     ↓
+      ↓
 
 Correlate Events
 
-&#x20;     ↓
+      ↓
 
 Validate Findings
 
@@ -126,19 +126,19 @@ Then progressively narrow the query.
 
 Broad Query
 
-&#x20;   ↓
+    ↓
 
 Confirm Data
 
-&#x20;   ↓
+    ↓
 
 Filter Device
 
-&#x20;   ↓
+    ↓
 
 Filter Activity
 
-&#x20;   ↓
+    ↓
 
 Investigate Context
 
@@ -188,19 +188,19 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -246,15 +246,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -282,15 +282,15 @@ Consider:
 
 Parent Process
 
-&#x20;     ↓
+      ↓
 
 Suspicious Process
 
-&#x20;     ↓
+      ↓
 
 Child Process
 
-&#x20;     ↓
+      ↓
 
 Network / File / Registry Activity
 
@@ -320,15 +320,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -362,33 +362,33 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessAccountName,
+    InitiatingProcessAccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -482,17 +482,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp desc
 
@@ -518,15 +518,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp desc
 
@@ -552,7 +552,7 @@ DeviceLogonEvents
 
 | summarize FailedAttempts=count()
 
-&#x20;   by DeviceName, AccountName, RemoteIP
+    by DeviceName, AccountName, RemoteIP
 
 | order by FailedAttempts desc
 
@@ -604,17 +604,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp desc
 
@@ -642,19 +642,19 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -700,17 +700,17 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -736,17 +736,17 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -774,21 +774,21 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA1,
+    SHA1,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -814,19 +814,19 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -852,15 +852,15 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp desc
 
@@ -888,19 +888,19 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -944,27 +944,27 @@ DeviceRegistryEvents
 
 | where RegistryKey has\_any (
 
-&#x20;   @"\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+    @"\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
 
-&#x20;   @"\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce"
+    @"\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -996,21 +996,21 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1076,19 +1076,19 @@ Example:
 
 14:05 Suspicious logon
 
-&#x20;     ↓
+      ↓
 
 14:06 PowerShell execution
 
-&#x20;     ↓
+      ↓
 
 14:07 File creation
 
-&#x20;     ↓
+      ↓
 
 14:08 Registry modification
 
-&#x20;     ↓
+      ↓
 
 14:09 External connection
 
@@ -1152,7 +1152,7 @@ Advanced Hunting becomes more powerful when evidence from several tables is corr
 
 DeviceLogonEvents
 
-&#x20;      ↓
+       ↓
 
 Who logged on?
 
@@ -1160,7 +1160,7 @@ Who logged on?
 
 DeviceProcessEvents
 
-&#x20;      ↓
+       ↓
 
 What executed?
 
@@ -1168,7 +1168,7 @@ What executed?
 
 DeviceFileEvents
 
-&#x20;      ↓
+       ↓
 
 What changed on disk?
 
@@ -1176,7 +1176,7 @@ What changed on disk?
 
 DeviceRegistryEvents
 
-&#x20;      ↓
+       ↓
 
 Was persistence/configuration modified?
 
@@ -1184,7 +1184,7 @@ Was persistence/configuration modified?
 
 DeviceNetworkEvents
 
-&#x20;      ↓
+       ↓
 
 Where did the device communicate?
 
@@ -1208,35 +1208,35 @@ A common hunting workflow is:
 
 Alert
 
-&#x20;↓
+ ↓
 
 Device
 
-&#x20;↓
+ ↓
 
 User
 
-&#x20;↓
+ ↓
 
 Process
 
-&#x20;↓
+ ↓
 
 Command Line
 
-&#x20;↓
+ ↓
 
 Hash
 
-&#x20;↓
+ ↓
 
 File
 
-&#x20;↓
+ ↓
 
 Remote IP
 
-&#x20;↓
+ ↓
 
 Other Devices
 
@@ -1266,13 +1266,13 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp),
+    LastSeen=max(Timestamp),
 
-&#x20;   Events=count()
+    Events=count()
 
-&#x20;   by DeviceName, RemoteIP, LogonType
+    by DeviceName, RemoteIP, LogonType
 
 | order by LastSeen desc
 
@@ -1298,13 +1298,13 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp),
+    LastSeen=max(Timestamp),
 
-&#x20;   Devices=dcount(DeviceName)
+    Devices=dcount(DeviceName)
 
-&#x20;   by FileName, SHA1
+    by FileName, SHA1
 
 ```
 
@@ -1326,27 +1326,27 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "certutil",
+    "certutil",
 
-&#x20;   "bitsadmin",
+    "bitsadmin",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest"
+    "Invoke-WebRequest"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1384,21 +1384,21 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-enc"
+    "-enc"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1426,23 +1426,23 @@ A useful detection-engineering principle is:
 
 HUNT
 
-&#x20;↓
+ ↓
 
 Understand Behaviour
 
-&#x20;↓
+ ↓
 
 Validate Telemetry
 
-&#x20;↓
+ ↓
 
 Identify False Positives
 
-&#x20;↓
+ ↓
 
 Tune Query
 
-&#x20;↓
+ ↓
 
 CREATE DETECTION
 
@@ -1466,7 +1466,7 @@ Do not turn every interesting hunting query immediately into an alert.
 
 Advanced Hunting
 
-&#x20;     =
+      =
 
 Analyst-driven investigation
 
@@ -1474,7 +1474,7 @@ Analyst-driven investigation
 
 Custom Detection
 
-&#x20;     =
+      =
 
 Automatically executes detection logic
 
@@ -1620,9 +1620,9 @@ For multiple values:
 
 | where FileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
@@ -1700,13 +1700,13 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 

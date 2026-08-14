@@ -26,43 +26,43 @@ In my lab, a DCR is used with Azure Monitor Agent on the RHEL Syslog collector t
 
 pfSense Firewall ───────┐
 
-&#x20;                       │
+                        │
 
 Cisco Switch ───────────┼──> RHEL 9 Syslog Collector
 
-&#x20;                       │          |
+                        │          |
 
 Network Devices ────────┘          | rsyslog
 
-&#x20;                                  | Azure Arc
+                                   | Azure Arc
 
-&#x20;                                  | AMA
+                                   | AMA
 
-&#x20;                                  |
+                                   |
 
-&#x20;                                  v
+                                   v
 
-&#x20;                        Data Collection Rule
+                         Data Collection Rule
 
-&#x20;                                  |
+                                   |
 
-&#x20;                      +-----------+-----------+
+                       +-----------+-----------+
 
-&#x20;                      |                       |
+                       |                       |
 
-&#x20;                 Data Source             Destination
+                  Data Source             Destination
 
-&#x20;                   Syslog              Log Analytics
+                    Syslog              Log Analytics
 
-&#x20;                      |                       |
+                       |                       |
 
-&#x20;                      +-----------+-----------+
+                       +-----------+-----------+
 
-&#x20;                                  |
+                                   |
 
-&#x20;                                  v
+                                   v
 
-&#x20;                         Microsoft Sentinel
+                          Microsoft Sentinel
 
 ```
 
@@ -84,11 +84,11 @@ A Data Collection Rule determines:
 
 WHAT data is collected
 
-&#x20;       +
+        +
 
 WHERE it is collected from
 
-&#x20;       +
+        +
 
 WHERE the data is sent
 
@@ -310,9 +310,9 @@ Example architecture:
 
 DCR
 
-&#x20;|
+ |
 
-&#x20;+--> RHEL Syslog Collector
+ +--> RHEL Syslog Collector
 
 ```
 
@@ -342,15 +342,15 @@ Without the correct resource association:
 
 AMA Installed
 
-&#x20;    +
+     +
 
 DCR Exists
 
-&#x20;    +
+     +
 
 No Resource Association
 
-&#x20;    =
+     =
 
 No Expected Collection
 
@@ -540,11 +540,11 @@ The telemetry path then becomes:
 
 AMA
 
-&#x20;↓
+ ↓
 
 DCR
 
-&#x20;↓
+ ↓
 
 Log Analytics Workspace
 
@@ -930,15 +930,15 @@ Syslog
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   HostName,
+    HostName,
 
-&#x20;   Facility,
+    Facility,
 
-&#x20;   SeverityLevel,
+    SeverityLevel,
 
-&#x20;   SyslogMessage
+    SyslogMessage
 
 | order by TimeGenerated desc
 
@@ -962,39 +962,39 @@ Use this order:
 
 1\. Is the source device sending logs?
 
-&#x20;            ↓
+             ↓
 
 2\. Is RHEL receiving packets?
 
-&#x20;            ↓
+             ↓
 
 3\. Is rsyslog processing them?
 
-&#x20;            ↓
+             ↓
 
 4\. Are logs appearing locally?
 
-&#x20;            ↓
+             ↓
 
 5\. Is Azure Arc connected?
 
-&#x20;            ↓
+             ↓
 
 6\. Is AMA healthy?
 
-&#x20;            ↓
+             ↓
 
 7\. Is the DCR associated?
 
-&#x20;            ↓
+             ↓
 
 8\. Are correct facilities/severities selected?
 
-&#x20;            ↓
+             ↓
 
 9\. Is the correct workspace configured?
 
-&#x20;            ↓
+             ↓
 
 10\. Is data appearing in Log Analytics?
 
@@ -1168,15 +1168,15 @@ For example:
 
 All Facilities
 
-&#x20;      +
+       +
 
 All Severity Levels
 
-&#x20;      +
+       +
 
 High-Volume Firewall
 
-&#x20;      =
+       =
 
 Potentially Large Ingestion Volume
 

@@ -56,31 +56,31 @@ The objective is to transform individual security events into a clear investigat
 
 Alert
 
-&#x20; ↓
+  ↓
 
 Collect Evidence
 
-&#x20; ↓
+  ↓
 
 Validate Evidence
 
-&#x20; ↓
+  ↓
 
 Normalise Time
 
-&#x20; ↓
+  ↓
 
 Correlate Events
 
-&#x20; ↓
+  ↓
 
 Build Timeline
 
-&#x20; ↓
+  ↓
 
 Determine Scope
 
-&#x20; ↓
+  ↓
 
 Document Findings
 
@@ -714,19 +714,19 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   SHA256
+    SHA256
 
 | order by Timestamp asc
 
@@ -752,17 +752,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | order by Timestamp asc
 
@@ -788,21 +788,21 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -828,19 +828,19 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -866,19 +866,19 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -932,9 +932,9 @@ Detection status
 
 Get-FileHash `
 
-&#x20;   "C:\\Path\\File.exe" `
+    "C:\\Path\\File.exe" `
 
-&#x20;   -Algorithm SHA256
+    -Algorithm SHA256
 
 ```
 
@@ -1094,15 +1094,15 @@ Example:
 
 explorer.exe
 
-&#x20;    ↓
+     ↓
 
 cmd.exe
 
-&#x20;    ↓
+     ↓
 
 powershell.exe
 
-&#x20;    ↓
+     ↓
 
 example.exe
 
@@ -1118,7 +1118,7 @@ Or:
 
 management-agent.exe
 
-&#x20;       ↓
+        ↓
 
 powershell.exe
 
@@ -1436,19 +1436,19 @@ ForEach-Object {
 
 
 
-&#x20;   \[PSCustomObject]@{
+    \[PSCustomObject]@{
 
-&#x20;       TaskName   = $\_.TaskName
+        TaskName   = $\_.TaskName
 
-&#x20;       TaskPath   = $\_.TaskPath
+        TaskPath   = $\_.TaskPath
 
-&#x20;       State      = $\_.State
+        State      = $\_.State
 
-&#x20;       Executable = ($\_.Actions.Execute -join ", ")
+        Executable = ($\_.Actions.Execute -join ", ")
 
-&#x20;       Arguments  = ($\_.Actions.Arguments -join ", ")
+        Arguments  = ($\_.Actions.Arguments -join ", ")
 
-&#x20;   }
+    }
 
 }
 
@@ -1496,15 +1496,15 @@ Get-CimInstance Win32\_Service |
 
 Select-Object Name,
 
-&#x20;             DisplayName,
+              DisplayName,
 
-&#x20;             State,
+              State,
 
-&#x20;             StartMode,
+              StartMode,
 
-&#x20;             StartName,
+              StartName,
 
-&#x20;             PathName
+              PathName
 
 ```
 
@@ -1708,15 +1708,15 @@ Example:
 
 ```text
 
-&#x20;                   ALERT
+                    ALERT
 
-&#x20;                     ↓
+                      ↓
 
 ────────────────────────────────────
 
-&#x20;  ↑          ↑       ↑
+   ↑          ↑       ↑
 
-&#x20;Login     Execution  Detection
+ Login     Execution  Detection
 
 ```
 
@@ -1798,27 +1798,27 @@ A strong timeline may combine:
 
 DeviceLogonEvents
 
-&#x20;      ↓
+       ↓
 
 DeviceProcessEvents
 
-&#x20;      ↓
+       ↓
 
 DeviceFileEvents
 
-&#x20;      ↓
+       ↓
 
 DeviceNetworkEvents
 
-&#x20;      ↓
+       ↓
 
 DeviceRegistryEvents
 
-&#x20;      ↓
+       ↓
 
 Firewall Logs
 
-&#x20;      ↓
+       ↓
 
 Windows Event Logs
 
@@ -1834,23 +1834,23 @@ Example:
 
 4625
 
-&#x20; ↓
+  ↓
 
 4624
 
-&#x20; ↓
+  ↓
 
 PowerShell
 
-&#x20; ↓
+  ↓
 
 File Creation
 
-&#x20; ↓
+  ↓
 
 External Connection
 
-&#x20; ↓
+  ↓
 
 Run Key
 
@@ -2152,13 +2152,13 @@ DeviceFileEvents
 
 | summarize
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp)
+    LastSeen = max(Timestamp)
 
-&#x20;   by DeviceName,
+    by DeviceName,
 
-&#x20;      FileName
+       FileName
 
 ```
 
@@ -2182,13 +2182,13 @@ DeviceNetworkEvents
 
 | summarize
 
-&#x20;   Connections = count(),
+    Connections = count(),
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp)
+    LastSeen = max(Timestamp)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 ```
 
@@ -2212,17 +2212,17 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   Events = count(),
+    Events = count(),
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp)
+    LastSeen = max(Timestamp)
 
-&#x20;   by DeviceName,
+    by DeviceName,
 
-&#x20;      RemoteIP,
+       RemoteIP,
 
-&#x20;      ActionType
+       ActionType
 
 ```
 
@@ -2246,15 +2246,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp asc
 
@@ -2414,9 +2414,9 @@ Document transfers
 
 Get-FileHash `
 
-&#x20;   "C:\\Evidence\\suspicious-file.exe" `
+    "C:\\Evidence\\suspicious-file.exe" `
 
-&#x20;   -Algorithm SHA256
+    -Algorithm SHA256
 
 ```
 

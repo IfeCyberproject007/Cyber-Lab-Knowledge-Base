@@ -30,27 +30,27 @@ A simplified Azure hierarchy is:
 
 Microsoft Entra Tenant
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Management Groups
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Subscriptions
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Resource Groups
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Resources
 
@@ -128,31 +128,31 @@ A security lab might contain:
 
 Azure Subscription
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Cyber-Lab Resource Group
 
-&#x20;       |
+        |
 
-&#x20;       +── Log Analytics Workspace
+        +── Log Analytics Workspace
 
-&#x20;       |
+        |
 
-&#x20;       +── Data Collection Rules
+        +── Data Collection Rules
 
-&#x20;       |
+        |
 
-&#x20;       +── Azure Arc Resources
+        +── Azure Arc Resources
 
-&#x20;       |
+        |
 
-&#x20;       +── Logic Apps
+        +── Logic Apps
 
-&#x20;       |
+        |
 
-&#x20;       +── Monitoring Resources
+        +── Monitoring Resources
 
 ```
 
@@ -422,19 +422,19 @@ Example:
 
 Subscription
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 Resource Group
 
-&#x20;    |
+     |
 
-&#x20;    +── User A = Reader
+     +── User A = Reader
 
-&#x20;    |
+     |
 
-&#x20;    +── User B = Contributor
+     +── User B = Contributor
 
 ```
 
@@ -534,15 +534,15 @@ Azure permissions can be assigned at:
 
 Management Group
 
-&#x20;       ↓
+        ↓
 
 Subscription
 
-&#x20;       ↓
+        ↓
 
 Resource Group
 
-&#x20;       ↓
+        ↓
 
 Individual Resource
 
@@ -838,7 +838,7 @@ Therefore:
 
 Delete Resource Group
 
-&#x20;       ↓
+        ↓
 
 Potential deletion of all contained resources
 

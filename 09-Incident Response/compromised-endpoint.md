@@ -50,67 +50,67 @@ The investigation workflow is:
 
 Initial Alert
 
-&#x20;    ↓
+     ↓
 
 Establish Scope
 
-&#x20;    ↓
+     ↓
 
 Identify Initial Access
 
-&#x20;    ↓
+     ↓
 
 Authentication Analysis
 
-&#x20;    ↓
+     ↓
 
 Process Investigation
 
-&#x20;    ↓
+     ↓
 
 PowerShell / Command Analysis
 
-&#x20;    ↓
+     ↓
 
 File Investigation
 
-&#x20;    ↓
+     ↓
 
 Network / C2 Investigation
 
-&#x20;    ↓
+     ↓
 
 Persistence Investigation
 
-&#x20;    ↓
+     ↓
 
 Privilege / Credential Activity
 
-&#x20;    ↓
+     ↓
 
 Lateral Movement
 
-&#x20;    ↓
+     ↓
 
 Security Control Changes
 
-&#x20;    ↓
+     ↓
 
 Environment-Wide Scoping
 
-&#x20;    ↓
+     ↓
 
 Containment
 
-&#x20;    ↓
+     ↓
 
 Eradication
 
-&#x20;    ↓
+     ↓
 
 Recovery
 
-&#x20;    ↓
+     ↓
 
 Lessons Learned
 
@@ -198,9 +198,9 @@ Initial Window:
 
 13:30 ───────── 14:30 ───────── 15:30
 
-&#x20;                 ↑
+                  ↑
 
-&#x20;               Alert
+                Alert
 
 ```
 
@@ -316,23 +316,23 @@ For an onboarded endpoint, begin with:
 
 Incident
 
-&#x20;  ↓
+   ↓
 
 Alert
 
-&#x20;  ↓
+   ↓
 
 Device
 
-&#x20;  ↓
+   ↓
 
 Timeline
 
-&#x20;  ↓
+   ↓
 
 Process Tree
 
-&#x20;  ↓
+   ↓
 
 Advanced Hunting
 
@@ -434,17 +434,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | order by Timestamp asc
 
@@ -494,13 +494,13 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp asc
 
@@ -532,13 +532,13 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp asc
 
@@ -598,21 +598,21 @@ Local query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Security"
+        LogName   = "Security"
 
-&#x20;       Id        = 4624,4625,4648,4672
+        Id        = 4624,4625,4648,4672
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   } |
+    } |
 
 Select-Object TimeCreated,
 
-&#x20;             Id,
+              Id,
 
-&#x20;             Message
+              Message
 
 ```
 
@@ -640,21 +640,21 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   SHA256
+    SHA256
 
 | order by Timestamp asc
 
@@ -712,19 +712,19 @@ Build relationships such as:
 
 Initial Process
 
-&#x20;     ↓
+      ↓
 
 PowerShell
 
-&#x20;     ↓
+      ↓
 
 Downloaded File
 
-&#x20;     ↓
+      ↓
 
 Payload
 
-&#x20;     ↓
+      ↓
 
 Persistence
 
@@ -740,15 +740,15 @@ or:
 
 Remote Login
 
-&#x20;     ↓
+      ↓
 
 explorer.exe
 
-&#x20;     ↓
+      ↓
 
 cmd.exe
 
-&#x20;     ↓
+      ↓
 
 powershell.exe
 
@@ -776,7 +776,7 @@ Examples requiring investigation may include:
 
 Office Application
 
-&#x20;     ↓
+      ↓
 
 PowerShell
 
@@ -788,7 +788,7 @@ PowerShell
 
 Browser
 
-&#x20;  ↓
+   ↓
 
 Downloaded Executable
 
@@ -800,7 +800,7 @@ Downloaded Executable
 
 PowerShell
 
-&#x20;   ↓
+    ↓
 
 Scheduled Task Utility
 
@@ -812,11 +812,11 @@ Scheduled Task Utility
 
 Unexpected Process
 
-&#x20;      ↓
+       ↓
 
 cmd.exe
 
-&#x20;      ↓
+       ↓
 
 Discovery Commands
 
@@ -916,17 +916,17 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp asc
 
@@ -954,15 +954,15 @@ Where enabled:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Microsoft-Windows-PowerShell/Operational"
+        LogName   = "Microsoft-Windows-PowerShell/Operational"
 
-&#x20;       Id        = 4104
+        Id        = 4104
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   }
+    }
 
 ```
 
@@ -1026,37 +1026,37 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "whoami",
+    "whoami",
 
-&#x20;   "hostname",
+    "hostname",
 
-&#x20;   "ipconfig",
+    "ipconfig",
 
-&#x20;   "arp -a",
+    "arp -a",
 
-&#x20;   "net user",
+    "net user",
 
-&#x20;   "net localgroup",
+    "net localgroup",
 
-&#x20;   "systeminfo",
+    "systeminfo",
 
-&#x20;   "route print",
+    "route print",
 
-&#x20;   "tasklist"
+    "tasklist"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -1094,19 +1094,19 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp asc
 
@@ -1196,9 +1196,9 @@ Files in these locations are not automatically malicious.
 
 Get-FileHash `
 
-&#x20;   "C:\\Path\\File.exe" `
+    "C:\\Path\\File.exe" `
 
-&#x20;   -Algorithm SHA256
+    -Algorithm SHA256
 
 ```
 
@@ -1222,15 +1222,15 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath
+    FolderPath
 
 | order by Timestamp asc
 
@@ -1260,25 +1260,25 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   LocalIP,
+    LocalIP,
 
-&#x20;   LocalPort,
+    LocalPort,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -1372,19 +1372,19 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -1410,15 +1410,15 @@ DeviceNetworkEvents
 
 | summarize
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp),
+    LastSeen = max(Timestamp),
 
-&#x20;   Connections = count()
+    Connections = count()
 
-&#x20;   by DeviceName,
+    by DeviceName,
 
-&#x20;      InitiatingProcessFileName
+       InitiatingProcessFileName
 
 | order by Connections desc
 
@@ -1444,17 +1444,17 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -1500,19 +1500,19 @@ Conceptually:
 
 Suspicious Process
 
-&#x20;      ↓
+       ↓
 
 DeviceNetworkEvents
 
-&#x20;      ↓
+       ↓
 
 Remote IP
 
-&#x20;      ↓
+       ↓
 
 Firewall Logs
 
-&#x20;      ↓
+       ↓
 
 Independent Network Evidence
 
@@ -1574,27 +1574,27 @@ DeviceRegistryEvents
 
 | where RegistryKey has\_any (
 
-&#x20;   @"\\CurrentVersion\\Run",
+    @"\\CurrentVersion\\Run",
 
-&#x20;   @"\\CurrentVersion\\RunOnce"
+    @"\\CurrentVersion\\RunOnce"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp asc
 
@@ -1618,19 +1618,19 @@ ForEach-Object {
 
 
 
-&#x20;   \[PSCustomObject]@{
+    \[PSCustomObject]@{
 
-&#x20;       TaskName   = $\_.TaskName
+        TaskName   = $\_.TaskName
 
-&#x20;       TaskPath   = $\_.TaskPath
+        TaskPath   = $\_.TaskPath
 
-&#x20;       State      = $\_.State
+        State      = $\_.State
 
-&#x20;       Executable = ($\_.Actions.Execute -join ", ")
+        Executable = ($\_.Actions.Execute -join ", ")
 
-&#x20;       Arguments  = ($\_.Actions.Arguments -join ", ")
+        Arguments  = ($\_.Actions.Arguments -join ", ")
 
-&#x20;   }
+    }
 
 }
 
@@ -1674,15 +1674,15 @@ Get-CimInstance Win32\_Service |
 
 Select-Object Name,
 
-&#x20;             DisplayName,
+              DisplayName,
 
-&#x20;             State,
+              State,
 
-&#x20;             StartMode,
+              StartMode,
 
-&#x20;             StartName,
+              StartName,
 
-&#x20;             PathName
+              PathName
 
 ```
 
@@ -1790,7 +1790,7 @@ Get-LocalUser
 
 Get-LocalGroupMember `
 
-&#x20;   -Group "Administrators"
+    -Group "Administrators"
 
 ```
 
@@ -1982,17 +1982,17 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp),
+    LastSeen = max(Timestamp),
 
-&#x20;   Events = count()
+    Events = count()
 
-&#x20;   by DeviceName,
+    by DeviceName,
 
-&#x20;      RemoteIP,
+       RemoteIP,
 
-&#x20;      LogonType
+       LogonType
 
 | order by FirstSeen asc
 
@@ -2018,11 +2018,11 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   Attempts = count(),
+    Attempts = count(),
 
-&#x20;   Accounts = dcount(AccountName)
+    Accounts = dcount(AccountName)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 | order by Attempts desc
 
@@ -2124,9 +2124,9 @@ Get-MpPreference |
 
 Select-Object ExclusionPath,
 
-&#x20;             ExclusionProcess,
+              ExclusionProcess,
 
-&#x20;             ExclusionExtension
+              ExclusionExtension
 
 ```
 
@@ -2152,19 +2152,19 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp asc
 
@@ -2258,21 +2258,21 @@ Even when local evidence has been altered:
 
 Endpoint
 
-&#x20;  X
+   X
 
 Local Log Deleted
 
-&#x20;  │
+   │
 
-&#x20;  ▼
+   ▼
 
 Centralised Telemetry
 
-&#x20;  │
+   │
 
-&#x20;  ├── Defender XDR
+   ├── Defender XDR
 
-&#x20;  └── Microsoft Sentinel
+   └── Microsoft Sentinel
 
 ```
 
@@ -2444,7 +2444,7 @@ Example:
 
 Initial Access
 
-&#x20;   ↓
+    ↓
 
 Successful Remote Login
 
@@ -2452,7 +2452,7 @@ Successful Remote Login
 
 Execution
 
-&#x20;   ↓
+    ↓
 
 PowerShell
 
@@ -2460,7 +2460,7 @@ PowerShell
 
 Discovery
 
-&#x20;   ↓
+    ↓
 
 whoami / ipconfig
 
@@ -2468,7 +2468,7 @@ whoami / ipconfig
 
 Command and Control
 
-&#x20;   ↓
+    ↓
 
 External Connection
 
@@ -2476,7 +2476,7 @@ External Connection
 
 Persistence
 
-&#x20;   ↓
+    ↓
 
 Scheduled Task
 
@@ -2484,7 +2484,7 @@ Scheduled Task
 
 Credential Access
 
-&#x20;   ↓
+    ↓
 
 Credential Theft Activity
 
@@ -2492,7 +2492,7 @@ Credential Theft Activity
 
 Lateral Movement
 
-&#x20;   ↓
+    ↓
 
 Remote Login to Another Device
 
@@ -2500,7 +2500,7 @@ Remote Login to Another Device
 
 Collection
 
-&#x20;   ↓
+    ↓
 
 Archive Creation
 
@@ -2508,7 +2508,7 @@ Archive Creation
 
 Exfiltration
 
-&#x20;   ↓
+    ↓
 
 Outbound Transfer
 
@@ -2612,15 +2612,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp asc
 
@@ -2646,13 +2646,13 @@ DeviceFileEvents
 
 | summarize
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp)
+    LastSeen = max(Timestamp)
 
-&#x20;   by DeviceName,
+    by DeviceName,
 
-&#x20;      FileName
+       FileName
 
 ```
 
@@ -2676,13 +2676,13 @@ DeviceNetworkEvents
 
 | summarize
 
-&#x20;   Connections = count(),
+    Connections = count(),
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp)
+    LastSeen = max(Timestamp)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 ```
 
@@ -2706,17 +2706,17 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   Events = count(),
+    Events = count(),
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp)
+    LastSeen = max(Timestamp)
 
-&#x20;   by DeviceName,
+    by DeviceName,
 
-&#x20;      RemoteIP,
+       RemoteIP,
 
-&#x20;      ActionType
+       ActionType
 
 ```
 
@@ -2778,11 +2778,11 @@ Conceptually:
 
 Compromised Device
 
-&#x20;      X
+       X
 
-&#x20;      │
+       │
 
-&#x20;      ▼
+       ▼
 
 Corporate Network
 
@@ -3098,15 +3098,15 @@ Get-MpComputerStatus |
 
 Select-Object AntivirusEnabled,
 
-&#x20;             RealTimeProtectionEnabled,
+              RealTimeProtectionEnabled,
 
-&#x20;             BehaviorMonitorEnabled,
+              BehaviorMonitorEnabled,
 
-&#x20;             IsTamperProtected,
+              IsTamperProtected,
 
-&#x20;             AntivirusSignatureVersion,
+              AntivirusSignatureVersion,
 
-&#x20;             AntivirusSignatureLastUpdated
+              AntivirusSignatureLastUpdated
 
 ```
 
@@ -3250,35 +3250,35 @@ For confirmed compromise, document the attack chain and scope.
 
 External IP
 
-&#x20;   ↓
+    ↓
 
 Repeated Authentication Failures
 
-&#x20;   ↓
+    ↓
 
 Successful Remote Login
 
-&#x20;   ↓
+    ↓
 
 PowerShell Execution
 
-&#x20;   ↓
+    ↓
 
 Payload Download
 
-&#x20;   ↓
+    ↓
 
 External C2 Connection
 
-&#x20;   ↓
+    ↓
 
 Scheduled Task Persistence
 
-&#x20;   ↓
+    ↓
 
 Credential Access
 
-&#x20;   ↓
+    ↓
 
 Lateral Movement
 
@@ -3800,47 +3800,47 @@ Investigate the \*\*attack story\*\*:
 
 Before
 
-&#x20; ↓
+  ↓
 
 Initial Access
 
-&#x20; ↓
+  ↓
 
 Execution
 
-&#x20; ↓
+  ↓
 
 Persistence
 
-&#x20; ↓
+  ↓
 
 Privilege
 
-&#x20; ↓
+  ↓
 
 Discovery
 
-&#x20; ↓
+  ↓
 
 Credential Access
 
-&#x20; ↓
+  ↓
 
 Lateral Movement
 
-&#x20; ↓
+  ↓
 
 Command \& Control
 
-&#x20; ↓
+  ↓
 
 Collection
 
-&#x20; ↓
+  ↓
 
 Exfiltration
 
-&#x20; ↓
+  ↓
 
 After
 

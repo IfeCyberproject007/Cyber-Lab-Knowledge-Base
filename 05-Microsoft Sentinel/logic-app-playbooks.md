@@ -46,31 +46,31 @@ In my lab, a Logic App playbook is triggered from a Microsoft Sentinel Automatio
 
 Security Event
 
-&#x20;     ↓
+      ↓
 
 Log Analytics
 
-&#x20;     ↓
+      ↓
 
 Sentinel Analytics Rule
 
-&#x20;     ↓
+      ↓
 
 Alert
 
-&#x20;     ↓
+      ↓
 
 Incident
 
-&#x20;     ↓
+      ↓
 
 Automation Rule
 
-&#x20;     ↓
+      ↓
 
 Logic App Playbook
 
-&#x20;     ↓
+      ↓
 
 Email Notification
 
@@ -94,41 +94,41 @@ The automation chain contains several separate components:
 
 Analytics Rule
 
-&#x20;     |
+      |
 
-&#x20;     | Detects activity
+      | Detects activity
 
-&#x20;     v
+      v
 
 Incident
 
-&#x20;     |
+      |
 
-&#x20;     | Security case
+      | Security case
 
-&#x20;     v
+      v
 
 Automation Rule
 
-&#x20;     |
+      |
 
-&#x20;     | Decides when to automate
+      | Decides when to automate
 
-&#x20;     v
+      v
 
 Playbook
 
-&#x20;     |
+      |
 
-&#x20;     | Logic App workflow
+      | Logic App workflow
 
-&#x20;     v
+      v
 
 Action
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Email
 
@@ -160,11 +160,11 @@ Conceptually:
 
 Trigger
 
-&#x20;  ↓
+   ↓
 
 Actions
 
-&#x20;  ↓
+   ↓
 
 Result
 
@@ -180,15 +180,15 @@ Example:
 
 Sentinel Incident Trigger
 
-&#x20;       ↓
+        ↓
 
 Get Incident Information
 
-&#x20;       ↓
+        ↓
 
 Construct Notification
 
-&#x20;       ↓
+        ↓
 
 Send Email
 
@@ -362,11 +362,11 @@ A simple notification playbook can look like:
 
 Microsoft Sentinel Incident
 
-&#x20;         ↓
+          ↓
 
 Incident Details
 
-&#x20;         ↓
+          ↓
 
 Send Email
 
@@ -504,25 +504,25 @@ Example:
 
 Sentinel Incident
 
-&#x20;     |
+      |
 
-&#x20;     +--> Title
+      +--> Title
 
-&#x20;     |
+      |
 
-&#x20;     +--> Severity
+      +--> Severity
 
-&#x20;     |
+      |
 
-&#x20;     +--> Description
+      +--> Description
 
-&#x20;     |
+      |
 
-&#x20;     +--> Incident Number
+      +--> Incident Number
 
-&#x20;     |
+      |
 
-&#x20;     +--> Incident URL
+      +--> Incident URL
 
 ```
 
@@ -604,19 +604,19 @@ Conceptually:
 
 Logic App
 
-&#x20;   ↓
+    ↓
 
 Managed Identity
 
-&#x20;   ↓
+    ↓
 
 Microsoft Entra ID
 
-&#x20;   ↓
+    ↓
 
 RBAC
 
-&#x20;   ↓
+    ↓
 
 Azure Resource
 
@@ -700,31 +700,31 @@ Test:
 
 Generate Security Event
 
-&#x20;       ↓
+        ↓
 
 Analytics Rule Matches
 
-&#x20;       ↓
+        ↓
 
 Alert Generated
 
-&#x20;       ↓
+        ↓
 
 Incident Created
 
-&#x20;       ↓
+        ↓
 
 Automation Rule Runs
 
-&#x20;       ↓
+        ↓
 
 Playbook Starts
 
-&#x20;       ↓
+        ↓
 
 Logic App Executes
 
-&#x20;       ↓
+        ↓
 
 Email Received
 
@@ -806,11 +806,11 @@ The workflow will show individual actions:
 
 Sentinel Trigger        ✓
 
-&#x20;       ↓
+        ↓
 
 Get Incident            ✓
 
-&#x20;       ↓
+        ↓
 
 Send Email              ✓
 
@@ -826,11 +826,11 @@ If an action fails:
 
 Sentinel Trigger        ✓
 
-&#x20;       ↓
+        ↓
 
 Get Incident            ✓
 
-&#x20;       ↓
+        ↓
 
 Send Email              X
 
@@ -934,19 +934,19 @@ If the Logic App starts but an action fails:
 
 Open Run History
 
-&#x20;     ↓
+      ↓
 
 Open Failed Run
 
-&#x20;     ↓
+      ↓
 
 Locate Failed Step
 
-&#x20;     ↓
+      ↓
 
 Open Inputs / Outputs
 
-&#x20;     ↓
+      ↓
 
 Read Error
 
@@ -996,19 +996,19 @@ The troubleshooting path should be:
 
 Sentinel
 
-&#x20;  ↓
+   ↓
 
 Automation
 
-&#x20;  ↓
+   ↓
 
 Logic App
 
-&#x20;  ↓
+   ↓
 
 Email Action
 
-&#x20;  ↓
+   ↓
 
 Mail Delivery
 
@@ -1084,7 +1084,7 @@ Remember:
 
 Authentication
 
-&#x20;     ≠
+      ≠
 
 Authorisation
 
@@ -1116,19 +1116,19 @@ Example:
 
 High Severity Incident
 
-&#x20;      ↓
+       ↓
 
 Send Notification
 
-&#x20;      ↓
+       ↓
 
 Analyst Investigates
 
-&#x20;      ↓
+       ↓
 
 Human Decision
 
-&#x20;      ↓
+       ↓
 
 Containment
 
@@ -1350,47 +1350,47 @@ The lab workflow is considered successfully validated when:
 
 EMAIL NOT RECEIVED
 
-&#x20;      |
+       |
 
-&#x20;      v
+       v
 
 Was Incident Created?
 
-&#x20;      |
+       |
 
-&#x20;     YES
+      YES
 
-&#x20;      v
+       v
 
 Did Automation Rule Run?
 
-&#x20;      |
+       |
 
-&#x20;     YES
+      YES
 
-&#x20;      v
+       v
 
 Did Logic App Run?
 
-&#x20;      |
+       |
 
-&#x20;     YES
+      YES
 
-&#x20;      v
+       v
 
 Did Email Action Succeed?
 
-&#x20;      |
+       |
 
-&#x20;   +--+--+
+    +--+--+
 
-&#x20;   |     |
+    |     |
 
-&#x20;  YES    NO
+   YES    NO
 
-&#x20;   |     |
+    |     |
 
-&#x20;   v     v
+    v     v
 
 Check   Inspect
 

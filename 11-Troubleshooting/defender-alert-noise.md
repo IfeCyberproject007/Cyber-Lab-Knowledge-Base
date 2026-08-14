@@ -88,19 +88,19 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
@@ -178,19 +178,19 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath
+    InitiatingProcessFolderPath
 
 | order by Timestamp desc
 
@@ -282,15 +282,15 @@ The investigation now had additional context:
 
 Known Azure Arc server
 
-&#x20;       ↓
+        ↓
 
 Azure Connected Machine Agent installed
 
-&#x20;       ↓
+        ↓
 
 gc\_worker.exe under agent directory
 
-&#x20;       ↓
+        ↓
 
 PowerShell child process
 
@@ -326,17 +326,17 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath
+    InitiatingProcessFolderPath
 
 | order by Timestamp desc
 
@@ -406,13 +406,13 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   Events = count(),
+    Events = count(),
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp)
+    LastSeen = max(Timestamp)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 | order by Events desc
 
@@ -450,29 +450,29 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath,
+    InitiatingProcessFolderPath,
 
-&#x20;   InitiatingProcessSHA1,
+    InitiatingProcessSHA1,
 
-&#x20;   InitiatingProcessSHA256
+    InitiatingProcessSHA256
 
 | distinct
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath,
+    InitiatingProcessFolderPath,
 
-&#x20;   InitiatingProcessSHA1,
+    InitiatingProcessSHA1,
 
-&#x20;   InitiatingProcessSHA256
+    InitiatingProcessSHA256
 
 ```
 
@@ -566,19 +566,19 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -630,19 +630,19 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -688,19 +688,19 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -828,7 +828,7 @@ A poor response would be:
 
 PowerShell caused false positives
 
-&#x20;       ↓
+        ↓
 
 Exclude powershell.exe
 
@@ -848,7 +848,7 @@ Another poor approach would be:
 
 Alert looks legitimate
 
-&#x20;       ↓
+        ↓
 
 Ignore all future alerts
 
@@ -888,35 +888,35 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath,
+    InitiatingProcessFolderPath,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -1002,15 +1002,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath,
+    InitiatingProcessFolderPath,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1034,47 +1034,47 @@ Verify that the path is consistent with the expected Azure Connected Machine Age
 
 Detection fires
 
-&#x20;     ↓
+      ↓
 
 Review event
 
-&#x20;     ↓
+      ↓
 
 Identify process
 
-&#x20;     ↓
+      ↓
 
 Identify parent process
 
-&#x20;     ↓
+      ↓
 
 Check path
 
-&#x20;     ↓
+      ↓
 
 Check command line
 
-&#x20;     ↓
+      ↓
 
 Check hash/signature
 
-&#x20;     ↓
+      ↓
 
 Correlate network/file/registry activity
 
-&#x20;     ↓
+      ↓
 
 Understand business/system context
 
-&#x20;     ↓
+      ↓
 
 Classify activity
 
-&#x20;     ↓
+      ↓
 
 Tune if appropriate
 
-&#x20;     ↓
+      ↓
 
 Retest detection
 
@@ -1196,7 +1196,7 @@ A useful tuning principle is:
 
 Reduce Noise
 
-&#x20;    +
+     +
 
 Preserve Detection
 
@@ -1212,7 +1212,7 @@ not:
 
 Reduce Noise
 
-&#x20;    =
+     =
 
 Remove Detection
 
@@ -1332,11 +1332,11 @@ A useful detection should balance:
 
 Visibility
 
-&#x20;  +
+   +
 
 Fidelity
 
-&#x20;  +
+   +
 
 Operational Value
 

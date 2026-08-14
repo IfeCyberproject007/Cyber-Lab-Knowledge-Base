@@ -46,51 +46,51 @@ The investigation workflow is:
 
 Alert
 
-&#x20; ↓
+  ↓
 
 Initial Triage
 
-&#x20; ↓
+  ↓
 
 Identify Entities
 
-&#x20; ↓
+  ↓
 
 Validate Detection
 
-&#x20; ↓
+  ↓
 
 Build Timeline
 
-&#x20; ↓
+  ↓
 
 Investigate Process
 
-&#x20; ↓
+  ↓
 
 Investigate User
 
-&#x20; ↓
+  ↓
 
 Investigate Network
 
-&#x20; ↓
+  ↓
 
 Investigate Files
 
-&#x20; ↓
+  ↓
 
 Investigate Persistence
 
-&#x20; ↓
+  ↓
 
 Determine Scope
 
-&#x20; ↓
+  ↓
 
 Classify
 
-&#x20; ↓
+  ↓
 
 Contain / Close / Escalate
 
@@ -324,19 +324,19 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
@@ -462,7 +462,7 @@ Initial investigation:
 
 14:02 UTC ───────── 15:02 UTC
 
-&#x20;          Alert
+           Alert
 
 ```
 
@@ -656,23 +656,23 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp asc
 
@@ -708,19 +708,19 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   SHA256
+    SHA256
 
 | order by Timestamp asc
 
@@ -784,7 +784,7 @@ Example:
 
 explorer.exe
 
-&#x20;   ↓
+    ↓
 
 powershell.exe
 
@@ -804,13 +804,13 @@ Another relationship:
 
 document-application.exe
 
-&#x20;         ↓
+          ↓
 
-&#x20;    powershell.exe
+     powershell.exe
 
-&#x20;         ↓
+          ↓
 
-&#x20;    external connection
+     external connection
 
 ```
 
@@ -842,13 +842,13 @@ Get-CimInstance Win32\_Process |
 
 Select-Object Name,
 
-&#x20;             ProcessId,
+              ProcessId,
 
-&#x20;             ParentProcessId,
+              ParentProcessId,
 
-&#x20;             ExecutablePath,
+              ExecutablePath,
 
-&#x20;             CommandLine
+              CommandLine
 
 ```
 
@@ -918,17 +918,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | order by Timestamp asc
 
@@ -954,17 +954,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | order by Timestamp asc
 
@@ -994,15 +994,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp asc
 
@@ -1032,15 +1032,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp asc
 
@@ -1140,27 +1140,27 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   LocalIP,
+    LocalIP,
 
-&#x20;   LocalPort,
+    LocalPort,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -1188,21 +1188,21 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -1228,19 +1228,19 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -1310,15 +1310,15 @@ Conceptually:
 
 DeviceNetworkEvents
 
-&#x20;       ↓
+        ↓
 
 Remote IP / Port
 
-&#x20;       ↓
+        ↓
 
 Firewall Log
 
-&#x20;       ↓
+        ↓
 
 Connection Confirmation
 
@@ -1352,21 +1352,21 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp asc
 
@@ -1392,19 +1392,19 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -1430,17 +1430,17 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256
+    SHA256
 
 | order by Timestamp asc
 
@@ -1472,9 +1472,9 @@ Was the same file present on another device?
 
 Get-FileHash `
 
-&#x20;   "C:\\Path\\File.exe" `
+    "C:\\Path\\File.exe" `
 
-&#x20;   -Algorithm SHA256
+    -Algorithm SHA256
 
 ```
 
@@ -1536,21 +1536,21 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp asc
 
@@ -1602,27 +1602,27 @@ DeviceRegistryEvents
 
 | where RegistryKey has\_any (
 
-&#x20;   @"\\CurrentVersion\\Run",
+    @"\\CurrentVersion\\Run",
 
-&#x20;   @"\\CurrentVersion\\RunOnce"
+    @"\\CurrentVersion\\RunOnce"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -1652,9 +1652,9 @@ Get-ScheduledTask |
 
 Select-Object TaskName,
 
-&#x20;             TaskPath,
+              TaskPath,
 
-&#x20;             State
+              State
 
 ```
 
@@ -1672,17 +1672,17 @@ ForEach-Object {
 
 
 
-&#x20;   \[PSCustomObject]@{
+    \[PSCustomObject]@{
 
-&#x20;       TaskName  = $\_.TaskName
+        TaskName  = $\_.TaskName
 
-&#x20;       TaskPath  = $\_.TaskPath
+        TaskPath  = $\_.TaskPath
 
-&#x20;       Executable = ($\_.Actions.Execute -join ", ")
+        Executable = ($\_.Actions.Execute -join ", ")
 
-&#x20;       Arguments  = ($\_.Actions.Arguments -join ", ")
+        Arguments  = ($\_.Actions.Arguments -join ", ")
 
-&#x20;   }
+    }
 
 }
 
@@ -1742,15 +1742,15 @@ Get-CimInstance Win32\_Service |
 
 Select-Object Name,
 
-&#x20;             DisplayName,
+              DisplayName,
 
-&#x20;             State,
+              State,
 
-&#x20;             StartMode,
+              StartMode,
 
-&#x20;             StartName,
+              StartName,
 
-&#x20;             PathName
+              PathName
 
 ```
 
@@ -1808,9 +1808,9 @@ Get-MpPreference |
 
 Select-Object ExclusionPath,
 
-&#x20;             ExclusionProcess,
+              ExclusionProcess,
 
-&#x20;             ExclusionExtension
+              ExclusionExtension
 
 ```
 
@@ -1984,13 +1984,13 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp),
+    LastSeen = max(Timestamp),
 
-&#x20;   Devices = dcount(DeviceName)
+    Devices = dcount(DeviceName)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 ```
 
@@ -2014,13 +2014,13 @@ DeviceNetworkEvents
 
 | summarize
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp),
+    LastSeen = max(Timestamp),
 
-&#x20;   Connections = count()
+    Connections = count()
 
-&#x20;   by DeviceName
+    by DeviceName
 
 ```
 
@@ -2044,11 +2044,11 @@ DeviceFileEvents
 
 | summarize
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp)
+    LastSeen = max(Timestamp)
 
-&#x20;   by DeviceName, FileName
+    by DeviceName, FileName
 
 ```
 
@@ -2072,15 +2072,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp asc
 
@@ -2220,15 +2220,15 @@ Example:
 
 Unauthorised remote login
 
-&#x20;     ↓
+      ↓
 
 Suspicious PowerShell
 
-&#x20;     ↓
+      ↓
 
 External connection
 
-&#x20;     ↓
+      ↓
 
 Persistence
 
@@ -2260,19 +2260,19 @@ Example:
 
 Approved management software
 
-&#x20;       ↓
+        ↓
 
 Launches PowerShell
 
-&#x20;       ↓
+        ↓
 
 Command contains monitored parameter
 
-&#x20;       ↓
+        ↓
 
 Detection correctly fires
 
-&#x20;       ↓
+        ↓
 
 Activity validated as legitimate
 
@@ -2348,15 +2348,15 @@ Based on classification and scope:
 
 Confirmed Malicious
 
-&#x20;      ↓
+       ↓
 
 Contain
 
-&#x20;      ↓
+       ↓
 
 Eradicate
 
-&#x20;      ↓
+       ↓
 
 Recover
 
@@ -2372,15 +2372,15 @@ or:
 
 Legitimate Activity
 
-&#x20;      ↓
+       ↓
 
 Document
 
-&#x20;      ↓
+       ↓
 
 Consider Detection Tuning
 
-&#x20;      ↓
+       ↓
 
 Close
 
@@ -2670,27 +2670,27 @@ Frequency
 
 Detection Noise
 
-&#x20;     ↓
+      ↓
 
 Investigate
 
-&#x20;     ↓
+      ↓
 
 Validate Legitimate Activity
 
-&#x20;     ↓
+      ↓
 
 Identify Reliable Characteristics
 
-&#x20;     ↓
+      ↓
 
 Create Narrow Exclusion
 
-&#x20;     ↓
+      ↓
 
 Test Detection
 
-&#x20;     ↓
+      ↓
 
 Monitor
 
@@ -2844,23 +2844,23 @@ Then move through:
 
 Observation
 
-&#x20;   ↓
+    ↓
 
 Validation
 
-&#x20;   ↓
+    ↓
 
 Correlation
 
-&#x20;   ↓
+    ↓
 
 Scope
 
-&#x20;   ↓
+    ↓
 
 Assessment
 
-&#x20;   ↓
+    ↓
 
 Action
 

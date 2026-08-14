@@ -30,35 +30,35 @@ In my lab, AMA is used on the RHEL Syslog collector to support the ingestion of 
 
 pfSense Firewall ──────┐
 
-&#x20;                      │
+                       │
 
 Cisco Switch ──────────┼──> RHEL 9 Syslog Collector
 
-&#x20;                      │          |
+                       │          |
 
 Network Devices ───────┘          | rsyslog
 
-&#x20;                                 | Azure Arc
+                                  | Azure Arc
 
-&#x20;                                 | Azure Monitor Agent
+                                  | Azure Monitor Agent
 
-&#x20;                                 |
+                                  |
 
-&#x20;                                 v
+                                  v
 
-&#x20;                        Data Collection Rule
+                         Data Collection Rule
 
-&#x20;                                 |
+                                  |
 
-&#x20;                                 v
+                                  v
 
-&#x20;                        Log Analytics Workspace
+                         Log Analytics Workspace
 
-&#x20;                                 |
+                                  |
 
-&#x20;                                 v
+                                  v
 
-&#x20;                        Microsoft Sentinel
+                         Microsoft Sentinel
 
 ```
 
@@ -108,15 +108,15 @@ For an on-premises server:
 
 On-Premises Server
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
-&#x20;   Azure Arc
+    Azure Arc
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Azure Monitor Agent
 
@@ -156,11 +156,11 @@ A Data Collection Rule (DCR) defines:
 
 What data to collect
 
-&#x20;       +
+        +
 
 Which machines to collect it from
 
-&#x20;       +
+        +
 
 Where the data should be sent
 
@@ -176,21 +176,21 @@ Architecture:
 
 Source
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 Azure Monitor Agent
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 Data Collection Rule
 
-&#x20; |
+  |
 
-&#x20; v
+  v
 
 Log Analytics Workspace
 
@@ -382,29 +382,29 @@ Example:
 
 pfSense
 
-&#x20;  |
+   |
 
-&#x20;  | UDP/TCP 514
+   | UDP/TCP 514
 
-&#x20;  v
+   v
 
 RHEL rsyslog
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Azure Monitor Agent
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Data Collection Rule
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Log Analytics
 
@@ -788,13 +788,13 @@ Syslog
 
 | project TimeGenerated,
 
-&#x20;         HostName,
+          HostName,
 
-&#x20;         Facility,
+          Facility,
 
-&#x20;         SeverityLevel,
+          SeverityLevel,
 
-&#x20;         SyslogMessage
+          SyslogMessage
 
 | order by TimeGenerated desc
 
@@ -854,45 +854,45 @@ Follow the data path in order:
 
 Network Device
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 RHEL Network Interface
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 rsyslog
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 Local Log
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 Azure Monitor Agent
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 Data Collection Rule
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 Log Analytics
 
-&#x20;    |
+     |
 
-&#x20;    v
+     v
 
 Microsoft Sentinel
 

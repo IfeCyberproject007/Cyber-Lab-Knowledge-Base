@@ -54,17 +54,17 @@ Example:
 
 ```text
 
-&#x20;            Flat Network
+             Flat Network
 
 
 
-&#x20;                Switch
+                 Switch
 
-&#x20;         \_\_\_\_\_\_\_\_\_|\_\_\_\_\_\_\_\_\_
+          \_\_\_\_\_\_\_\_\_|\_\_\_\_\_\_\_\_\_
 
-&#x20;        |         |         |
+         |         |         |
 
-&#x20;       PC       Server    ESXi
+        PC       Server    ESXi
 
 ```
 
@@ -76,19 +76,19 @@ VLANs logically separate the environment:
 
 ```text
 
-&#x20;                Cisco Switch
+                 Cisco Switch
 
-&#x20;               /      |      \\
+                /      |      \\
 
-&#x20;              /       |       \\
+               /       |       \\
 
-&#x20;         VLAN 10   VLAN 20   VLAN 30
+          VLAN 10   VLAN 20   VLAN 30
 
-&#x20;            |         |         |
+             |         |         |
 
-&#x20;         Clients     Lab      Servers /
+          Clients     Lab      Servers /
 
-&#x20;                              Management
+                               Management
 
 ```
 
@@ -204,11 +204,11 @@ Example:
 
 PC-A
 
-&#x20;|
+ |
 
 Port Gi0/2
 
-&#x20;|
+ |
 
 VLAN 10
 
@@ -224,11 +224,11 @@ and:
 
 Server-A
 
-&#x20;|
+ |
 
 Port Gi0/3
 
-&#x20;|
+ |
 
 VLAN 30
 
@@ -260,15 +260,15 @@ Example:
 
 Windows PC
 
-&#x20;   |
+    |
 
-&#x20;   |
+    |
 
 Cisco Access Port
 
-&#x20;   |
+    |
 
-&#x20;VLAN 10
+ VLAN 10
 
 ```
 
@@ -282,11 +282,11 @@ Cisco example:
 
 interface GigabitEthernet0/2
 
-&#x20;switchport mode access
+ switchport mode access
 
-&#x20;switchport access vlan 10
+ switchport access vlan 10
 
-&#x20;no shutdown
+ no shutdown
 
 ```
 
@@ -328,9 +328,9 @@ Cisco example:
 
 interface GigabitEthernet0/1
 
-&#x20;switchport mode trunk
+ switchport mode trunk
 
-&#x20;switchport trunk allowed vlan 10,20,30
+ switchport trunk allowed vlan 10,20,30
 
 ```
 
@@ -356,13 +356,13 @@ Conceptually:
 
 Ethernet Frame
 
-&#x20;     +
+      +
 
 802.1Q VLAN Tag
 
-&#x20;     |
+      |
 
-&#x20;     +---- VLAN ID
+      +---- VLAN ID
 
 ```
 
@@ -388,15 +388,15 @@ On an access port, traffic is normally presented to the endpoint without an 802.
 
 Endpoint
 
-&#x20;  |
+   |
 
 Untagged
 
-&#x20;  |
+   |
 
 Access Port
 
-&#x20;  |
+   |
 
 VLAN 10
 
@@ -412,7 +412,7 @@ Across a trunk:
 
 Switch
 
-&#x20;  |
+   |
 
 Tagged VLAN 10
 
@@ -420,7 +420,7 @@ Tagged VLAN 20
 
 Tagged VLAN 30
 
-&#x20;  |
+   |
 
 pfSense / ESXi
 
@@ -544,23 +544,23 @@ Conceptually:
 
 ```text
 
-&#x20;                  pfSense
+                   pfSense
 
-&#x20;                 /   |   \\
+                  /   |   \\
 
-&#x20;                /    |    \\
+                 /    |    \\
 
-&#x20;            VLAN10 VLAN20 VLAN30
+             VLAN10 VLAN20 VLAN30
 
-&#x20;                \\    |    /
+                 \\    |    /
 
-&#x20;                 \\   |   /
+                  \\   |   /
 
-&#x20;                   Trunk
+                    Trunk
 
-&#x20;                     |
+                      |
 
-&#x20;                Cisco Switch
+                 Cisco Switch
 
 ```
 
@@ -672,35 +672,35 @@ In this lab:
 
 VLAN 10 Device
 
-&#x20;     |
+      |
 
 Cisco Switch
 
-&#x20;     |
+      |
 
-&#x20;  Trunk
+   Trunk
 
-&#x20;     |
+      |
 
-&#x20;  pfSense
+   pfSense
 
-&#x20;     |
+      |
 
 Firewall Policy
 
-&#x20;     |
+      |
 
-&#x20;  pfSense
+   pfSense
 
-&#x20;     |
+      |
 
-&#x20;  Trunk
+   Trunk
 
-&#x20;     |
+      |
 
 Cisco Switch
 
-&#x20;     |
+      |
 
 VLAN 30 Device
 
@@ -732,11 +732,11 @@ For example:
 
 VLAN 10
 
-&#x20;  |
+   |
 
-&#x20;  | Allow HTTPS
+   | Allow HTTPS
 
-&#x20;  v
+   v
 
 VLAN 30 Server
 
@@ -752,11 +752,11 @@ while:
 
 VLAN 10
 
-&#x20;  |
+   |
 
-&#x20;  | Block unnecessary management access
+   | Block unnecessary management access
 
-&#x20;  X
+   X
 
 VLAN 30 Management Interface
 
@@ -788,25 +788,25 @@ Conceptually:
 
 Cisco Switch
 
-&#x20;    |
+     |
 
-&#x20;  Trunk
+   Trunk
 
-&#x20;    |
+     |
 
 ESXi Physical NIC
 
-&#x20;    |
+     |
 
 vSwitch / Distributed Switch
 
-&#x20;    |
+     |
 
-&#x20; Port Groups
+  Port Groups
 
-&#x20;  /   |   \\
+   /   |   \\
 
-&#x20; /    |    \\
+  /    |    \\
 
 10    20    30
 
@@ -876,31 +876,31 @@ Example for VLAN 30:
 
 VLAN 30 created on Cisco
 
-&#x20;         ↓
+          ↓
 
 VLAN 30 allowed on trunk
 
-&#x20;         ↓
+          ↓
 
 pfSense VLAN 30 interface
 
-&#x20;         ↓
+          ↓
 
 Gateway configured
 
-&#x20;         ↓
+          ↓
 
 Firewall policy configured
 
-&#x20;         ↓
+          ↓
 
 ESXi VLAN 30 port group
 
-&#x20;         ↓
+          ↓
 
 VM connected
 
-&#x20;         ↓
+          ↓
 
 Correct IP configuration
 
@@ -1038,35 +1038,35 @@ Use:
 
 Physical Link
 
-&#x20;    ↓
+     ↓
 
 Switch Port
 
-&#x20;    ↓
+     ↓
 
 Access VLAN / Trunk
 
-&#x20;    ↓
+     ↓
 
 VLAN Tag
 
-&#x20;    ↓
+     ↓
 
 pfSense Interface
 
-&#x20;    ↓
+     ↓
 
 IP Configuration
 
-&#x20;    ↓
+     ↓
 
 Firewall Rule
 
-&#x20;    ↓
+     ↓
 
 Routing
 
-&#x20;    ↓
+     ↓
 
 DNS
 
@@ -1334,9 +1334,9 @@ Example security zones:
 
 User Devices
 
-&#x20;    |
+     |
 
-&#x20;    X
+     X
 
 Management Systems
 

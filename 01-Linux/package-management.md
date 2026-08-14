@@ -574,23 +574,23 @@ Conceptually:
 
 CVE Identified
 
-&#x20;    ↓
+     ↓
 
 Affected Package?
 
-&#x20;    ↓
+     ↓
 
 Installed Version?
 
-&#x20;    ↓
+     ↓
 
 Fixed Version Available?
 
-&#x20;    ↓
+     ↓
 
 Patch
 
-&#x20;    ↓
+     ↓
 
 Validate
 
@@ -1160,11 +1160,11 @@ Conceptually:
 
 Application
 
-&#x20;   ↓
+    ↓
 
 Library A
 
-&#x20;   ↓
+    ↓
 
 Library B
 
@@ -1584,31 +1584,31 @@ A typical workflow:
 
 Vulnerability Detected
 
-&#x20;       ↓
+        ↓
 
 Identify Package
 
-&#x20;       ↓
+        ↓
 
 Check Installed Version
 
-&#x20;       ↓
+        ↓
 
 Review Security Advisory
 
-&#x20;       ↓
+        ↓
 
 Update Package
 
-&#x20;       ↓
+        ↓
 
 Restart Service / Reboot if Required
 
-&#x20;       ↓
+        ↓
 
 Validate Functionality
 
-&#x20;       ↓
+        ↓
 
 Rescan / Verify Remediation
 
@@ -1690,19 +1690,19 @@ For the lab Syslog server:
 
 pfSense
 
-&#x20;  ↓
+   ↓
 
 RHEL rsyslog
 
-&#x20;  ↓
+   ↓
 
 Azure Monitor Agent
 
-&#x20;  ↓
+   ↓
 
 Log Analytics
 
-&#x20;  ↓
+   ↓
 
 Microsoft Sentinel
 

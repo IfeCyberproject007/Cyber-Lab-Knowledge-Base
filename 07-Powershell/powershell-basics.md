@@ -350,15 +350,15 @@ Conceptually:
 
 Get Services
 
-&#x20;    ↓
+     ↓
 
 Pipeline
 
-&#x20;    ↓
+     ↓
 
 Filter Objects
 
-&#x20;    ↓
+     ↓
 
 Running Services
 
@@ -616,11 +616,11 @@ Multiple values can be stored in an array.
 
 $Servers = @(
 
-&#x20;   "DC01",
+    "DC01",
 
-&#x20;   "SERVER01",
+    "SERVER01",
 
-&#x20;   "SERVER02"
+    "SERVER02"
 
 )
 
@@ -656,7 +656,7 @@ Process multiple objects:
 
 foreach ($Server in $Servers) {
 
-&#x20;   Write-Host $Server
+    Write-Host $Server
 
 }
 
@@ -676,7 +676,7 @@ SERVER01
 
 SERVER02
 
-&#x20;  ↓
+   ↓
 
 Process each object
 
@@ -700,7 +700,7 @@ Another method is:
 
 $Servers | ForEach-Object {
 
-&#x20;   Write-Host $\_
+    Write-Host $\_
 
 }
 
@@ -728,13 +728,13 @@ $Service = Get-Service WinDefend
 
 if ($Service.Status -eq "Running") {
 
-&#x20;   Write-Host "Microsoft Defender service is running"
+    Write-Host "Microsoft Defender service is running"
 
 }
 
 else {
 
-&#x20;   Write-Host "Microsoft Defender service is not running"
+    Write-Host "Microsoft Defender service is not running"
 
 }
 
@@ -824,9 +824,9 @@ Get-Service |
 
 Where-Object {
 
-&#x20;   $\_.Status -eq "Running" -and
+    $\_.Status -eq "Running" -and
 
-&#x20;   $\_.Name -like "\*Win\*"
+    $\_.Name -like "\*Win\*"
 
 }
 
@@ -1598,13 +1598,13 @@ function Get-SystemSummary {
 
 
 
-&#x20;   Get-ComputerInfo |
+    Get-ComputerInfo |
 
-&#x20;   Select-Object WindowsProductName,
+    Select-Object WindowsProductName,
 
-&#x20;                 WindowsVersion,
+                  WindowsVersion,
 
-&#x20;                 CsName
+                  CsName
 
 }
 
@@ -1642,7 +1642,7 @@ try {
 
 
 
-&#x20;   Get-Content C:\\Temp\\security.log -ErrorAction Stop
+    Get-Content C:\\Temp\\security.log -ErrorAction Stop
 
 
 
@@ -1652,7 +1652,7 @@ catch {
 
 
 
-&#x20;   Write-Host "Unable to read the file."
+    Write-Host "Unable to read the file."
 
 }
 
@@ -1924,15 +1924,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1960,19 +1960,19 @@ When using PowerShell administratively:
 
 Understand command
 
-&#x20;     ↓
+      ↓
 
 Test safely
 
-&#x20;     ↓
+      ↓
 
 Use least privilege
 
-&#x20;     ↓
+      ↓
 
 Validate result
 
-&#x20;     ↓
+      ↓
 
 Document change
 

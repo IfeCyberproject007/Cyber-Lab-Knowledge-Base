@@ -34,35 +34,35 @@ The logging path is:
 
 Network Device
 
-&#x20;    ↓
+     ↓
 
 Syslog
 
-&#x20;    ↓
+     ↓
 
 RHEL Linux Collector
 
-&#x20;    ↓
+     ↓
 
 rsyslog
 
-&#x20;    ↓
+     ↓
 
 Azure Arc
 
-&#x20;    ↓
+     ↓
 
 Azure Monitor Agent
 
-&#x20;    ↓
+     ↓
 
 Data Collection Rule
 
-&#x20;    ↓
+     ↓
 
 Log Analytics Workspace
 
-&#x20;    ↓
+     ↓
 
 Microsoft Sentinel
 
@@ -136,31 +136,31 @@ Use:
 
 Source
 
-&#x20; ↓
+  ↓
 
 Network
 
-&#x20; ↓
+  ↓
 
 Collector
 
-&#x20; ↓
+  ↓
 
 Local Logging
 
-&#x20; ↓
+  ↓
 
 Azure Agent
 
-&#x20; ↓
+  ↓
 
 DCR
 
-&#x20; ↓
+  ↓
 
 Workspace
 
-&#x20; ↓
+  ↓
 
 Sentinel
 
@@ -326,15 +326,15 @@ If packets appear:
 
 Source device
 
-&#x20;     ↓
+      ↓
 
 Network
 
-&#x20;     ↓
+      ↓
 
 RHEL server
 
-&#x20;     ✓
+      ✓
 
 ```
 
@@ -784,23 +784,23 @@ If events appear locally:
 
 Source
 
-&#x20;  ✓
+   ✓
 
 Network
 
-&#x20;  ✓
+   ✓
 
 RHEL
 
-&#x20;  ✓
+   ✓
 
 rsyslog
 
-&#x20;  ✓
+   ✓
 
 Local log
 
-&#x20;  ✓
+   ✓
 
 ```
 
@@ -994,11 +994,11 @@ Think of the DCR as:
 
 What data?
 
-&#x20;    +
+     +
 
 From which resource?
 
-&#x20;    +
+     +
 
 Send it where?
 
@@ -1034,15 +1034,15 @@ Review:
 
 Azure Portal
 
-&#x20;  ↓
+   ↓
 
 Monitor
 
-&#x20;  ↓
+   ↓
 
 Data Collection Rules
 
-&#x20;  ↓
+   ↓
 
 Resources
 
@@ -1102,13 +1102,13 @@ Syslog
 
 | summarize
 
-&#x20;   Events = count(),
+    Events = count(),
 
-&#x20;   FirstSeen = min(TimeGenerated),
+    FirstSeen = min(TimeGenerated),
 
-&#x20;   LastSeen = max(TimeGenerated)
+    LastSeen = max(TimeGenerated)
 
-&#x20;   by Computer
+    by Computer
 
 | order by Events desc
 
@@ -1206,13 +1206,13 @@ Syslog
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   ProcessName,
+    ProcessName,
 
-&#x20;   SyslogMessage
+    SyslogMessage
 
 | order by TimeGenerated desc
 
@@ -1898,35 +1898,35 @@ A successful resolution should be validated end-to-end.
 
 Generate pfSense traffic
 
-&#x20;       ↓
+        ↓
 
 tcpdump sees packet on RHEL
 
-&#x20;       ↓
+        ↓
 
 rsyslog processes event
 
-&#x20;       ↓
+        ↓
 
 Local log receives event
 
-&#x20;       ↓
+        ↓
 
 AMA collects event
 
-&#x20;       ↓
+        ↓
 
 DCR routes event
 
-&#x20;       ↓
+        ↓
 
 Log Analytics receives event
 
-&#x20;       ↓
+        ↓
 
 KQL returns event
 
-&#x20;       ↓
+        ↓
 
 Sentinel can use event
 

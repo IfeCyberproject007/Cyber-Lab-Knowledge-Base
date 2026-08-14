@@ -100,11 +100,11 @@ Think of it as:
 
 Table
 
-&#x20; ↓
+  ↓
 
 Filter
 
-&#x20; ↓
+  ↓
 
 Select Columns
 
@@ -216,13 +216,13 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   EventID
+    EventID
 
 ```
 
@@ -486,11 +486,11 @@ SecurityEvent
 
 | project
 
-&#x20;   Timestamp = TimeGenerated,
+    Timestamp = TimeGenerated,
 
-&#x20;   Device = Computer,
+    Device = Computer,
 
-&#x20;   Username = Account
+    Username = Account
 
 ```
 
@@ -590,9 +590,9 @@ DeviceProcessEvents
 
 | where FileName in (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "cmd.exe"
+    "cmd.exe"
 
 )
 
@@ -618,9 +618,9 @@ DeviceProcessEvents
 
 | where FileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
@@ -698,11 +698,11 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest"
+    "Invoke-WebRequest"
 
 )
 
@@ -876,11 +876,11 @@ SecurityEvent
 
 | where TimeGenerated between (
 
-&#x20;   datetime(2026-08-01 00:00:00)
+    datetime(2026-08-01 00:00:00)
 
-&#x20;   ..
+    ..
 
-&#x20;   datetime(2026-08-02 00:00:00)
+    datetime(2026-08-02 00:00:00)
 
 )
 
@@ -932,7 +932,7 @@ SecurityEvent
 
 | summarize FailedAttempts=count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 ```
 
@@ -956,11 +956,11 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp)
+    LastSeen=max(Timestamp)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 ```
 
@@ -1006,9 +1006,9 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   Devices=make\_set(DeviceName, 20)
+    Devices=make\_set(DeviceName, 20)
 
-&#x20;   by FileName
+    by FileName
 
 ```
 
@@ -1036,7 +1036,7 @@ Syslog
 
 | summarize Events=count()
 
-&#x20;   by bin(TimeGenerated, 1h)
+    by bin(TimeGenerated, 1h)
 
 ```
 
@@ -1094,23 +1094,23 @@ A useful basic workflow is:
 
 Start Broad
 
-&#x20;  ↓
+   ↓
 
 Confirm Table
 
-&#x20;  ↓
+   ↓
 
 Filter Time
 
-&#x20;  ↓
+   ↓
 
 Filter Event
 
-&#x20;  ↓
+   ↓
 
 Project Useful Fields
 
-&#x20;  ↓
+   ↓
 
 Sort
 
@@ -1132,13 +1132,13 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress
+    IpAddress
 
 | order by TimeGenerated desc
 
@@ -1164,13 +1164,13 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1194,15 +1194,15 @@ Syslog
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   HostName,
+    HostName,
 
-&#x20;   ProcessName,
+    ProcessName,
 
-&#x20;   SeverityLevel,
+    SeverityLevel,
 
-&#x20;   SyslogMessage
+    SyslogMessage
 
 | order by TimeGenerated desc
 
@@ -1460,23 +1460,23 @@ DeviceProcessEvents
 
 | where FileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 

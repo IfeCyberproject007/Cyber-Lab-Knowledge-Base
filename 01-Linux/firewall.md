@@ -38,29 +38,29 @@ In the lab, `firewall` is particularly important on the RHEL Syslog server recei
 
 pfSense
 
-&#x20;  |
+   |
 
-&#x20;  | Syslog UDP/TCP 514
+   | Syslog UDP/TCP 514
 
-&#x20;  v
+   v
 
 RHEL Firewall
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 rsyslog
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Azure Monitor Agent
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Microsoft Sentinel
 
@@ -272,7 +272,7 @@ Example:
 
 public
 
-&#x20; interfaces: ens192
+  interfaces: ens192
 
 ```
 
@@ -286,7 +286,7 @@ This means:
 
 Interface ens192
 
-&#x20;      ↓
+       ↓
 
 Public Zone
 
@@ -608,7 +608,7 @@ An important `firewalld` concept is:
 
 Runtime Configuration
 
-&#x20;       =
+        =
 
 Current active configuration
 
@@ -624,7 +624,7 @@ and:
 
 Permanent Configuration
 
-&#x20;       =
+        =
 
 Configuration retained after reload/reboot
 
@@ -902,15 +902,15 @@ Conceptually:
 
 Firewall permits 514
 
-&#x20;       ↓
+        ↓
 
 Is rsyslog listening?
 
-&#x20;       ↓
+        ↓
 
 Is traffic arriving?
 
-&#x20;       ↓
+        ↓
 
 Is rsyslog processing it?
 
@@ -972,11 +972,11 @@ pfSense
 
 10.1.30.1
 
-&#x20;    |
+     |
 
-&#x20;    | Syslog 514
+     | Syslog 514
 
-&#x20;    v
+     v
 
 RHEL
 
@@ -1018,35 +1018,35 @@ For the Syslog pipeline:
 
 pfSense
 
-&#x20;  ↓
+   ↓
 
 Network
 
-&#x20;  ↓
+   ↓
 
 firewalld
 
-&#x20;  ↓
+   ↓
 
 rsyslog
 
-&#x20;  ↓
+   ↓
 
 Local Log File
 
-&#x20;  ↓
+   ↓
 
 Azure Monitor Agent
 
-&#x20;  ↓
+   ↓
 
 Data Collection Rule
 
-&#x20;  ↓
+   ↓
 
 Log Analytics
 
-&#x20;  ↓
+   ↓
 
 Microsoft Sentinel
 
@@ -1410,11 +1410,11 @@ Example concept:
 
 Allow a particular source
 
-&#x20;       ↓
+        ↓
 
 Specific port
 
-&#x20;       ↓
+        ↓
 
 Specific protocol
 
@@ -1430,7 +1430,7 @@ Example:
 
 sudo firewall-cmd --zone=public \\
 
-&#x20; --add-rich-rule='rule family="ipv4" source address="10.1.30.1" port port="514" protocol="udp" accept'
+  --add-rich-rule='rule family="ipv4" source address="10.1.30.1" port port="514" protocol="udp" accept'
 
 ```
 
@@ -1452,7 +1452,7 @@ This could restrict UDP Syslog to a specific source rather than allowing the por
 
 sudo firewall-cmd --zone=public --permanent \\
 
-&#x20; --add-rich-rule='rule family="ipv4" source address="10.1.30.1" port port="514" protocol="udp" accept'
+  --add-rich-rule='rule family="ipv4" source address="10.1.30.1" port port="514" protocol="udp" accept'
 
 ```
 
@@ -1536,11 +1536,11 @@ For example:
 
 pfSense
 
-&#x20;  |
+   |
 
-&#x20;  | UDP 514
+   | UDP 514
 
-&#x20;  v
+   v
 
 RHEL Syslog Collector
 
@@ -1920,15 +1920,15 @@ Conceptually:
 
 Administrator
 
-&#x20;    ↓
+     ↓
 
 firewall-cmd
 
-&#x20;    ↓
+     ↓
 
 firewalld
 
-&#x20;    ↓
+     ↓
 
 Underlying packet filtering
 
@@ -2054,51 +2054,51 @@ This provides four different validation points.
 
 Port allowed?
 
-&#x20;  |
+   |
 
-&#x20;  +-- NO → Check firewalld
+   +-- NO → Check firewalld
 
-&#x20;  |
+   |
 
-&#x20;  +-- YES
+   +-- YES
 
-&#x20;        ↓
+         ↓
 
 Service listening?
 
-&#x20;  |
+   |
 
-&#x20;  +-- NO → Check rsyslog
+   +-- NO → Check rsyslog
 
-&#x20;  |
+   |
 
-&#x20;  +-- YES
+   +-- YES
 
-&#x20;        ↓
+         ↓
 
 Packets arriving?
 
-&#x20;  |
+   |
 
-&#x20;  +-- NO → Check network/pfSense/VLAN
+   +-- NO → Check network/pfSense/VLAN
 
-&#x20;  |
+   |
 
-&#x20;  +-- YES
+   +-- YES
 
-&#x20;        ↓
+         ↓
 
 Log file updating?
 
-&#x20;  |
+   |
 
-&#x20;  +-- NO → Check rsyslog/permissions/SELinux
+   +-- NO → Check rsyslog/permissions/SELinux
 
-&#x20;  |
+   |
 
-&#x20;  +-- YES
+   +-- YES
 
-&#x20;        ↓
+         ↓
 
 Check AMA / Sentinel pipeline
 

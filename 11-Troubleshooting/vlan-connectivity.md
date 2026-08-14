@@ -22,31 +22,31 @@ The troubleshooting process focuses on identifying whether a connectivity proble
 
 Endpoint
 
-&#x20;  ↓
+   ↓
 
 Switch Port
 
-&#x20;  ↓
+   ↓
 
 VLAN
 
-&#x20;  ↓
+   ↓
 
 Trunk
 
-&#x20;  ↓
+   ↓
 
 Gateway
 
-&#x20;  ↓
+   ↓
 
 Routing
 
-&#x20;  ↓
+   ↓
 
 Firewall
 
-&#x20;  ↓
+   ↓
 
 Destination
 
@@ -102,29 +102,29 @@ Example infrastructure:
 
 pfSense
 
-&#x20;  │
+   │
 
-&#x20;  │ VLAN Routing / Firewall
+   │ VLAN Routing / Firewall
 
-&#x20;  │
+   │
 
 Cisco Switch
 
-&#x20;  │
+   │
 
-&#x20;  ├── VLAN 10
+   ├── VLAN 10
 
-&#x20;  │     └── Endpoint devices
+   │     └── Endpoint devices
 
-&#x20;  │
+   │
 
-&#x20;  └── VLAN 30
+   └── VLAN 30
 
-&#x20;        ├── ESXi
+         ├── ESXi
 
-&#x20;        ├── Domain Controller
+         ├── Domain Controller
 
-&#x20;        └── RHEL Syslog Server
+         └── RHEL Syslog Server
 
 ```
 
@@ -386,9 +386,9 @@ An endpoint access port may resemble:
 
 interface GigabitEthernet0/<PORT>
 
-&#x20;switchport mode access
+ switchport mode access
 
-&#x20;switchport access vlan 10
+ switchport access vlan 10
 
 ```
 
@@ -508,9 +508,9 @@ Example:
 
 interface GigabitEthernet0/1
 
-&#x20;switchport mode trunk
+ switchport mode trunk
 
-&#x20;switchport trunk allowed vlan 10,20,30
+ switchport trunk allowed vlan 10,20,30
 
 ```
 
@@ -762,7 +762,7 @@ Example:
 
 VLAN 30 Server A
 
-&#x20;      ↓
+       ↓
 
 VLAN 30 Server B
 
@@ -808,7 +808,7 @@ Example:
 
 VLAN 10 Endpoint
 
-&#x20;     ↓
+      ↓
 
 10.1.30.100
 
@@ -872,7 +872,7 @@ For example:
 
 VLAN 10 client
 
-&#x20;     ↓
+      ↓
 
 VLAN 30 server
 
@@ -1216,27 +1216,27 @@ If traffic appears on the destination server:
 
 Source
 
-&#x20; ↓
+  ↓
 
 Switch
 
-&#x20; ↓
+  ↓
 
 VLAN
 
-&#x20; ↓
+  ↓
 
 pfSense
 
-&#x20; ↓
+  ↓
 
 Routing
 
-&#x20; ↓
+  ↓
 
 Destination NIC
 
-&#x20; ✓
+  ✓
 
 ```
 
@@ -1410,47 +1410,47 @@ Use a consistent order:
 
 1\. Physical link
 
-&#x20;      ↓
+       ↓
 
 2\. Endpoint IP
 
-&#x20;      ↓
+       ↓
 
 3\. Switch access port
 
-&#x20;      ↓
+       ↓
 
 4\. VLAN membership
 
-&#x20;      ↓
+       ↓
 
 5\. Trunk
 
-&#x20;      ↓
+       ↓
 
 6\. Local gateway
 
-&#x20;      ↓
+       ↓
 
 7\. pfSense interface
 
-&#x20;      ↓
+       ↓
 
 8\. Routing
 
-&#x20;      ↓
+       ↓
 
 9\. pfSense firewall
 
-&#x20;      ↓
+       ↓
 
 10\. Destination firewall
 
-&#x20;      ↓
+       ↓
 
 11\. Listening service
 
-&#x20;      ↓
+       ↓
 
 12\. DNS/application
 
@@ -1650,31 +1650,31 @@ After correcting the problem, validate the complete path.
 
 Endpoint receives correct IP
 
-&#x20;       ↓
+        ↓
 
 Endpoint reaches local gateway
 
-&#x20;       ↓
+        ↓
 
 Correct VLAN confirmed
 
-&#x20;       ↓
+        ↓
 
 Trunk carries required VLAN
 
-&#x20;       ↓
+        ↓
 
 pfSense routes traffic
 
-&#x20;       ↓
+        ↓
 
 Firewall permits required flow
 
-&#x20;       ↓
+        ↓
 
 Destination receives traffic
 
-&#x20;       ↓
+        ↓
 
 Required service responds
 

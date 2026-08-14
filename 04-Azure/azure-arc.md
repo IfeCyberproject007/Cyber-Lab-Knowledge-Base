@@ -62,43 +62,43 @@ Azure Arc can be used to:
 
 VMware ESXi / vSphere
 
-&#x20;       |
+        |
 
-&#x20;       +-----------------------+
+        +-----------------------+
 
-&#x20;       |                       |
+        |                       |
 
-&#x20;Windows Servers          RHEL Server
+ Windows Servers          RHEL Server
 
-&#x20;       |                       |
+        |                       |
 
-&#x20;       +------- Azure Arc -----+
+        +------- Azure Arc -----+
 
-&#x20;                   |
+                    |
 
-&#x20;                   v
+                    v
 
-&#x20;              Microsoft Azure
+               Microsoft Azure
 
-&#x20;                   |
+                    |
 
-&#x20;         +---------+---------+
+          +---------+---------+
 
-&#x20;         |                   |
+          |                   |
 
-&#x20;  Azure Monitor Agent    Azure Services
+   Azure Monitor Agent    Azure Services
 
-&#x20;         |
+          |
 
-&#x20;         v
+          v
 
-&#x20;  Log Analytics Workspace
+   Log Analytics Workspace
 
-&#x20;         |
+          |
 
-&#x20;         v
+          v
 
-&#x20;   Microsoft Sentinel
+    Microsoft Sentinel
 
 ```
 
@@ -366,7 +366,7 @@ In the Azure portal:
 
 Azure Arc
 
-&#x20;   ↓
+    ↓
 
 Machines
 
@@ -490,19 +490,19 @@ The architecture becomes:
 
 On-Premises Server
 
-&#x20;       ↓
+        ↓
 
 Azure Arc
 
-&#x20;       ↓
+        ↓
 
 Azure Monitor Agent
 
-&#x20;       ↓
+        ↓
 
 Data Collection Rule
 
-&#x20;       ↓
+        ↓
 
 Log Analytics Workspace
 
@@ -530,31 +530,31 @@ For Linux Syslog collection:
 
 Network Device
 
-&#x20;     ↓
+      ↓
 
-&#x20;  Syslog
+   Syslog
 
-&#x20;     ↓
+      ↓
 
 RHEL Syslog Collector
 
-&#x20;     ↓
+      ↓
 
 Azure Arc
 
-&#x20;     ↓
+      ↓
 
 Azure Monitor Agent
 
-&#x20;     ↓
+      ↓
 
 Data Collection Rule
 
-&#x20;     ↓
+      ↓
 
 Log Analytics Workspace
 
-&#x20;     ↓
+      ↓
 
 Microsoft Sentinel
 
@@ -586,7 +586,7 @@ Think of the components separately:
 
 Azure Arc
 
-&#x20;   =
+    =
 
 Connects and manages the hybrid server
 
@@ -594,7 +594,7 @@ Connects and manages the hybrid server
 
 Azure Monitor Agent
 
-&#x20;   =
+    =
 
 Collects configured telemetry
 
@@ -602,7 +602,7 @@ Collects configured telemetry
 
 Data Collection Rule
 
-&#x20;   =
+    =
 
 Defines what telemetry should be collected and where it should go
 
@@ -610,7 +610,7 @@ Defines what telemetry should be collected and where it should go
 
 Log Analytics
 
-&#x20;   =
+    =
 
 Stores and makes the data queryable
 
@@ -618,7 +618,7 @@ Stores and makes the data queryable
 
 Microsoft Sentinel
 
-&#x20;   =
+    =
 
 Provides SIEM detection, investigation and response
 
@@ -950,39 +950,39 @@ Azure Arc
 
 Server
 
-&#x20; ↓
+  ↓
 
 Network Connectivity
 
-&#x20; ↓
+  ↓
 
 DNS
 
-&#x20; ↓
+  ↓
 
 HTTPS 443
 
-&#x20; ↓
+  ↓
 
 Connected Machine Agent
 
-&#x20; ↓
+  ↓
 
 Azure Arc Status
 
-&#x20; ↓
+  ↓
 
 Extensions
 
-&#x20; ↓
+  ↓
 
 Azure Monitor Agent
 
-&#x20; ↓
+  ↓
 
 Data Collection Rule
 
-&#x20; ↓
+  ↓
 
 Log Analytics
 

@@ -22,39 +22,39 @@ The basic workflow is:
 
 Telemetry
 
-&#x20;   ↓
+    ↓
 
 Detection
 
-&#x20;   ↓
+    ↓
 
 Alert
 
-&#x20;   ↓
+    ↓
 
 Incident
 
-&#x20;   ↓
+    ↓
 
 Triage
 
-&#x20;   ↓
+    ↓
 
 Investigation
 
-&#x20;   ↓
+    ↓
 
 Containment / Remediation
 
-&#x20;   ↓
+    ↓
 
 Recovery
 
-&#x20;   ↓
+    ↓
 
 Closure
 
-&#x20;   ↓
+    ↓
 
 Detection Improvement
 
@@ -82,11 +82,11 @@ An incident is the investigation container used to manage related security activ
 
 Analytics Rule
 
-&#x20;     ↓
+      ↓
 
 Security Alert
 
-&#x20;     ↓
+      ↓
 
 Sentinel Incident
 
@@ -246,19 +246,19 @@ A basic workflow:
 
 New
 
-&#x20;↓
+ ↓
 
 Assigned / Active
 
-&#x20;↓
+ ↓
 
 Investigated
 
-&#x20;↓
+ ↓
 
 Resolved
 
-&#x20;↓
+ ↓
 
 Closed
 
@@ -340,35 +340,35 @@ Could this be legitimate activity?
 
 Incident Received
 
-&#x20;      ↓
+       ↓
 
 Review Alert
 
-&#x20;      ↓
+       ↓
 
 Review Entities
 
-&#x20;      ↓
+       ↓
 
 Validate Evidence
 
-&#x20;      ↓
+       ↓
 
 Check Related Activity
 
-&#x20;      ↓
+       ↓
 
 Known Benign?
 
-&#x20;   /       \\
+    /       \\
 
-&#x20; YES       NO
+  YES       NO
 
-&#x20;  |         |
+   |         |
 
-&#x20;Tune      Investigate
+ Tune      Investigate
 
-&#x20;Rule        Further
+ Rule        Further
 
 ```
 
@@ -472,13 +472,13 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress
+    IpAddress
 
 | order by TimeGenerated desc
 
@@ -504,15 +504,15 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress,
+    IpAddress,
 
-&#x20;   LogonType
+    LogonType
 
 | order by TimeGenerated desc
 
@@ -552,17 +552,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp desc
 
@@ -624,17 +624,17 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -660,17 +660,17 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -700,13 +700,13 @@ Syslog
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   HostName,
+    HostName,
 
-&#x20;   SeverityLevel,
+    SeverityLevel,
 
-&#x20;   SyslogMessage
+    SyslogMessage
 
 | order by TimeGenerated desc
 
@@ -794,19 +794,19 @@ Good incident investigation correlates:
 
 Identity
 
-&#x20;  +
+   +
 
 Endpoint
 
-&#x20;  +
+   +
 
 Network
 
-&#x20;  +
+   +
 
 Firewall
 
-&#x20;  +
+   +
 
 Cloud
 
@@ -902,11 +902,11 @@ Example:
 
 Administrative PowerShell
 
-&#x20;      ↓
+       ↓
 
 Detection triggers correctly
 
-&#x20;      ↓
+       ↓
 
 Activity confirmed legitimate
 
@@ -1142,35 +1142,35 @@ Example:
 
 Security Event
 
-&#x20;     ↓
+      ↓
 
 MSP / SOC Detection
 
-&#x20;     ↓
+      ↓
 
 Initial Triage
 
-&#x20;     ↓
+      ↓
 
 Escalation
 
-&#x20;     ↓
+      ↓
 
 Internal Security Analyst
 
-&#x20;     ↓
+      ↓
 
 Additional Investigation
 
-&#x20;     ↓
+      ↓
 
 Validation
 
-&#x20;     ↓
+      ↓
 
 Remediation
 
-&#x20;     ↓
+      ↓
 
 Feedback / Closure
 
@@ -1272,25 +1272,25 @@ Example:
 
 Incident Created
 
-&#x20;      ↓
+       ↓
 
 Automation Rule
 
-&#x20;      |
+       |
 
-&#x20;      +--> Assign Owner
+       +--> Assign Owner
 
-&#x20;      |
+       |
 
-&#x20;      +--> Add Tag
+       +--> Add Tag
 
-&#x20;      |
+       |
 
-&#x20;      +--> Change Severity
+       +--> Change Severity
 
-&#x20;      |
+       |
 
-&#x20;      +--> Run Playbook
+       +--> Run Playbook
 
 ```
 
@@ -1312,15 +1312,15 @@ Example:
 
 Sentinel Incident
 
-&#x20;      ↓
+       ↓
 
 Automation Rule
 
-&#x20;      ↓
+       ↓
 
 Logic App Playbook
 
-&#x20;      ↓
+       ↓
 
 Email Notification
 
@@ -1448,23 +1448,23 @@ Incident management should improve detection engineering.
 
 Detection
 
-&#x20;   ↓
+    ↓
 
 Incident
 
-&#x20;   ↓
+    ↓
 
 Investigation
 
-&#x20;   ↓
+    ↓
 
 Lessons Learned
 
-&#x20;   ↓
+    ↓
 
 Rule Tuning
 
-&#x20;   ↓
+    ↓
 
 Improved Detection
 

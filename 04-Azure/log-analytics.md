@@ -30,45 +30,45 @@ In my lab, the workspace receives telemetry from Azure Arc-enabled systems and n
 
 pfSense / Cisco
 
-&#x20;     |
+      |
 
-&#x20;     | Syslog
+      | Syslog
 
-&#x20;     v
+      v
 
 RHEL Syslog Collector
 
-&#x20;     |
+      |
 
-&#x20;     | Azure Arc
+      | Azure Arc
 
-&#x20;     | Azure Monitor Agent
+      | Azure Monitor Agent
 
-&#x20;     v
+      v
 
 Data Collection Rule
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Log Analytics Workspace
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Microsoft Sentinel
 
-&#x20;     |
+      |
 
-&#x20;     +--> Analytics Rules
+      +--> Analytics Rules
 
-&#x20;     +--> Alerts
+      +--> Alerts
 
-&#x20;     +--> Incidents
+      +--> Incidents
 
-&#x20;     +--> Automation
+      +--> Automation
 
 ```
 
@@ -298,15 +298,15 @@ Syslog
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   HostName,
+    HostName,
 
-&#x20;   Facility,
+    Facility,
 
-&#x20;   SeverityLevel,
+    SeverityLevel,
 
-&#x20;   SyslogMessage
+    SyslogMessage
 
 | order by TimeGenerated desc
 
@@ -556,13 +556,13 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress
+    IpAddress
 
 | order by TimeGenerated desc
 
@@ -588,7 +588,7 @@ SecurityEvent
 
 | summarize FailedAttempts=count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | where FailedAttempts > 5
 
@@ -786,35 +786,35 @@ Follow the telemetry path:
 
 Source Device
 
-&#x20;    ↓
+     ↓
 
 Network
 
-&#x20;    ↓
+     ↓
 
 RHEL
 
-&#x20;    ↓
+     ↓
 
 rsyslog
 
-&#x20;    ↓
+     ↓
 
 Azure Arc
 
-&#x20;    ↓
+     ↓
 
 AMA
 
-&#x20;    ↓
+     ↓
 
 DCR
 
-&#x20;    ↓
+     ↓
 
 Log Analytics
 
-&#x20;    ↓
+     ↓
 
 Sentinel
 

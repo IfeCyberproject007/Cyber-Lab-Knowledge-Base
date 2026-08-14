@@ -118,17 +118,17 @@ DeviceInfo
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   OSPlatform,
+    OSPlatform,
 
-&#x20;   OSVersion,
+    OSVersion,
 
-&#x20;   RiskScore,
+    RiskScore,
 
-&#x20;   ExposureLevel
+    ExposureLevel
 
 | order by DeviceName asc
 
@@ -158,19 +158,19 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -196,23 +196,23 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA1,
+    SHA1,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -238,17 +238,17 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp),
+    LastSeen=max(Timestamp),
 
-&#x20;   Executions=count(),
+    Executions=count(),
 
-&#x20;   Devices=dcount(DeviceName),
+    Devices=dcount(DeviceName),
 
-&#x20;   DeviceList=make\_set(DeviceName, 20)
+    DeviceList=make\_set(DeviceName, 20)
 
-&#x20;   by FileName, SHA1
+    by FileName, SHA1
 
 ```
 
@@ -274,13 +274,13 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   Executions=count(),
+    Executions=count(),
 
-&#x20;   DeviceCount=dcount(DeviceName),
+    DeviceCount=dcount(DeviceName),
 
-&#x20;   Devices=make\_set(DeviceName, 20)
+    Devices=make\_set(DeviceName, 20)
 
-&#x20;   by FileName, SHA1
+    by FileName, SHA1
 
 | where DeviceCount <= 2
 
@@ -310,25 +310,25 @@ DeviceProcessEvents
 
 | where FileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath,
+    InitiatingProcessFolderPath,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -352,43 +352,43 @@ DeviceProcessEvents
 
 | where FileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessAccountName,
+    InitiatingProcessAccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath,
+    InitiatingProcessFolderPath,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -420,9 +420,9 @@ DeviceProcessEvents
 
 | where FileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
@@ -430,33 +430,33 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessAccountName,
+    InitiatingProcessAccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -484,23 +484,23 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath,
+    InitiatingProcessFolderPath,
 
-&#x20;   InitiatingProcessSHA1,
+    InitiatingProcessSHA1,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -524,31 +524,31 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "certutil",
+    "certutil",
 
-&#x20;   "bitsadmin",
+    "bitsadmin",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -572,31 +572,31 @@ DeviceProcessEvents
 
 | where FileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-enc"
+    "-enc"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -626,15 +626,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp desc
 
@@ -660,13 +660,13 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FailedAttempts=count(),
+    FailedAttempts=count(),
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp)
+    LastSeen=max(Timestamp)
 
-&#x20;   by AccountName, RemoteIP, DeviceName
+    by AccountName, RemoteIP, DeviceName
 
 | order by FailedAttempts desc
 
@@ -692,13 +692,13 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FailedAttempts=count(),
+    FailedAttempts=count(),
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp)
+    LastSeen=max(Timestamp)
 
-&#x20;   by AccountName, RemoteIP, DeviceName
+    by AccountName, RemoteIP, DeviceName
 
 | where FailedAttempts > 5
 
@@ -730,15 +730,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp desc
 
@@ -772,17 +772,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp desc
 
@@ -812,13 +812,13 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp),
+    LastSeen=max(Timestamp),
 
-&#x20;   Events=count()
+    Events=count()
 
-&#x20;   by DeviceName, RemoteIP, LogonType
+    by DeviceName, RemoteIP, LogonType
 
 | order by LastSeen desc
 
@@ -844,11 +844,11 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   UniqueSourceIPs=dcount(RemoteIP),
+    UniqueSourceIPs=dcount(RemoteIP),
 
-&#x20;   SourceIPs=make\_set(RemoteIP, 20)
+    SourceIPs=make\_set(RemoteIP, 20)
 
-&#x20;   by AccountName
+    by AccountName
 
 | order by UniqueSourceIPs desc
 
@@ -876,21 +876,21 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -916,19 +916,19 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -954,17 +954,17 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -988,27 +988,27 @@ DeviceNetworkEvents
 
 | where InitiatingProcessFileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1032,21 +1032,21 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA1,
+    SHA1,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -1072,21 +1072,21 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA1,
+    SHA1,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -1112,17 +1112,17 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -1148,13 +1148,13 @@ DeviceFileEvents
 
 | summarize
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp),
+    LastSeen=max(Timestamp),
 
-&#x20;   Devices=dcount(DeviceName),
+    Devices=dcount(DeviceName),
 
-&#x20;   DeviceList=make\_set(DeviceName, 50)
+    DeviceList=make\_set(DeviceName, 50)
 
 ```
 
@@ -1176,27 +1176,27 @@ DeviceFileEvents
 
 | where InitiatingProcessFileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1220,21 +1220,21 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1258,29 +1258,29 @@ DeviceRegistryEvents
 
 | where RegistryKey has\_any (
 
-&#x20;   @"\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+    @"\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
 
-&#x20;   @"\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce"
+    @"\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1312,21 +1312,21 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1354,27 +1354,27 @@ DeviceRegistryEvents
 
 | where InitiatingProcessFileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1450,15 +1450,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp asc
 
@@ -1488,11 +1488,11 @@ DeviceProcessEvents
 
 | where Timestamp between (
 
-&#x20;   AlertTime - 15m
+    AlertTime - 15m
 
-&#x20;   ..
+    ..
 
-&#x20;   AlertTime + 15m
+    AlertTime + 15m
 
 )
 
@@ -1500,15 +1500,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp asc
 
@@ -1530,65 +1530,65 @@ union
 
 (
 
-&#x20;   DeviceProcessEvents
+    DeviceProcessEvents
 
-&#x20;   | project
+    | project
 
-&#x20;       Timestamp,
+        Timestamp,
 
-&#x20;       DeviceName,
+        DeviceName,
 
-&#x20;       EventType="Process",
+        EventType="Process",
 
-&#x20;       Detail=ProcessCommandLine
-
-),
-
-(
-
-&#x20;   DeviceNetworkEvents
-
-&#x20;   | project
-
-&#x20;       Timestamp,
-
-&#x20;       DeviceName,
-
-&#x20;       EventType="Network",
-
-&#x20;       Detail=strcat(
-
-&#x20;           RemoteIP,
-
-&#x20;           ":",
-
-&#x20;           tostring(RemotePort)
-
-&#x20;       )
+        Detail=ProcessCommandLine
 
 ),
 
 (
 
-&#x20;   DeviceLogonEvents
+    DeviceNetworkEvents
 
-&#x20;   | project
+    | project
 
-&#x20;       Timestamp,
+        Timestamp,
 
-&#x20;       DeviceName,
+        DeviceName,
 
-&#x20;       EventType="Logon",
+        EventType="Network",
 
-&#x20;       Detail=strcat(
+        Detail=strcat(
 
-&#x20;           AccountName,
+            RemoteIP,
 
-&#x20;           " - ",
+            ":",
 
-&#x20;           ActionType
+            tostring(RemotePort)
 
-&#x20;       )
+        )
+
+),
+
+(
+
+    DeviceLogonEvents
+
+    | project
+
+        Timestamp,
+
+        DeviceName,
+
+        EventType="Logon",
+
+        Detail=strcat(
+
+            AccountName,
+
+            " - ",
+
+            ActionType
+
+        )
 
 )
 
@@ -1630,15 +1630,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -1664,15 +1664,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -1696,17 +1696,17 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp),
+    LastSeen=max(Timestamp),
 
-&#x20;   Executions=count(),
+    Executions=count(),
 
-&#x20;   Devices=dcount(DeviceName),
+    Devices=dcount(DeviceName),
 
-&#x20;   DeviceList=make\_set(DeviceName, 50)
+    DeviceList=make\_set(DeviceName, 50)
 
-&#x20;   by FileName, SHA1
+    by FileName, SHA1
 
 ```
 
@@ -1756,19 +1756,19 @@ Think:
 
 WHO
 
-&#x20;↓
+ ↓
 
 WHAT EXECUTED
 
-&#x20;↓
+ ↓
 
 WHERE IT CONNECTED
 
-&#x20;↓
+ ↓
 
 WHAT IT CREATED
 
-&#x20;↓
+ ↓
 
 WHAT IT CHANGED
 
@@ -1788,35 +1788,35 @@ WHAT IT CHANGED
 
 Alert
 
-&#x20; ↓
+  ↓
 
 Device
 
-&#x20; ↓
+  ↓
 
 User
 
-&#x20; ↓
+  ↓
 
 Process
 
-&#x20; ↓
+  ↓
 
 Command Line
 
-&#x20; ↓
+  ↓
 
 File / Hash
 
-&#x20; ↓
+  ↓
 
 Remote IP
 
-&#x20; ↓
+  ↓
 
 Registry
 
-&#x20; ↓
+  ↓
 
 Other Devices
 
@@ -1840,27 +1840,27 @@ Each artefact can become the starting point for another query.
 
 Start Broad
 
-&#x20;   ↓
+    ↓
 
 Confirm Telemetry
 
-&#x20;   ↓
+    ↓
 
 Filter Time
 
-&#x20;   ↓
+    ↓
 
 Filter Device
 
-&#x20;   ↓
+    ↓
 
 Filter Behaviour
 
-&#x20;   ↓
+    ↓
 
 Review Context
 
-&#x20;   ↓
+    ↓
 
 Pivot
 
@@ -1936,19 +1936,19 @@ A custom detection is designed for continuous monitoring.
 
 Hunting Query
 
-&#x20;    ↓
+     ↓
 
 Validate Behaviour
 
-&#x20;    ↓
+     ↓
 
 Understand Normal Activity
 
-&#x20;    ↓
+     ↓
 
 Tune
 
-&#x20;    ↓
+     ↓
 
 Custom Detection
 

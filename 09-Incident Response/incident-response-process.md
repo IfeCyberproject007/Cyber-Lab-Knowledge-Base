@@ -42,23 +42,23 @@ A typical incident-response lifecycle can be represented as:
 
 Preparation
 
-&#x20;   ↓
+    ↓
 
 Detection \& Analysis
 
-&#x20;   ↓
+    ↓
 
 Containment
 
-&#x20;   ↓
+    ↓
 
 Eradication
 
-&#x20;   ↓
+    ↓
 
 Recovery
 
-&#x20;   ↓
+    ↓
 
 Post-Incident Activity
 
@@ -82,47 +82,47 @@ The security lab combines several technologies that can contribute evidence duri
 
 Endpoints
 
-&#x20;  │
+   │
 
-&#x20;  ├── Windows Servers
+   ├── Windows Servers
 
-&#x20;  ├── Windows Clients
+   ├── Windows Clients
 
-&#x20;  └── Microsoft Defender for Endpoint
+   └── Microsoft Defender for Endpoint
 
-&#x20;             │
+              │
 
-&#x20;             ▼
+              ▼
 
-&#x20;      Microsoft Defender XDR
+       Microsoft Defender XDR
 
-&#x20;             │
+              │
 
-&#x20;             ▼
+              ▼
 
-&#x20;      Microsoft Sentinel
+       Microsoft Sentinel
 
-&#x20;             ▲
+              ▲
 
-&#x20;             │
+              │
 
-&#x20;       Log Analytics
+        Log Analytics
 
-&#x20;             ▲
+              ▲
 
-&#x20;             │
+              │
 
-&#x20;   ┌─────────┴─────────┐
+    ┌─────────┴─────────┐
 
-&#x20;   │                   │
+    │                   │
 
 Azure / Windows      RHEL Syslog
 
 Telemetry                ▲
 
-&#x20;                        │
+                         │
 
-&#x20;                     pfSense
+                      pfSense
 
 ```
 
@@ -490,29 +490,29 @@ A useful triage model is:
 
 Alert
 
-&#x20; ↓
+  ↓
 
 True Positive?
 
-&#x20; │
+  │
 
-&#x20; ├── No → False Positive / Benign Positive
+  ├── No → False Positive / Benign Positive
 
-&#x20; │
+  │
 
-&#x20; └── Yes
+  └── Yes
 
-&#x20;       ↓
+        ↓
 
-&#x20;     Severity?
+      Severity?
 
-&#x20;       ↓
+        ↓
 
-&#x20;     Scope?
+      Scope?
 
-&#x20;       ↓
+        ↓
 
-&#x20;     Impact?
+      Impact?
 
 ```
 
@@ -678,15 +678,15 @@ For example:
 
 Alert Time
 
-&#x20;   ↓
+    ↓
 
 \-30 minutes
 
-&#x20;   ↓
+    ↓
 
 Investigation Window
 
-&#x20;   ↓
+    ↓
 
 +30 minutes
 
@@ -876,11 +876,11 @@ Example relationship:
 
 winword.exe
 
-&#x20;    ↓
+     ↓
 
 powershell.exe
 
-&#x20;    ↓
+     ↓
 
 external network connection
 
@@ -912,7 +912,7 @@ Example:
 
 explorer.exe
 
-&#x20;   ↓
+    ↓
 
 powershell.exe
 
@@ -932,7 +932,7 @@ Whereas:
 
 winword.exe
 
-&#x20;   ↓
+    ↓
 
 powershell.exe
 
@@ -1052,9 +1052,9 @@ PowerShell example:
 
 Get-FileHash `
 
-&#x20;   "C:\\Path\\File.exe" `
+    "C:\\Path\\File.exe" `
 
-&#x20;   -Algorithm SHA256
+    -Algorithm SHA256
 
 ```
 
@@ -1250,23 +1250,23 @@ A useful workflow is:
 
 Incident
 
-&#x20;  ↓
+   ↓
 
 Alert
 
-&#x20;  ↓
+   ↓
 
 Device
 
-&#x20;  ↓
+   ↓
 
 Process Tree
 
-&#x20;  ↓
+   ↓
 
 Timeline
 
-&#x20;  ↓
+   ↓
 
 Advanced Hunting
 
@@ -1338,17 +1338,17 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -1372,17 +1372,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | order by Timestamp desc
 
@@ -1406,19 +1406,19 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp desc
 
@@ -1442,19 +1442,19 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -1478,19 +1478,19 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -1632,13 +1632,13 @@ Conceptually:
 
 Compromised Endpoint
 
-&#x20;       X
+        X
 
-&#x20;       │
+        │
 
-&#x20;       │ Network restricted
+        │ Network restricted
 
-&#x20;       ▼
+        ▼
 
 Corporate Network
 
@@ -2298,7 +2298,7 @@ For example:
 
 High severity + Active attacker
 
-&#x20;       ↓
+        ↓
 
 Immediate priority
 
@@ -2316,7 +2316,7 @@ High severity historical alert
 
 with no current activity
 
-&#x20;       ↓
+        ↓
 
 Still important,
 
@@ -2388,27 +2388,27 @@ Example:
 
 4625 Failed Logons
 
-&#x20;      ↓
+       ↓
 
 4624 Successful Logon
 
-&#x20;      ↓
+       ↓
 
 Defender Process Event
 
-&#x20;      ↓
+       ↓
 
 PowerShell Execution
 
-&#x20;      ↓
+       ↓
 
 DeviceNetworkEvents
 
-&#x20;      ↓
+       ↓
 
 Firewall Connection
 
-&#x20;      ↓
+       ↓
 
 Scheduled Task
 
@@ -2518,35 +2518,35 @@ Example:
 
 Initial Access
 
-&#x20;    ↓
+     ↓
 
 Execution
 
-&#x20;    ↓
+     ↓
 
 Persistence
 
-&#x20;    ↓
+     ↓
 
 Privilege Escalation
 
-&#x20;    ↓
+     ↓
 
 Credential Access
 
-&#x20;    ↓
+     ↓
 
 Discovery
 
-&#x20;    ↓
+     ↓
 
 Lateral Movement
 
-&#x20;    ↓
+     ↓
 
 Command and Control
 
-&#x20;    ↓
+     ↓
 
 Exfiltration
 
@@ -2820,71 +2820,71 @@ Activity requires containment and further investigation.
 
 ```text
 
-&#x20;            ┌─────────────┐
+             ┌─────────────┐
 
-&#x20;            │ Preparation │
+             │ Preparation │
 
-&#x20;            └──────┬──────┘
+             └──────┬──────┘
 
-&#x20;                   │
+                    │
 
-&#x20;                   ▼
+                    ▼
 
-&#x20;         ┌──────────────────┐
+          ┌──────────────────┐
 
-&#x20;         │ Detection        │
+          │ Detection        │
 
-&#x20;         │ \& Analysis       │
+          │ \& Analysis       │
 
-&#x20;         └────────┬─────────┘
+          └────────┬─────────┘
 
-&#x20;                  │
+                   │
 
-&#x20;                  ▼
+                   ▼
 
-&#x20;            ┌───────────┐
+             ┌───────────┐
 
-&#x20;            │Containment│
+             │Containment│
 
-&#x20;            └─────┬─────┘
+             └─────┬─────┘
 
-&#x20;                  │
+                   │
 
-&#x20;                  ▼
+                   ▼
 
-&#x20;            ┌───────────┐
+             ┌───────────┐
 
-&#x20;            │Eradication│
+             │Eradication│
 
-&#x20;            └─────┬─────┘
+             └─────┬─────┘
 
-&#x20;                  │
+                   │
 
-&#x20;                  ▼
+                   ▼
 
-&#x20;             ┌────────┐
+              ┌────────┐
 
-&#x20;             │Recovery│
+              │Recovery│
 
-&#x20;             └────┬───┘
+              └────┬───┘
 
-&#x20;                  │
+                   │
 
-&#x20;                  ▼
+                   ▼
 
-&#x20;       ┌─────────────────────┐
+        ┌─────────────────────┐
 
-&#x20;       │ Post-Incident       │
+        │ Post-Incident       │
 
-&#x20;       │ Review              │
+        │ Review              │
 
-&#x20;       └──────────┬──────────┘
+        └──────────┬──────────┘
 
-&#x20;                  │
+                   │
 
-&#x20;                  ▼
+                   ▼
 
-&#x20;         Improve Preparation
+          Improve Preparation
 
 ```
 

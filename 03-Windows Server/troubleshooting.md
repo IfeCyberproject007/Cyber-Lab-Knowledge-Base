@@ -528,9 +528,9 @@ PowerShell:
 
 Get-WinEvent -FilterHashtable @{
 
-&#x20;   LogName='Security'
+    LogName='Security'
 
-&#x20;   Id=4625
+    Id=4625
 
 } -MaxEvents 20
 
@@ -1174,27 +1174,27 @@ A better approach is:
 
 Observe
 
-&#x20;  ↓
+   ↓
 
 Gather Evidence
 
-&#x20;  ↓
+   ↓
 
 Form a Hypothesis
 
-&#x20;  ↓
+   ↓
 
 Test
 
-&#x20;  ↓
+   ↓
 
 Make One Change
 
-&#x20;  ↓
+   ↓
 
 Validate
 
-&#x20;  ↓
+   ↓
 
 Document
 

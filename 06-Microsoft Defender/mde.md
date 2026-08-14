@@ -30,47 +30,47 @@ Windows Servers
 
 Physical Endpoint
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Microsoft Defender for Endpoint
 
-&#x20;     |
+      |
 
-&#x20;     +--> Endpoint Telemetry
+      +--> Endpoint Telemetry
 
-&#x20;     |
+      |
 
-&#x20;     +--> Alerts
+      +--> Alerts
 
-&#x20;     |
+      |
 
-&#x20;     +--> Device Timeline
+      +--> Device Timeline
 
-&#x20;     |
+      |
 
-&#x20;     +--> Vulnerability Data
+      +--> Vulnerability Data
 
-&#x20;     |
+      |
 
-&#x20;     +--> Response Actions
+      +--> Response Actions
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Microsoft Defender XDR
 
-&#x20;     |
+      |
 
-&#x20;     +--> Advanced Hunting
+      +--> Advanced Hunting
 
-&#x20;     +--> Incidents
+      +--> Incidents
 
-&#x20;     +--> Custom Detections
+      +--> Custom Detections
 
-&#x20;     +--> Investigation
+      +--> Investigation
 
 ```
 
@@ -92,7 +92,7 @@ Microsoft Defender Antivirus and Microsoft Defender for Endpoint are related but
 
 Microsoft Defender Antivirus
 
-&#x20;       ↓
+        ↓
 
 Antimalware protection
 
@@ -104,7 +104,7 @@ Real-time protection
 
 Microsoft Defender for Endpoint
 
-&#x20;       ↓
+        ↓
 
 EDR telemetry
 
@@ -138,7 +138,7 @@ Defender Antivirus can therefore operate as one security component within the wi
 
 Microsoft Defender for Endpoint
 
-&#x20;       =
+        =
 
 Endpoint security platform
 
@@ -146,7 +146,7 @@ Endpoint security platform
 
 Microsoft Defender XDR
 
-&#x20;       =
+        =
 
 Unified detection and response platform
 
@@ -178,19 +178,19 @@ Conceptually:
 
 Endpoint
 
-&#x20;  ↓
+   ↓
 
 Onboarding Method
 
-&#x20;  ↓
+   ↓
 
 MDE Sensor
 
-&#x20;  ↓
+   ↓
 
 Microsoft Defender Service
 
-&#x20;  ↓
+   ↓
 
 Defender Portal
 
@@ -398,19 +398,19 @@ Example investigation:
 
 Failed Logon
 
-&#x20;    ↓
+     ↓
 
 Successful Logon
 
-&#x20;    ↓
+     ↓
 
 PowerShell
 
-&#x20;    ↓
+     ↓
 
 File Download
 
-&#x20;    ↓
+     ↓
 
 External Connection
 
@@ -502,17 +502,17 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -538,17 +538,17 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -574,17 +574,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp desc
 
@@ -610,19 +610,19 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -648,19 +648,19 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -680,43 +680,43 @@ DeviceRegistryEvents
 
 Alert
 
-&#x20;  ↓
+   ↓
 
 Identify Device
 
-&#x20;  ↓
+   ↓
 
 Review Device Risk
 
-&#x20;  ↓
+   ↓
 
 Review Timeline
 
-&#x20;  ↓
+   ↓
 
 Identify User
 
-&#x20;  ↓
+   ↓
 
 Review Processes
 
-&#x20;  ↓
+   ↓
 
 Review Network Activity
 
-&#x20;  ↓
+   ↓
 
 Review Files
 
-&#x20;  ↓
+   ↓
 
 Review Registry
 
-&#x20;  ↓
+   ↓
 
 Determine Scope
 
-&#x20;  ↓
+   ↓
 
 Response
 
@@ -872,19 +872,19 @@ Conceptually:
 
 Suspicious Device
 
-&#x20;      ↓
+       ↓
 
 Isolation
 
-&#x20;      ↓
+       ↓
 
 Network Communication Restricted
 
-&#x20;      ↓
+       ↓
 
 Defender Communication Maintained
 
-&#x20;      ↓
+       ↓
 
 Investigation Continues
 
@@ -1088,19 +1088,19 @@ Conceptually:
 
 Alert
 
-&#x20;  ↓
+   ↓
 
 Automated Investigation
 
-&#x20;  ↓
+   ↓
 
 Evidence Analysis
 
-&#x20;  ↓
+   ↓
 
 Remediation Action
 
-&#x20;  ↓
+   ↓
 
 Review
 
@@ -1184,7 +1184,7 @@ Therefore:
 
 Risk
 
-&#x20;  ≠
+   ≠
 
 Exposure
 
@@ -1248,7 +1248,7 @@ MDE and Microsoft Intune can work together.
 
 Microsoft Intune
 
-&#x20;      ↓
+       ↓
 
 Configuration
 
@@ -1262,7 +1262,7 @@ Device Management
 
 Microsoft Defender for Endpoint
 
-&#x20;      ↓
+       ↓
 
 Threat Detection
 
@@ -1296,7 +1296,7 @@ Azure Arc and MDE should not be confused.
 
 Azure Arc
 
-&#x20;     ↓
+      ↓
 
 Hybrid server management
 
@@ -1304,7 +1304,7 @@ Hybrid server management
 
 MDE
 
-&#x20;     ↓
+      ↓
 
 Endpoint detection and response
 
@@ -1500,9 +1500,9 @@ Get-MpPreference |
 
 Select-Object ExclusionPath,
 
-&#x20;             ExclusionProcess,
+              ExclusionProcess,
 
-&#x20;             ExclusionExtension
+              ExclusionExtension
 
 ```
 
@@ -1540,19 +1540,19 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 

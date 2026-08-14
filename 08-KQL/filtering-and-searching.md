@@ -22,23 +22,23 @@ A useful approach is:
 
 Large Dataset
 
-&#x20;    ↓
+     ↓
 
 Time Filter
 
-&#x20;    ↓
+     ↓
 
 Device / User
 
-&#x20;    ↓
+     ↓
 
 Activity Type
 
-&#x20;    ↓
+     ↓
 
 Indicator
 
-&#x20;    ↓
+     ↓
 
 Relevant Events
 
@@ -132,9 +132,9 @@ SecurityEvent
 
 | where TimeGenerated > ago(1d)
 
-&#x20;   and EventID == 4625
+    and EventID == 4625
 
-&#x20;   and Computer contains "dc"
+    and Computer contains "dc"
 
 ```
 
@@ -166,7 +166,7 @@ DeviceProcessEvents
 
 | where FileName =\~ "powershell.exe"
 
-&#x20;   and ProcessCommandLine contains "EncodedCommand"
+    and ProcessCommandLine contains "EncodedCommand"
 
 ```
 
@@ -180,7 +180,7 @@ Conceptually:
 
 PowerShell
 
-&#x20;   AND
+    AND
 
 EncodedCommand
 
@@ -210,7 +210,7 @@ DeviceProcessEvents
 
 | where FileName =\~ "powershell.exe"
 
-&#x20;   or FileName =\~ "pwsh.exe"
+    or FileName =\~ "pwsh.exe"
 
 ```
 
@@ -234,9 +234,9 @@ DeviceProcessEvents
 
 | where
 
-&#x20;   (FileName =\~ "powershell.exe" or FileName =\~ "pwsh.exe")
+    (FileName =\~ "powershell.exe" or FileName =\~ "pwsh.exe")
 
-&#x20;   and ProcessCommandLine contains "EncodedCommand"
+    and ProcessCommandLine contains "EncodedCommand"
 
 ```
 
@@ -356,11 +356,11 @@ DeviceProcessEvents
 
 | where FileName in (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "cmd.exe",
+    "cmd.exe",
 
-&#x20;   "wscript.exe"
+    "wscript.exe"
 
 )
 
@@ -386,11 +386,11 @@ DeviceProcessEvents
 
 | where FileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe",
+    "pwsh.exe",
 
-&#x20;   "cmd.exe"
+    "cmd.exe"
 
 )
 
@@ -420,9 +420,9 @@ DeviceProcessEvents
 
 | where FileName !in\~ (
 
-&#x20;   "explorer.exe",
+    "explorer.exe",
 
-&#x20;   "svchost.exe"
+    "svchost.exe"
 
 )
 
@@ -584,7 +584,7 @@ Think broadly:
 
 contains
 
-&#x20;  ↓
+   ↓
 
 character sequence
 
@@ -592,7 +592,7 @@ character sequence
 
 has
 
-&#x20;  ↓
+   ↓
 
 term/token
 
@@ -622,15 +622,15 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy",
+    "-ExecutionPolicy",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
@@ -660,9 +660,9 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_all (
 
-&#x20;   "powershell",
+    "powershell",
 
-&#x20;   "EncodedCommand"
+    "EncodedCommand"
 
 )
 
@@ -772,17 +772,17 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -816,15 +816,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -846,31 +846,31 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "certutil",
+    "certutil",
 
-&#x20;   "bitsadmin",
+    "bitsadmin",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -990,11 +990,11 @@ DeviceNetworkEvents
 
 | where RemoteIP in (
 
-&#x20;   "<IP-1>",
+    "<IP-1>",
 
-&#x20;   "<IP-2>",
+    "<IP-2>",
 
-&#x20;   "<IP-3>"
+    "<IP-3>"
 
 )
 
@@ -1096,15 +1096,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 ```
 
@@ -1186,7 +1186,7 @@ DeviceProcessEvents
 
 | where InitiatingProcessFolderPath contains
 
-&#x20;   @"\\AzureConnectedMachineAgent\\"
+    @"\\AzureConnectedMachineAgent\\"
 
 ```
 
@@ -1238,23 +1238,23 @@ DeviceProcessEvents
 
 | where DeviceName in\~ (
 
-&#x20;   "device01",
+    "device01",
 
-&#x20;   "device02",
+    "device02",
 
-&#x20;   "server01"
+    "server01"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -1648,27 +1648,27 @@ A practical filtering sequence is:
 
 TIME
 
-&#x20;↓
+ ↓
 
 DEVICE
 
-&#x20;↓
+ ↓
 
 USER
 
-&#x20;↓
+ ↓
 
 PROCESS
 
-&#x20;↓
+ ↓
 
 COMMAND LINE
 
-&#x20;↓
+ ↓
 
 INDICATOR
 
-&#x20;↓
+ ↓
 
 CONTEXT
 
@@ -1722,17 +1722,17 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath,
+    InitiatingProcessFolderPath,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1754,27 +1754,27 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX"
+    "IEX"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 

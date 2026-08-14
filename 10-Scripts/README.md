@@ -68,11 +68,11 @@ The collection includes:
 
 └── KQL/
 
-&#x20;   ├── failed-logons.kql
+    ├── failed-logons.kql
 
-&#x20;   ├── suspicious-powershell.kql
+    ├── suspicious-powershell.kql
 
-&#x20;   └── blocked-connections.kql
+    └── blocked-connections.kql
 
 ```
 
@@ -706,7 +706,7 @@ For example:
 
 PowerShell
 
-&#x20;       ≠
+        ≠
 
 Automatically Malicious
 
@@ -722,19 +722,19 @@ Instead:
 
 Detection
 
-&#x20;   ↓
+    ↓
 
 Investigation
 
-&#x20;   ↓
+    ↓
 
 Context
 
-&#x20;   ↓
+    ↓
 
 Correlation
 
-&#x20;   ↓
+    ↓
 
 Classification
 

@@ -42,19 +42,19 @@ Wireshark complements command-line tools such as `tcpdump`.
 
 tcpdump
 
-&#x20;  ↓
+   ↓
 
 Capture Traffic
 
-&#x20;  ↓
+   ↓
 
 .pcap File
 
-&#x20;  ↓
+   ↓
 
 Wireshark
 
-&#x20;  ↓
+   ↓
 
 Detailed Analysis
 
@@ -82,15 +82,15 @@ Example:
 
 Application      DNS / HTTP / DHCP / Syslog
 
-&#x20;     ↓
+      ↓
 
 Transport        TCP / UDP
 
-&#x20;     ↓
+      ↓
 
 Network          IPv4 / IPv6 / ICMP
 
-&#x20;     ↓
+      ↓
 
 Data Link        Ethernet
 
@@ -196,11 +196,11 @@ The main Wireshark window contains three important sections:
 
 Packet List
 
-&#x20;   ↓
+    ↓
 
 Packet Details
 
-&#x20;   ↓
+    ↓
 
 Packet Bytes
 
@@ -656,11 +656,11 @@ pfSense
 
 10.1.30.1
 
-&#x20;     |
+      |
 
-&#x20;     | Syslog
+      | Syslog
 
-&#x20;     v
+      v
 
 RHEL Collector
 
@@ -814,15 +814,15 @@ The DHCP process can then be analysed as:
 
 Discover
 
-&#x20;  ↓
+   ↓
 
 Offer
 
-&#x20;  ↓
+   ↓
 
 Request
 
-&#x20;  ↓
+   ↓
 
 ACK
 
@@ -868,7 +868,7 @@ Example:
 
 Discover
 
-&#x20;  ↓
+   ↓
 
 NO OFFER
 
@@ -928,15 +928,15 @@ Conceptually:
 
 Who has 10.1.30.1?
 
-&#x20;       ↓
+        ↓
 
 ARP Request
 
-&#x20;       ↓
+        ↓
 
 10.1.30.1 is at <MAC>
 
-&#x20;       ↓
+        ↓
 
 ARP Reply
 
@@ -970,7 +970,7 @@ SYN -------------------->
 
 
 
-&#x20;   <---------------- SYN-ACK
+    <---------------- SYN-ACK
 
 
 
@@ -1126,11 +1126,11 @@ Conceptually:
 
 Client
 
-&#x20;  ↓
+   ↓
 
 TCP Conversation
 
-&#x20;  ↓
+   ↓
 
 Server
 
@@ -1258,7 +1258,7 @@ A successful ping commonly shows:
 
 Echo Request
 
-&#x20;    ↓
+     ↓
 
 Echo Reply
 
@@ -1408,31 +1408,31 @@ During an investigation:
 
 Identify suspicious IP
 
-&#x20;       ↓
+        ↓
 
 Filter traffic
 
-&#x20;       ↓
+        ↓
 
 Review timestamps
 
-&#x20;       ↓
+        ↓
 
 Identify protocol
 
-&#x20;       ↓
+        ↓
 
 Review ports
 
-&#x20;       ↓
+        ↓
 
 Follow conversation
 
-&#x20;       ↓
+        ↓
 
 Correlate with endpoint logs
 
-&#x20;       ↓
+        ↓
 
 Correlate with SIEM
 
@@ -1504,17 +1504,17 @@ Example concept:
 
 Source
 
-&#x20; |
+  |
 
-&#x20; +-- Port 22
+  +-- Port 22
 
-&#x20; +-- Port 80
+  +-- Port 80
 
-&#x20; +-- Port 443
+  +-- Port 443
 
-&#x20; +-- Port 445
+  +-- Port 445
 
-&#x20; +-- Port 3389
+  +-- Port 3389
 
 ```
 
@@ -1622,7 +1622,7 @@ Wireshark
 
 Suspicious connection
 
-&#x20;      ↓
+       ↓
 
 Microsoft Sentinel
 
@@ -1630,7 +1630,7 @@ Microsoft Sentinel
 
 Firewall / Syslog event
 
-&#x20;      ↓
+       ↓
 
 Microsoft Defender
 
@@ -1678,15 +1678,15 @@ Conceptually:
 
 Process
 
-&#x20;  ↓
+   ↓
 
 Network Connection
 
-&#x20;  ↓
+   ↓
 
 Packet Capture
 
-&#x20;  ↓
+   ↓
 
 Firewall Log
 
@@ -1714,19 +1714,19 @@ A useful workflow is:
 
 Linux Server
 
-&#x20;    ↓
+     ↓
 
 tcpdump
 
-&#x20;    ↓
+     ↓
 
 capture.pcap
 
-&#x20;    ↓
+     ↓
 
 Wireshark
 
-&#x20;    ↓
+     ↓
 
 Detailed investigation
 
@@ -1898,11 +1898,11 @@ For the lab:
 
 pfSense
 
-&#x20;  ↓
+   ↓
 
 UDP/TCP 514
 
-&#x20;  ↓
+   ↓
 
 RHEL
 
@@ -2260,39 +2260,39 @@ Documentation of filters
 
 Identify Problem
 
-&#x20;     ↓
+      ↓
 
 Capture Traffic
 
-&#x20;     ↓
+      ↓
 
 Apply Filter
 
-&#x20;     ↓
+      ↓
 
 Identify Source/Destination
 
-&#x20;     ↓
+      ↓
 
 Inspect Protocol
 
-&#x20;     ↓
+      ↓
 
 Inspect Conversation
 
-&#x20;     ↓
+      ↓
 
 Check Timing
 
-&#x20;     ↓
+      ↓
 
 Correlate Logs
 
-&#x20;     ↓
+      ↓
 
 Determine Cause
 
-&#x20;     ↓
+      ↓
 
 Document Findings
 

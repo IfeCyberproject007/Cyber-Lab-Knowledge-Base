@@ -98,43 +98,43 @@ Most issues in the lab are investigated using the following process:
 
 Identify Problem
 
-&#x20;     ↓
+      ↓
 
 Confirm Symptoms
 
-&#x20;     ↓
+      ↓
 
 Establish Scope
 
-&#x20;     ↓
+      ↓
 
 Check Configuration
 
-&#x20;     ↓
+      ↓
 
 Collect Evidence
 
-&#x20;     ↓
+      ↓
 
 Test Connectivity
 
-&#x20;     ↓
+      ↓
 
 Review Logs
 
-&#x20;     ↓
+      ↓
 
 Form Hypothesis
 
-&#x20;     ↓
+      ↓
 
 Test Change
 
-&#x20;     ↓
+      ↓
 
 Validate Resolution
 
-&#x20;     ↓
+      ↓
 
 Document Findings
 
@@ -198,23 +198,23 @@ A typical troubleshooting path is:
 
 Source Device
 
-&#x20;    ↓
+     ↓
 
 Log Forwarder
 
-&#x20;    ↓
+     ↓
 
 Azure Monitor Agent
 
-&#x20;    ↓
+     ↓
 
 Data Collection Rule
 
-&#x20;    ↓
+     ↓
 
 Log Analytics
 
-&#x20;    ↓
+     ↓
 
 Microsoft Sentinel
 
@@ -466,19 +466,19 @@ The important principle is:
 
 Alert
 
-&#x20; ↓
+  ↓
 
 Investigate
 
-&#x20; ↓
+  ↓
 
 Validate
 
-&#x20; ↓
+  ↓
 
 Understand Cause
 
-&#x20; ↓
+  ↓
 
 Tune
 
@@ -494,7 +494,7 @@ not:
 
 Alert
 
-&#x20; ↓
+  ↓
 
 Exclude Immediately
 
@@ -560,31 +560,31 @@ A useful troubleshooting order is:
 
 Physical Link
 
-&#x20;    ↓
+     ↓
 
 Switch Port
 
-&#x20;    ↓
+     ↓
 
 VLAN Membership
 
-&#x20;    ↓
+     ↓
 
 Trunk
 
-&#x20;    ↓
+     ↓
 
 Gateway
 
-&#x20;    ↓
+     ↓
 
 Routing
 
-&#x20;    ↓
+     ↓
 
 Firewall
 
-&#x20;    ↓
+     ↓
 
 DNS
 
@@ -1032,15 +1032,15 @@ Prefer:
 
 Change
 
-&#x20; ↓
+  ↓
 
 Test
 
-&#x20; ↓
+  ↓
 
 Record Result
 
-&#x20; ↓
+  ↓
 
 Continue
 
@@ -1064,27 +1064,27 @@ For a logging pipeline such as:
 
 pfSense
 
-&#x20;  ↓
+   ↓
 
 RHEL
 
-&#x20;  ↓
+   ↓
 
 rsyslog
 
-&#x20;  ↓
+   ↓
 
 AMA
 
-&#x20;  ↓
+   ↓
 
 DCR
 
-&#x20;  ↓
+   ↓
 
 Log Analytics
 
-&#x20;  ↓
+   ↓
 
 Sentinel
 
@@ -1264,23 +1264,23 @@ Validation:
 
 Generate firewall activity
 
-&#x20;       ↓
+        ↓
 
 Confirm packet reaches RHEL
 
-&#x20;       ↓
+        ↓
 
 Confirm local log written
 
-&#x20;       ↓
+        ↓
 
 Confirm event appears in Log Analytics
 
-&#x20;       ↓
+        ↓
 
 Run KQL
 
-&#x20;       ↓
+        ↓
 
 Confirm Sentinel visibility
 

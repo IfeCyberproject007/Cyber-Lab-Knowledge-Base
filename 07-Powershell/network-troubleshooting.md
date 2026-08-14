@@ -44,31 +44,31 @@ A structured troubleshooting approach helps identify whether a problem exists at
 
 Adapter
 
-&#x20;  ↓
+   ↓
 
 IP Configuration
 
-&#x20;  ↓
+   ↓
 
 VLAN / Local Network
 
-&#x20;  ↓
+   ↓
 
 Gateway
 
-&#x20;  ↓
+   ↓
 
 Routing
 
-&#x20;  ↓
+   ↓
 
 DNS
 
-&#x20;  ↓
+   ↓
 
 Firewall
 
-&#x20;  ↓
+   ↓
 
 Application
 
@@ -158,13 +158,13 @@ Get-NetAdapter |
 
 Select-Object Name,
 
-&#x20;             InterfaceDescription,
+              InterfaceDescription,
 
-&#x20;             Status,
+              Status,
 
-&#x20;             LinkSpeed,
+              LinkSpeed,
 
-&#x20;             MacAddress
+              MacAddress
 
 ```
 
@@ -292,11 +292,11 @@ Get-NetIPAddress -AddressFamily IPv4 |
 
 Select-Object InterfaceAlias,
 
-&#x20;             IPAddress,
+              IPAddress,
 
-&#x20;             PrefixLength,
+              PrefixLength,
 
-&#x20;             AddressState
+              AddressState
 
 ```
 
@@ -432,9 +432,9 @@ Display the IPv4 default route:
 
 Get-NetRoute `
 
-&#x20;   -AddressFamily IPv4 `
+    -AddressFamily IPv4 `
 
-&#x20;   -DestinationPrefix "0.0.0.0/0"
+    -DestinationPrefix "0.0.0.0/0"
 
 ```
 
@@ -682,11 +682,11 @@ Conceptually:
 
 Internet IP works
 
-&#x20;      +
+       +
 
 Hostname fails
 
-&#x20;      ↓
+       ↓
 
 Investigate DNS
 
@@ -1098,9 +1098,9 @@ Get-NetTCPConnection -State Listen |
 
 Select-Object LocalAddress,
 
-&#x20;             LocalPort,
+              LocalPort,
 
-&#x20;             OwningProcess
+              OwningProcess
 
 ```
 
@@ -1122,7 +1122,7 @@ Example:
 
 Get-NetTCPConnection -LocalPort 443 `
 
-&#x20;   -ErrorAction SilentlyContinue
+    -ErrorAction SilentlyContinue
 
 ```
 
@@ -1168,15 +1168,15 @@ Example workflow:
 
 Port 443
 
-&#x20;  ↓
+   ↓
 
 OwningProcess = 1234
 
-&#x20;  ↓
+   ↓
 
 Get-Process -Id 1234
 
-&#x20;  ↓
+   ↓
 
 Identify Application
 
@@ -1202,29 +1202,29 @@ ForEach-Object {
 
 
 
-&#x20;   $Process = Get-Process `
+    $Process = Get-Process `
 
-&#x20;       -Id $\_.OwningProcess `
+        -Id $\_.OwningProcess `
 
-&#x20;       -ErrorAction SilentlyContinue
+        -ErrorAction SilentlyContinue
 
 
 
-&#x20;   \[PSCustomObject]@{
+    \[PSCustomObject]@{
 
-&#x20;       LocalAddress  = $\_.LocalAddress
+        LocalAddress  = $\_.LocalAddress
 
-&#x20;       LocalPort     = $\_.LocalPort
+        LocalPort     = $\_.LocalPort
 
-&#x20;       RemoteAddress = $\_.RemoteAddress
+        RemoteAddress = $\_.RemoteAddress
 
-&#x20;       RemotePort    = $\_.RemotePort
+        RemotePort    = $\_.RemotePort
 
-&#x20;       Process       = $Process.ProcessName
+        Process       = $Process.ProcessName
 
-&#x20;       PID           = $\_.OwningProcess
+        PID           = $\_.OwningProcess
 
-&#x20;   }
+    }
 
 }
 
@@ -1266,9 +1266,9 @@ Get-NetUDPEndpoint |
 
 Select-Object LocalAddress,
 
-&#x20;             LocalPort,
+              LocalPort,
 
-&#x20;             OwningProcess
+              OwningProcess
 
 ```
 
@@ -1948,43 +1948,43 @@ Use a structured sequence:
 
 Network Problem
 
-&#x20;     ↓
+      ↓
 
 Adapter Up?
 
-&#x20;     ↓
+      ↓
 
 Correct IP?
 
-&#x20;     ↓
+      ↓
 
 Correct Subnet?
 
-&#x20;     ↓
+      ↓
 
 Correct Gateway?
 
-&#x20;     ↓
+      ↓
 
 Gateway Reachable?
 
-&#x20;     ↓
+      ↓
 
 Remote IP Reachable?
 
-&#x20;     ↓
+      ↓
 
 DNS Working?
 
-&#x20;     ↓
+      ↓
 
 Required Port Reachable?
 
-&#x20;     ↓
+      ↓
 
 Firewall Correct?
 
-&#x20;     ↓
+      ↓
 
 Application Running?
 
@@ -2490,25 +2490,25 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   LocalIP,
+    LocalIP,
 
-&#x20;   LocalPort,
+    LocalPort,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp desc
 
@@ -2536,35 +2536,35 @@ A useful model is:
 
 Application
 
-&#x20;    ↓
+     ↓
 
 Port / Service
 
-&#x20;    ↓
+     ↓
 
 Host Firewall
 
-&#x20;    ↓
+     ↓
 
 Operating System
 
-&#x20;    ↓
+     ↓
 
 IP / Routing
 
-&#x20;    ↓
+     ↓
 
 VLAN
 
-&#x20;    ↓
+     ↓
 
 Switch
 
-&#x20;    ↓
+     ↓
 
 Firewall / Router
 
-&#x20;    ↓
+     ↓
 
 Remote Network
 

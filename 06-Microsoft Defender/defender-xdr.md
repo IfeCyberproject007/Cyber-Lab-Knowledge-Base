@@ -24,75 +24,75 @@ In my cyber lab, Defender XDR is used alongside Microsoft Sentinel to provide en
 
 ```text
 
-&#x20;                   CYBER LAB
+                    CYBER LAB
 
-&#x20;                       |
+                        |
 
-&#x20;         +-------------+-------------+
+          +-------------+-------------+
 
-&#x20;         |                           |
+          |                           |
 
-&#x20;    Windows Servers             Windows 11
+     Windows Servers             Windows 11
 
-&#x20;         |                           |
+          |                           |
 
-&#x20;         +-------------+-------------+
+          +-------------+-------------+
 
-&#x20;                       |
+                        |
 
-&#x20;                       v
+                        v
 
-&#x20;             Microsoft Defender
+              Microsoft Defender
 
-&#x20;                for Endpoint
+                 for Endpoint
 
-&#x20;                       |
+                        |
 
-&#x20;                       v
+                        v
 
-&#x20;             Microsoft Defender XDR
+              Microsoft Defender XDR
 
-&#x20;                       |
+                        |
 
-&#x20;       +---------------+---------------+
+        +---------------+---------------+
 
-&#x20;       |               |               |
+        |               |               |
 
-&#x20;       v               v               v
+        v               v               v
 
-&#x20;Advanced Hunting   Vulnerability    Incidents \&
+ Advanced Hunting   Vulnerability    Incidents \&
 
-&#x20;                      Management       Alerts
+                       Management       Alerts
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
-&#x20;     KQL
+      KQL
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
-&#x20;Custom Detections
+ Custom Detections
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
-&#x20;Alerts / Incidents
+ Alerts / Incidents
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
-&#x20;Investigation
+ Investigation
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
-&#x20;Response Actions
+ Response Actions
 
 ```
 
@@ -248,37 +248,37 @@ Defender XDR and Microsoft Sentinel provide complementary capabilities.
 
 Microsoft Defender XDR
 
-&#x20;       |
+        |
 
-&#x20;       +--> Endpoint Detection
+        +--> Endpoint Detection
 
-&#x20;       +--> Identity / Security Signals
+        +--> Identity / Security Signals
 
-&#x20;       +--> Advanced Hunting
+        +--> Advanced Hunting
 
-&#x20;       +--> Incidents
+        +--> Incidents
 
-&#x20;       +--> Response Actions
+        +--> Response Actions
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Microsoft Sentinel
 
-&#x20;       |
+        |
 
-&#x20;       +--> SIEM
+        +--> SIEM
 
-&#x20;       +--> Broader Log Collection
+        +--> Broader Log Collection
 
-&#x20;       +--> Analytics Rules
+        +--> Analytics Rules
 
-&#x20;       +--> Cross-platform Correlation
+        +--> Cross-platform Correlation
 
-&#x20;       +--> Automation Rules
+        +--> Automation Rules
 
-&#x20;       +--> Logic App Playbooks
+        +--> Logic App Playbooks
 
 ```
 
@@ -308,19 +308,19 @@ Conceptually:
 
 Windows Device
 
-&#x20;     ↓
+      ↓
 
 MDE Onboarding
 
-&#x20;     ↓
+      ↓
 
 Defender Sensor
 
-&#x20;     ↓
+      ↓
 
 Microsoft Defender for Endpoint
 
-&#x20;     ↓
+      ↓
 
 Defender XDR
 
@@ -498,17 +498,17 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -532,17 +532,17 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -566,17 +566,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp desc
 
@@ -602,15 +602,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp desc
 
@@ -648,33 +648,33 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessAccountName,
+    InitiatingProcessAccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -740,23 +740,23 @@ Advanced Hunting queries can be used as the basis for custom detection rules whe
 
 Defender Telemetry
 
-&#x20;      ↓
+       ↓
 
 Advanced Hunting
 
-&#x20;      ↓
+       ↓
 
 KQL Query
 
-&#x20;      ↓
+       ↓
 
 Custom Detection
 
-&#x20;      ↓
+       ↓
 
 Alert
 
-&#x20;      ↓
+       ↓
 
 Incident
 
@@ -780,35 +780,35 @@ This allows threat-hunting logic to become continuously monitored detection logi
 
 Threat Hypothesis
 
-&#x20;      ↓
+       ↓
 
 Identify Telemetry
 
-&#x20;      ↓
+       ↓
 
 Write KQL
 
-&#x20;      ↓
+       ↓
 
 Test Query
 
-&#x20;      ↓
+       ↓
 
 Validate Results
 
-&#x20;      ↓
+       ↓
 
 Create Detection
 
-&#x20;      ↓
+       ↓
 
 Generate Test Activity
 
-&#x20;      ↓
+       ↓
 
 Investigate Alert
 
-&#x20;      ↓
+       ↓
 
 Tune
 
@@ -988,39 +988,39 @@ The incident provides a central investigation view.
 
 Incident
 
-&#x20;  ↓
+   ↓
 
 Review Alerts
 
-&#x20;  ↓
+   ↓
 
 Review Entities
 
-&#x20;  ↓
+   ↓
 
 Investigate Device
 
-&#x20;  ↓
+   ↓
 
 Review Timeline
 
-&#x20;  ↓
+   ↓
 
 Run Advanced Hunting
 
-&#x20;  ↓
+   ↓
 
 Determine Scope
 
-&#x20;  ↓
+   ↓
 
 Contain
 
-&#x20;  ↓
+   ↓
 
 Remediate
 
-&#x20;  ↓
+   ↓
 
 Document
 
@@ -1082,15 +1082,15 @@ Conceptually:
 
 Compromised Endpoint
 
-&#x20;      ↓
+       ↓
 
 Device Isolation
 
-&#x20;      ↓
+       ↓
 
 Network Access Restricted
 
-&#x20;      ↓
+       ↓
 
 Security Investigation Continues
 
@@ -1214,27 +1214,27 @@ This supports proactive risk reduction before vulnerabilities are exploited.
 
 Asset
 
-&#x20;  ↓
+   ↓
 
 Software Inventory
 
-&#x20;  ↓
+   ↓
 
 Vulnerability Identified
 
-&#x20;  ↓
+   ↓
 
 Risk Prioritisation
 
-&#x20;  ↓
+   ↓
 
 Security Recommendation
 
-&#x20;  ↓
+   ↓
 
 Remediation
 
-&#x20;  ↓
+   ↓
 
 Validation
 
@@ -1258,7 +1258,7 @@ These address different parts of security operations.
 
 Defender XDR / EDR
 
-&#x20;      ↓
+       ↓
 
 What is happening now?
 
@@ -1266,7 +1266,7 @@ What is happening now?
 
 Vulnerability Management
 
-&#x20;      ↓
+       ↓
 
 What weaknesses could be exploited?
 
@@ -1294,7 +1294,7 @@ Azure Arc and Microsoft Defender for Endpoint serve different purposes.
 
 Azure Arc
 
-&#x20;  =
+   =
 
 Hybrid resource management
 
@@ -1302,7 +1302,7 @@ Hybrid resource management
 
 Microsoft Defender for Endpoint
 
-&#x20;  =
+   =
 
 Endpoint security monitoring and response
 
@@ -1338,7 +1338,7 @@ Conceptually:
 
 Intune
 
-&#x20; ↓
+  ↓
 
 Configuration
 
@@ -1350,7 +1350,7 @@ Endpoint Management
 
 Defender for Endpoint
 
-&#x20; ↓
+  ↓
 
 Detection
 

@@ -114,7 +114,7 @@ An IP address contains:
 
 Network Portion
 
-&#x20;     +
+      +
 
 Host Portion
 
@@ -152,7 +152,7 @@ Conceptually:
 
 \-------------|----
 
-&#x20;  Network   | Host
+   Network   | Host
 
 ```
 
@@ -410,19 +410,19 @@ In the lab:
 
 VLAN 10
 
-&#x20;  |
+   |
 
 Cisco Switch
 
-&#x20;  |
+   |
 
 pfSense
 
-&#x20;  |
+   |
 
 Firewall Rules
 
-&#x20;  |
+   |
 
 VLAN 30
 
@@ -972,11 +972,11 @@ This is local:
 
 Host
 
-&#x20;↓
+ ↓
 
 Switch
 
-&#x20;↓
+ ↓
 
 Destination
 
@@ -1004,15 +1004,15 @@ is on another subnet:
 
 Host
 
-&#x20;↓
+ ↓
 
 Default Gateway
 
-&#x20;↓
+ ↓
 
 Router / Firewall
 
-&#x20;↓
+ ↓
 
 Destination Network
 
@@ -1158,15 +1158,15 @@ However, it enables security architecture such as:
 
 User Network
 
-&#x20;    |
+     |
 
-&#x20;    ↓
+     ↓
 
 Firewall
 
-&#x20;    |
+     |
 
-&#x20;    ↓
+     ↓
 
 Server Network
 
@@ -1512,31 +1512,31 @@ When a host cannot communicate:
 
 Check IP Address
 
-&#x20;     ↓
+      ↓
 
 Check Subnet Mask
 
-&#x20;     ↓
+      ↓
 
 Check Network
 
-&#x20;     ↓
+      ↓
 
 Check Default Gateway
 
-&#x20;     ↓
+      ↓
 
 Ping Gateway
 
-&#x20;     ↓
+      ↓
 
 Check Routing
 
-&#x20;     ↓
+      ↓
 
 Check Firewall
 
-&#x20;     ↓
+      ↓
 
 Check DNS
 

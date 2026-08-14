@@ -18,27 +18,27 @@ Analytics rules form the detection layer between collected security telemetry an
 
 Telemetry
 
-&#x20;   ↓
+    ↓
 
 Log Analytics
 
-&#x20;   ↓
+    ↓
 
 KQL Detection
 
-&#x20;   ↓
+    ↓
 
 Analytics Rule
 
-&#x20;   ↓
+    ↓
 
 Alert
 
-&#x20;   ↓
+    ↓
 
 Incident
 
-&#x20;   ↓
+    ↓
 
 Investigation
 
@@ -66,43 +66,43 @@ Before creating an analytics rule, first verify that the required telemetry exis
 
 Identify Threat
 
-&#x20;     ↓
+      ↓
 
 Identify Data Source
 
-&#x20;     ↓
+      ↓
 
 Verify Telemetry
 
-&#x20;     ↓
+      ↓
 
 Develop KQL
 
-&#x20;     ↓
+      ↓
 
 Test Query
 
-&#x20;     ↓
+      ↓
 
 Create Analytics Rule
 
-&#x20;     ↓
+      ↓
 
 Generate Test Activity
 
-&#x20;     ↓
+      ↓
 
 Validate Alert
 
-&#x20;     ↓
+      ↓
 
 Validate Incident
 
-&#x20;     ↓
+      ↓
 
 Tune Detection
 
-&#x20;     ↓
+      ↓
 
 Document
 
@@ -266,13 +266,13 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress
+    IpAddress
 
 | order by TimeGenerated desc
 
@@ -306,7 +306,7 @@ SecurityEvent
 
 | summarize FailedAttempts=count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | where FailedAttempts > 5
 
@@ -336,7 +336,7 @@ Without a threshold:
 
 One mistyped password
 
-&#x20;      ↓
+       ↓
 
 Alert
 
@@ -356,11 +356,11 @@ Instead:
 
 Repeated failures
 
-&#x20;      ↓
+       ↓
 
 Threshold exceeded
 
-&#x20;      ↓
+       ↓
 
 Alert
 
@@ -450,15 +450,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp desc
 
@@ -490,29 +490,29 @@ For example:
 
 Microsoft Sentinel
 
-&#x20;     |
+      |
 
-&#x20;     +--> SecurityEvent
+      +--> SecurityEvent
 
-&#x20;     +--> Syslog
+      +--> Syslog
 
-&#x20;     +--> CommonSecurityLog
+      +--> CommonSecurityLog
 
-&#x20;     +--> Identity / Cloud Logs
+      +--> Identity / Cloud Logs
 
 
 
 Microsoft Defender XDR
 
-&#x20;     |
+      |
 
-&#x20;     +--> DeviceLogonEvents
+      +--> DeviceLogonEvents
 
-&#x20;     +--> DeviceProcessEvents
+      +--> DeviceProcessEvents
 
-&#x20;     +--> DeviceNetworkEvents
+      +--> DeviceNetworkEvents
 
-&#x20;     +--> DeviceRegistryEvents
+      +--> DeviceRegistryEvents
 
 ```
 
@@ -548,33 +548,33 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessAccountName,
+    InitiatingProcessAccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -632,33 +632,33 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessAccountName,
+    InitiatingProcessAccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -726,45 +726,45 @@ An attacker could potentially abuse a normally legitimate process.
 
 Alert Generated
 
-&#x20;     ↓
+      ↓
 
 Investigate
 
-&#x20;     ↓
+      ↓
 
 Malicious?
 
-&#x20; /          \\
+  /          \\
 
 YES          NO
 
-&#x20;|            |
+ |            |
 
 Respond    Determine why
 
-&#x20;             |
+              |
 
-&#x20;             v
+              v
 
-&#x20;       Expected activity?
+        Expected activity?
 
-&#x20;             |
+              |
 
-&#x20;             v
+              v
 
-&#x20;      Consider tuning
+       Consider tuning
 
-&#x20;             |
+              |
 
-&#x20;             v
+              v
 
-&#x20;     Test new detection
+      Test new detection
 
-&#x20;             |
+              |
 
-&#x20;             v
+              v
 
-&#x20;     Monitor for impact
+      Monitor for impact
 
 ```
 
@@ -1000,11 +1000,11 @@ Analytics rules can be configured to create incidents from generated alerts.
 
 Analytics Rule
 
-&#x20;     ↓
+      ↓
 
 Alert
 
-&#x20;     ↓
+      ↓
 
 Incident
 
@@ -1080,35 +1080,35 @@ A detection should be tested end-to-end.
 
 Generate Test Activity
 
-&#x20;       ↓
+        ↓
 
 Confirm Event Generated
 
-&#x20;       ↓
+        ↓
 
 Confirm Log Analytics Data
 
-&#x20;       ↓
+        ↓
 
 Run KQL
 
-&#x20;       ↓
+        ↓
 
 Confirm Query Match
 
-&#x20;       ↓
+        ↓
 
 Wait for Analytics Rule
 
-&#x20;       ↓
+        ↓
 
 Confirm Alert
 
-&#x20;       ↓
+        ↓
 
 Confirm Incident
 
-&#x20;       ↓
+        ↓
 
 Validate Entities
 
@@ -1168,23 +1168,23 @@ If the KQL itself returns no results:
 
 Check source telemetry
 
-&#x20;     ↓
+      ↓
 
 Check connector
 
-&#x20;     ↓
+      ↓
 
 Check Log Analytics table
 
-&#x20;     ↓
+      ↓
 
 Increase time range
 
-&#x20;     ↓
+      ↓
 
 Check field names
 
-&#x20;     ↓
+      ↓
 
 Confirm test activity occurred
 
@@ -1290,15 +1290,15 @@ A useful detection balances:
 
 Coverage
 
-&#x20;  +
+   +
 
 Accuracy
 
-&#x20;  +
+   +
 
 Context
 
-&#x20;  +
+   +
 
 Operational Value
 
@@ -1314,11 +1314,11 @@ Poor detection:
 
 Everything suspicious
 
-&#x20;      ↓
+       ↓
 
 Hundreds of alerts
 
-&#x20;      ↓
+       ↓
 
 Alert fatigue
 
@@ -1334,15 +1334,15 @@ Better detection:
 
 Relevant telemetry
 
-&#x20;      ↓
+       ↓
 
 Context
 
-&#x20;      ↓
+       ↓
 
 Threshold / behaviour
 
-&#x20;      ↓
+       ↓
 
 High-value alert
 

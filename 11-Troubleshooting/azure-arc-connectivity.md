@@ -22,31 +22,31 @@ The general architecture is:
 
 On-Premises / Lab Server
 
-&#x20;       ↓
+        ↓
 
 Azure Connected Machine Agent
 
-&#x20;       ↓
+        ↓
 
 HTTPS / DNS
 
-&#x20;       ↓
+        ↓
 
 Azure Arc
 
-&#x20;       ↓
+        ↓
 
 Azure Monitor Agent
 
-&#x20;       ↓
+        ↓
 
 Data Collection Rule
 
-&#x20;       ↓
+        ↓
 
 Log Analytics
 
-&#x20;       ↓
+        ↓
 
 Microsoft Sentinel
 
@@ -112,11 +112,11 @@ These are separate checks:
 
 Azure Arc Connected
 
-&#x20;       ≠
+        ≠
 
 AMA Collecting Data
 
-&#x20;       ≠
+        ≠
 
 Sentinel Receiving Expected Logs
 
@@ -558,7 +558,7 @@ Get-Service |
 
 Where-Object {
 
-&#x20;   $\_.Name -match "himds|gc|extension"
+    $\_.Name -match "himds|gc|extension"
 
 }
 
@@ -726,15 +726,15 @@ In Azure:
 
 Azure Portal
 
-&#x20;  ↓
+   ↓
 
 Azure Arc
 
-&#x20;  ↓
+   ↓
 
 Machines
 
-&#x20;  ↓
+   ↓
 
 Select Server
 
@@ -844,25 +844,25 @@ The troubleshooting path becomes:
 
 Azure Arc
 
-&#x20;  ✓
+   ✓
 
-&#x20;  ↓
+   ↓
 
 AMA
 
-&#x20;  ?
+   ?
 
-&#x20;  ↓
+   ↓
 
 DCR
 
-&#x20;  ?
+   ?
 
-&#x20;  ↓
+   ↓
 
 Log Analytics
 
-&#x20;  ?
+   ?
 
 ```
 
@@ -954,11 +954,11 @@ Heartbeat
 
 | summarize
 
-&#x20;   Heartbeats = count(),
+    Heartbeats = count(),
 
-&#x20;   LastHeartbeat = max(TimeGenerated)
+    LastHeartbeat = max(TimeGenerated)
 
-&#x20;   by Computer
+    by Computer
 
 | order by LastHeartbeat desc
 
@@ -984,13 +984,13 @@ Heartbeat
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   OSType,
+    OSType,
 
-&#x20;   Version
+    Version
 
 | order by TimeGenerated desc
 
@@ -1088,9 +1088,9 @@ Heartbeat
 
 | summarize
 
-&#x20;   LastHeartbeat = max(TimeGenerated)
+    LastHeartbeat = max(TimeGenerated)
 
-&#x20;   by Computer
+    by Computer
 
 | order by LastHeartbeat desc
 
@@ -1418,7 +1418,7 @@ For example:
 
 Microsoft Defender for Endpoint
 
-&#x20;       ↓
+        ↓
 
 Endpoint detection and response
 
@@ -1440,7 +1440,7 @@ Azure Arc:
 
 Azure Arc
 
-&#x20;  ↓
+   ↓
 
 Azure management of non-Azure machines
 
@@ -1582,73 +1582,73 @@ Syslog
 
 Arc server appears disconnected
 
-&#x20;           |
+            |
 
-&#x20;           v
+            v
 
 Is server online?
 
-&#x20;     |           |
+      |           |
 
-&#x20;    No          Yes
+     No          Yes
 
-&#x20;     |           |
+      |           |
 
 Start server   Check network
 
-&#x20;                 |
+                  |
 
-&#x20;                 v
+                  v
 
-&#x20;             Check DNS
+              Check DNS
 
-&#x20;                 |
+                  |
 
-&#x20;                 v
+                  v
 
-&#x20;             Check HTTPS
+              Check HTTPS
 
-&#x20;                 |
+                  |
 
-&#x20;                 v
+                  v
 
-&#x20;           azcmagent show
+            azcmagent show
 
-&#x20;                 |
+                  |
 
-&#x20;                 v
+                  v
 
-&#x20;           azcmagent check
+            azcmagent check
 
-&#x20;                 |
+                  |
 
-&#x20;         +-------+-------+
+          +-------+-------+
 
-&#x20;         |               |
+          |               |
 
-&#x20;    Arc failure      Arc connected
+     Arc failure      Arc connected
 
-&#x20;         |               |
+          |               |
 
-&#x20; Agent/network      Check AMA
+  Agent/network      Check AMA
 
-&#x20; troubleshooting         |
+  troubleshooting         |
 
-&#x20;                         v
+                          v
 
-&#x20;                     Check DCR
+                      Check DCR
 
-&#x20;                         |
+                          |
 
-&#x20;                         v
+                          v
 
-&#x20;                   Check Heartbeat
+                    Check Heartbeat
 
-&#x20;                         |
+                          |
 
-&#x20;                         v
+                          v
 
-&#x20;                   Check data tables
+                    Check data tables
 
 ```
 
@@ -1888,35 +1888,35 @@ After correcting an issue, validate the entire required path:
 
 Server online
 
-&#x20;    ↓
+     ↓
 
 Network working
 
-&#x20;    ↓
+     ↓
 
 DNS working
 
-&#x20;    ↓
+     ↓
 
 HTTPS working
 
-&#x20;    ↓
+     ↓
 
 Azure Arc Connected
 
-&#x20;    ↓
+     ↓
 
 AMA operational
 
-&#x20;    ↓
+     ↓
 
 DCR associated
 
-&#x20;    ↓
+     ↓
 
 Heartbeat received
 
-&#x20;    ↓
+     ↓
 
 Expected logs received
 

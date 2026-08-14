@@ -68,11 +68,11 @@ Without DHCP:
 
 Device
 
-&#x20;  ↓
+   ↓
 
 Administrator manually configures:
 
-&#x20;  ↓
+   ↓
 
 IP Address
 
@@ -94,15 +94,15 @@ With DHCP:
 
 Device
 
-&#x20;  ↓
+   ↓
 
 DHCP Request
 
-&#x20;  ↓
+   ↓
 
 DHCP Server
 
-&#x20;  ↓
+   ↓
 
 Automatic Network Configuration
 
@@ -194,11 +194,11 @@ A client joining the network broadcasts a request looking for a DHCP server.
 
 Client
 
-&#x20; |
+  |
 
-&#x20; | DHCP Discover
+  | DHCP Discover
 
-&#x20; v
+  v
 
 Network
 
@@ -226,13 +226,13 @@ A DHCP server responds with an available configuration.
 
 DHCP Server
 
-&#x20;    |
+     |
 
-&#x20;    | DHCP Offer
+     | DHCP Offer
 
-&#x20;    v
+     v
 
-&#x20;  Client
+   Client
 
 ```
 
@@ -274,11 +274,11 @@ The client requests the offered address.
 
 Client
 
-&#x20;  |
+   |
 
-&#x20;  | DHCP Request
+   | DHCP Request
 
-&#x20;  v
+   v
 
 DHCP Server
 
@@ -302,13 +302,13 @@ The DHCP server confirms the lease.
 
 DHCP Server
 
-&#x20;    |
+     |
 
-&#x20;    | DHCP ACK
+     | DHCP ACK
 
-&#x20;    v
+     v
 
-&#x20;  Client
+   Client
 
 ```
 
@@ -330,23 +330,23 @@ The client can then use the assigned configuration.
 
 Client                     DHCP Server
 
-&#x20; |                             |
+  |                             |
 
-&#x20; |------ DISCOVER ------------>|
+  |------ DISCOVER ------------>|
 
-&#x20; |                             |
+  |                             |
 
-&#x20; |<------- OFFER --------------|
+  |<------- OFFER --------------|
 
-&#x20; |                             |
+  |                             |
 
-&#x20; |------- REQUEST ------------>|
+  |------- REQUEST ------------>|
 
-&#x20; |                             |
+  |                             |
 
-&#x20; |<--------- ACK --------------|
+  |<--------- ACK --------------|
 
-&#x20; |                             |
+  |                             |
 
 ```
 
@@ -462,11 +462,11 @@ Conceptually:
 
 VLAN 10 Client
 
-&#x20;     ↓
+      ↓
 
 DHCP Broadcast
 
-&#x20;     ↓
+      ↓
 
 VLAN 10 DHCP Service
 
@@ -498,19 +498,19 @@ Conceptually:
 
 VLAN 20 Client
 
-&#x20;     ↓
+      ↓
 
 DHCP Broadcast
 
-&#x20;     ↓
+      ↓
 
 Router / Relay
 
-&#x20;     ↓
+      ↓
 
 DHCP Server
 
-&#x20;     ↓
+      ↓
 
 Lease
 
@@ -540,19 +540,19 @@ Conceptually:
 
 ```text
 
-&#x20;                pfSense
+                 pfSense
 
-&#x20;             DHCP Services
+              DHCP Services
 
-&#x20;             /     |     \\
+              /     |     \\
 
-&#x20;            /      |      \\
+             /      |      \\
 
-&#x20;       VLAN 10  VLAN 20  VLAN 30
+        VLAN 10  VLAN 20  VLAN 30
 
-&#x20;          |        |        |
+           |        |        |
 
-&#x20;       Clients   Clients   Servers
+        Clients   Clients   Servers
 
 ```
 
@@ -632,11 +632,11 @@ Conceptually:
 
 IP Address
 
-&#x20;   +
+    +
 
 Lease Time
 
-&#x20;   ↓
+    ↓
 
 Temporary Assignment
 
@@ -706,11 +706,11 @@ Example:
 
 MAC Address
 
-&#x20;     ↓
+      ↓
 
 DHCP
 
-&#x20;     ↓
+      ↓
 
 10.1.30.150
 
@@ -764,11 +764,11 @@ MAC Address
 
 AA:BB:CC:DD:EE:FF
 
-&#x20;      ↓
+       ↓
 
 DHCP Reservation
 
-&#x20;      ↓
+       ↓
 
 10.1.30.50
 
@@ -924,11 +924,11 @@ Otherwise:
 
 Server uses 10.1.30.150
 
-&#x20;       +
+        +
 
 DHCP assigns 10.1.30.150
 
-&#x20;       ↓
+        ↓
 
 IP Conflict
 
@@ -956,11 +956,11 @@ Example:
 
 Client
 
-&#x20;  ↓
+   ↓
 
 DHCP
 
-&#x20;  ↓
+   ↓
 
 IP:      10.1.30.150
 
@@ -996,15 +996,15 @@ Conceptually:
 
 Domain Client
 
-&#x20;    ↓
+     ↓
 
 DHCP
 
-&#x20;    ↓
+     ↓
 
 Internal DNS
 
-&#x20;    ↓
+     ↓
 
 Active Directory
 
@@ -1492,15 +1492,15 @@ Conceptually:
 
 Many Fake Clients
 
-&#x20;      ↓
+       ↓
 
 DHCP Requests
 
-&#x20;      ↓
+       ↓
 
 Address Pool Exhaustion
 
-&#x20;      ↓
+       ↓
 
 Legitimate Clients Cannot Obtain Lease
 
@@ -1536,7 +1536,7 @@ Conceptually:
 
 Trusted Port
 
-&#x20;   ↓
+    ↓
 
 Authorised DHCP Server
 
@@ -1544,7 +1544,7 @@ Authorised DHCP Server
 
 Untrusted Port
 
-&#x20;   ↓
+    ↓
 
 Client Devices
 
@@ -1572,39 +1572,39 @@ If a device cannot obtain an address:
 
 Physical Link
 
-&#x20;    ↓
+     ↓
 
 Switch Port
 
-&#x20;    ↓
+     ↓
 
 Correct VLAN
 
-&#x20;    ↓
+     ↓
 
 DHCP Service Running
 
-&#x20;    ↓
+     ↓
 
 DHCP Pool Available
 
-&#x20;    ↓
+     ↓
 
 Discover Sent
 
-&#x20;    ↓
+     ↓
 
 Offer Received
 
-&#x20;    ↓
+     ↓
 
 Request Sent
 
-&#x20;    ↓
+     ↓
 
 ACK Received
 
-&#x20;    ↓
+     ↓
 
 Correct IP Configuration
 

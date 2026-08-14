@@ -40,55 +40,55 @@ Do not immediately troubleshoot Sentinel if the source data has not reached Log 
 
 LOG SOURCE
 
-&#x20;   ↓
+    ↓
 
 NETWORK
 
-&#x20;   ↓
+    ↓
 
 COLLECTOR
 
-&#x20;   ↓
+    ↓
 
 AZURE ARC
 
-&#x20;   ↓
+    ↓
 
 AMA
 
-&#x20;   ↓
+    ↓
 
 DCR
 
-&#x20;   ↓
+    ↓
 
 LOG ANALYTICS
 
-&#x20;   ↓
+    ↓
 
 KQL
 
-&#x20;   ↓
+    ↓
 
 ANALYTICS RULE
 
-&#x20;   ↓
+    ↓
 
 ALERT
 
-&#x20;   ↓
+    ↓
 
 INCIDENT
 
-&#x20;   ↓
+    ↓
 
 AUTOMATION RULE
 
-&#x20;   ↓
+    ↓
 
 LOGIC APP
 
-&#x20;   ↓
+    ↓
 
 RESPONSE ACTION
 
@@ -132,11 +132,11 @@ If packets are visible:
 
 Source
 
-&#x20;  ↓
+   ↓
 
 Network
 
-&#x20;  ↓
+   ↓
 
 RHEL
 
@@ -556,7 +556,7 @@ Remember:
 
 Syslog
 
-&#x20;       ≠
+        ≠
 
 CommonSecurityLog
 
@@ -696,19 +696,19 @@ Then add additional filters.
 
 Broad
 
-&#x20;↓
+ ↓
 
 Confirm Data
 
-&#x20;↓
+ ↓
 
 Add Filter
 
-&#x20;↓
+ ↓
 
 Validate
 
-&#x20;↓
+ ↓
 
 Add Next Filter
 
@@ -896,23 +896,23 @@ Example:
 
 Alert
 
-&#x20;↓
+ ↓
 
 Investigate
 
-&#x20;↓
+ ↓
 
 Known legitimate activity
 
-&#x20;↓
+ ↓
 
 Validate process/path/account
 
-&#x20;↓
+ ↓
 
 Create narrow exclusion
 
-&#x20;↓
+ ↓
 
 Retest
 
@@ -946,19 +946,19 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
@@ -1068,15 +1068,15 @@ If the incident exists but the playbook does not execute:
 
 Incident
 
-&#x20;  ✓
+   ✓
 
 Automation
 
-&#x20;  ?
+   ?
 
 Playbook
 
-&#x20;  ?
+   ?
 
 ```
 
@@ -1166,11 +1166,11 @@ Example:
 
 Sentinel Trigger       ✓
 
-&#x20;     ↓
+      ↓
 
 Incident Data          ✓
 
-&#x20;     ↓
+      ↓
 
 Send Email             X
 
@@ -1238,13 +1238,13 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress
+    IpAddress
 
 | order by TimeGenerated desc
 
@@ -1266,7 +1266,7 @@ SecurityEvent
 
 | summarize FailedAttempts=count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | where FailedAttempts > 5
 
@@ -1296,15 +1296,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp desc
 
@@ -1404,7 +1404,7 @@ Syslog
 
 | summarize Events=count()
 
-&#x20;   by bin(TimeGenerated, 1h)
+    by bin(TimeGenerated, 1h)
 
 | order by TimeGenerated asc
 
@@ -1572,31 +1572,31 @@ Use:
 
 OBSERVE
 
-&#x20;  ↓
+   ↓
 
 VERIFY DATA
 
-&#x20;  ↓
+   ↓
 
 IDENTIFY FAILURE POINT
 
-&#x20;  ↓
+   ↓
 
 FORM HYPOTHESIS
 
-&#x20;  ↓
+   ↓
 
 TEST
 
-&#x20;  ↓
+   ↓
 
 MAKE ONE CHANGE
 
-&#x20;  ↓
+   ↓
 
 VALIDATE
 
-&#x20;  ↓
+   ↓
 
 DOCUMENT
 
@@ -1624,47 +1624,47 @@ After resolving an issue, validate the complete path again:
 
 Source
 
-&#x20; ✓
+  ✓
 
 Network
 
-&#x20; ✓
+  ✓
 
 Collector
 
-&#x20; ✓
+  ✓
 
 AMA/DCR
 
-&#x20; ✓
+  ✓
 
 Log Analytics
 
-&#x20; ✓
+  ✓
 
 KQL
 
-&#x20; ✓
+  ✓
 
 Analytics Rule
 
-&#x20; ✓
+  ✓
 
 Incident
 
-&#x20; ✓
+  ✓
 
 Automation
 
-&#x20; ✓
+  ✓
 
 Playbook
 
-&#x20; ✓
+  ✓
 
 Final Action
 
-&#x20; ✓
+  ✓
 
 ```
 

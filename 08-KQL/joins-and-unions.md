@@ -68,11 +68,11 @@ Example:
 
 Logon Event
 
-&#x20;   ↓
+    ↓
 
 Process Execution
 
-&#x20;   ↓
+    ↓
 
 Network Connection
 
@@ -124,7 +124,7 @@ TableA
 
 | join kind=inner (
 
-&#x20;   TableB
+    TableB
 
 ) on CommonField
 
@@ -206,11 +206,11 @@ DeviceLogonEvents
 
 | join kind=inner (
 
-&#x20;   DeviceProcessEvents
+    DeviceProcessEvents
 
-&#x20;   | where Timestamp > ago(1d)
+    | where Timestamp > ago(1d)
 
-&#x20;   | project DeviceName, FileName, ProcessCommandLine
+    | project DeviceName, FileName, ProcessCommandLine
 
 ) on DeviceName
 
@@ -272,33 +272,33 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   LogonTime=Timestamp,
+    LogonTime=Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | join kind=inner (
 
-&#x20;   DeviceProcessEvents
+    DeviceProcessEvents
 
-&#x20;   | where Timestamp > ago(1d)
+    | where Timestamp > ago(1d)
 
-&#x20;   | where AccountName =\~ "<USERNAME>"
+    | where AccountName =\~ "<USERNAME>"
 
-&#x20;   | project
+    | project
 
-&#x20;       ProcessTime=Timestamp,
+        ProcessTime=Timestamp,
 
-&#x20;       DeviceName,
+        DeviceName,
 
-&#x20;       AccountName,
+        AccountName,
 
-&#x20;       FileName,
+        FileName,
 
-&#x20;       ProcessCommandLine
+        ProcessCommandLine
 
 ) on DeviceName, AccountName
 
@@ -326,15 +326,15 @@ Example workflow:
 
 User Logs On
 
-&#x20;    ↓
+     ↓
 
 Same User
 
-&#x20;    ↓
+     ↓
 
 Same Device
 
-&#x20;    ↓
+     ↓
 
 Process Executes
 
@@ -356,31 +356,31 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   LogonTime=Timestamp,
+    LogonTime=Timestamp,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | join kind=inner (
 
-&#x20;   DeviceProcessEvents
+    DeviceProcessEvents
 
-&#x20;   | where Timestamp > ago(1d)
+    | where Timestamp > ago(1d)
 
-&#x20;   | project
+    | project
 
-&#x20;       DeviceName,
+        DeviceName,
 
-&#x20;       AccountName,
+        AccountName,
 
-&#x20;       ProcessTime=Timestamp,
+        ProcessTime=Timestamp,
 
-&#x20;       FileName,
+        FileName,
 
-&#x20;       ProcessCommandLine
+        ProcessCommandLine
 
 ) on DeviceName, AccountName
 
@@ -414,39 +414,39 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   LogonTime=Timestamp,
+    LogonTime=Timestamp,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | join kind=inner (
 
-&#x20;   DeviceProcessEvents
+    DeviceProcessEvents
 
-&#x20;   | where Timestamp > ago(1d)
+    | where Timestamp > ago(1d)
 
-&#x20;   | project
+    | project
 
-&#x20;       DeviceName,
+        DeviceName,
 
-&#x20;       AccountName,
+        AccountName,
 
-&#x20;       ProcessTime=Timestamp,
+        ProcessTime=Timestamp,
 
-&#x20;       FileName,
+        FileName,
 
-&#x20;       ProcessCommandLine
+        ProcessCommandLine
 
 ) on DeviceName, AccountName
 
 | where ProcessTime between (
 
-&#x20;   LogonTime ..
+    LogonTime ..
 
-&#x20;   LogonTime + 10m
+    LogonTime + 10m
 
 )
 
@@ -492,43 +492,43 @@ DeviceProcessEvents
 
 | where FileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ProcessId,
+    ProcessId,
 
-&#x20;   ProcessTime=Timestamp,
+    ProcessTime=Timestamp,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | join kind=inner (
 
-&#x20;   DeviceNetworkEvents
+    DeviceNetworkEvents
 
-&#x20;   | where Timestamp > ago(1d)
+    | where Timestamp > ago(1d)
 
-&#x20;   | project
+    | project
 
-&#x20;       DeviceName,
+        DeviceName,
 
-&#x20;       InitiatingProcessId,
+        InitiatingProcessId,
 
-&#x20;       NetworkTime=Timestamp,
+        NetworkTime=Timestamp,
 
-&#x20;       RemoteIP,
+        RemoteIP,
 
-&#x20;       RemotePort,
+        RemotePort,
 
-&#x20;       RemoteUrl
+        RemoteUrl
 
 ) on DeviceName
 
@@ -566,27 +566,27 @@ DeviceNetworkEvents
 
 | where InitiatingProcessFileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl
+    RemoteUrl
 
 ```
 
@@ -622,11 +622,11 @@ DeviceInfo
 
 | join kind=leftouter (
 
-&#x20;   DeviceProcessEvents
+    DeviceProcessEvents
 
-&#x20;   | where Timestamp > ago(1d)
+    | where Timestamp > ago(1d)
 
-&#x20;   | summarize ProcessEvents=count() by DeviceName
+    | summarize ProcessEvents=count() by DeviceName
 
 ) on DeviceName
 
@@ -676,11 +676,11 @@ DeviceInfo
 
 | join kind=leftanti (
 
-&#x20;   DeviceProcessEvents
+    DeviceProcessEvents
 
-&#x20;   | where Timestamp > ago(1d)
+    | where Timestamp > ago(1d)
 
-&#x20;   | summarize by DeviceName
+    | summarize by DeviceName
 
 ) on DeviceName
 
@@ -794,19 +794,19 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   DeviceName=Computer,
+    DeviceName=Computer,
 
-&#x20;   Account
+    Account
 
 | join kind=inner (
 
-&#x20;   DeviceInfo
+    DeviceInfo
 
-&#x20;   | summarize arg\_max(Timestamp, \*) by DeviceName
+    | summarize arg\_max(Timestamp, \*) by DeviceName
 
-&#x20;   | project DeviceName, OSPlatform
+    | project DeviceName, OSPlatform
 
 ) on DeviceName
 
@@ -852,11 +852,11 @@ Example:
 
 | project
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   OSPlatform
+    OSPlatform
 
 ```
 
@@ -900,7 +900,7 @@ Poor pattern:
 
 Huge table
 
-&#x20;     JOIN
+      JOIN
 
 Huge table
 
@@ -916,7 +916,7 @@ Better:
 
 Filtered small result
 
-&#x20;       JOIN
+        JOIN
 
 Filtered small result
 
@@ -944,9 +944,9 @@ Basic example:
 
 union
 
-&#x20;   DeviceProcessEvents,
+    DeviceProcessEvents,
 
-&#x20;   DeviceNetworkEvents
+    DeviceNetworkEvents
 
 ```
 
@@ -972,11 +972,11 @@ Example:
 
 union
 
-&#x20;   DeviceProcessEvents,
+    DeviceProcessEvents,
 
-&#x20;   DeviceFileEvents,
+    DeviceFileEvents,
 
-&#x20;   DeviceRegistryEvents
+    DeviceRegistryEvents
 
 | where Timestamp > ago(1d)
 
@@ -1004,23 +1004,23 @@ Use `withsource` to identify where each record originated.
 
 union withsource=SourceTable
 
-&#x20;   DeviceProcessEvents,
+    DeviceProcessEvents,
 
-&#x20;   DeviceFileEvents,
+    DeviceFileEvents,
 
-&#x20;   DeviceRegistryEvents
+    DeviceRegistryEvents
 
 | where Timestamp > ago(1d)
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   SourceTable,
+    SourceTable,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType
+    ActionType
 
 ```
 
@@ -1046,15 +1046,15 @@ Example:
 
 union withsource=SourceTable
 
-&#x20;   DeviceProcessEvents,
+    DeviceProcessEvents,
 
-&#x20;   DeviceNetworkEvents,
+    DeviceNetworkEvents,
 
-&#x20;   DeviceFileEvents,
+    DeviceFileEvents,
 
-&#x20;   DeviceRegistryEvents,
+    DeviceRegistryEvents,
 
-&#x20;   DeviceLogonEvents
+    DeviceLogonEvents
 
 | where Timestamp > ago(1d)
 
@@ -1062,13 +1062,13 @@ union withsource=SourceTable
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   SourceTable,
+    SourceTable,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -1102,71 +1102,71 @@ union
 
 (
 
-&#x20;   DeviceProcessEvents
+    DeviceProcessEvents
 
-&#x20;   | where Timestamp > ago(1d)
+    | where Timestamp > ago(1d)
 
-&#x20;   | project
+    | project
 
-&#x20;       Timestamp,
+        Timestamp,
 
-&#x20;       DeviceName,
+        DeviceName,
 
-&#x20;       EventType="Process",
+        EventType="Process",
 
-&#x20;       Detail=ProcessCommandLine
-
-),
-
-(
-
-&#x20;   DeviceNetworkEvents
-
-&#x20;   | where Timestamp > ago(1d)
-
-&#x20;   | project
-
-&#x20;       Timestamp,
-
-&#x20;       DeviceName,
-
-&#x20;       EventType="Network",
-
-&#x20;       Detail=strcat(
-
-&#x20;           RemoteIP,
-
-&#x20;           ":",
-
-&#x20;           tostring(RemotePort)
-
-&#x20;       )
+        Detail=ProcessCommandLine
 
 ),
 
 (
 
-&#x20;   DeviceLogonEvents
+    DeviceNetworkEvents
 
-&#x20;   | where Timestamp > ago(1d)
+    | where Timestamp > ago(1d)
 
-&#x20;   | project
+    | project
 
-&#x20;       Timestamp,
+        Timestamp,
 
-&#x20;       DeviceName,
+        DeviceName,
 
-&#x20;       EventType="Logon",
+        EventType="Network",
 
-&#x20;       Detail=strcat(
+        Detail=strcat(
 
-&#x20;           AccountName,
+            RemoteIP,
 
-&#x20;           " - ",
+            ":",
 
-&#x20;           ActionType
+            tostring(RemotePort)
 
-&#x20;       )
+        )
+
+),
+
+(
+
+    DeviceLogonEvents
+
+    | where Timestamp > ago(1d)
+
+    | project
+
+        Timestamp,
+
+        DeviceName,
+
+        EventType="Logon",
+
+        Detail=strcat(
+
+            AccountName,
+
+            " - ",
+
+            ActionType
+
+        )
 
 )
 
@@ -1254,9 +1254,9 @@ Example:
 
 union withsource=SourceTable
 
-&#x20;   SecurityEvent,
+    SecurityEvent,
 
-&#x20;   Syslog
+    Syslog
 
 | where TimeGenerated > ago(1h)
 
@@ -1314,9 +1314,9 @@ SecurityEvent
 
 | project
 
-&#x20;   EventTime=TimeGenerated,
+    EventTime=TimeGenerated,
 
-&#x20;   Source="SecurityEvent"
+    Source="SecurityEvent"
 
 ```
 
@@ -1332,9 +1332,9 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   EventTime=Timestamp,
+    EventTime=Timestamp,
 
-&#x20;   Source="DeviceProcessEvents"
+    Source="DeviceProcessEvents"
 
 ```
 
@@ -1358,29 +1358,29 @@ union
 
 (
 
-&#x20;   SecurityEvent
+    SecurityEvent
 
-&#x20;   | project
+    | project
 
-&#x20;       EventTime=TimeGenerated,
+        EventTime=TimeGenerated,
 
-&#x20;       Source="SecurityEvent",
+        Source="SecurityEvent",
 
-&#x20;       Device=Computer
+        Device=Computer
 
 ),
 
 (
 
-&#x20;   DeviceProcessEvents
+    DeviceProcessEvents
 
-&#x20;   | project
+    | project
 
-&#x20;       EventTime=Timestamp,
+        EventTime=Timestamp,
 
-&#x20;       Source="DeviceProcessEvents",
+        Source="DeviceProcessEvents",
 
-&#x20;       Device=DeviceName
+        Device=DeviceName
 
 )
 
@@ -1522,23 +1522,23 @@ union
 
 Identify Entity
 
-&#x20;     ↓
+      ↓
 
 Filter Relevant Tables
 
-&#x20;     ↓
+      ↓
 
 Normalise Fields
 
-&#x20;     ↓
+      ↓
 
 Join or Union
 
-&#x20;     ↓
+      ↓
 
 Order by Time
 
-&#x20;     ↓
+      ↓
 
 Investigate Sequence
 
@@ -1616,9 +1616,9 @@ Example:
 
 | where ProcessTime between (
 
-&#x20;   LogonTime ..
+    LogonTime ..
 
-&#x20;   LogonTime + 10m
+    LogonTime + 10m
 
 )
 
@@ -1646,11 +1646,11 @@ Suppose investigation identifies:
 
 Remote logon
 
-&#x20;     ↓
+      ↓
 
 PowerShell
 
-&#x20;     ↓
+      ↓
 
 Outbound connection
 

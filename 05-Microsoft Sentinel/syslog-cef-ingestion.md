@@ -24,61 +24,61 @@ The objective is to provide centralised visibility of firewall and network-devic
 
 ```text
 
-&#x20;                 NETWORK DEVICES
+                  NETWORK DEVICES
 
 
 
-&#x20;         pfSense Firewall     Cisco Switch
+          pfSense Firewall     Cisco Switch
 
-&#x20;                |                  |
+                 |                  |
 
-&#x20;                +--------+---------+
+                 +--------+---------+
 
-&#x20;                         |
+                          |
 
-&#x20;                   Syslog / CEF
+                    Syslog / CEF
 
-&#x20;                   UDP/TCP 514
+                    UDP/TCP 514
 
-&#x20;                         |
+                          |
 
-&#x20;                         v
+                          v
 
-&#x20;                RHEL Syslog Server
+                 RHEL Syslog Server
 
-&#x20;                         |
+                          |
 
-&#x20;                      rsyslog
+                       rsyslog
 
-&#x20;                         |
+                          |
 
-&#x20;                         v
+                          v
 
-&#x20;                    Azure Arc
+                     Azure Arc
 
-&#x20;                         |
+                          |
 
-&#x20;                         v
+                          v
 
-&#x20;              Azure Monitor Agent
+               Azure Monitor Agent
 
-&#x20;                         |
+                          |
 
-&#x20;                         v
+                          v
 
-&#x20;              Data Collection Rule
+               Data Collection Rule
 
-&#x20;                         |
+                          |
 
-&#x20;                         v
+                          v
 
-&#x20;             Log Analytics Workspace
+              Log Analytics Workspace
 
-&#x20;                         |
+                          |
 
-&#x20;                         v
+                          v
 
-&#x20;               Microsoft Sentinel
+                Microsoft Sentinel
 
 ```
 
@@ -576,15 +576,15 @@ Example workflow:
 
 Logs visible in tcpdump
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Network path is working
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Investigate rsyslog / AMA / DCR
 
@@ -1168,15 +1168,15 @@ Syslog
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   HostName,
+    HostName,
 
-&#x20;   Facility,
+    Facility,
 
-&#x20;   SeverityLevel,
+    SeverityLevel,
 
-&#x20;   SyslogMessage
+    SyslogMessage
 
 | order by TimeGenerated desc
 
@@ -1204,29 +1204,29 @@ The architecture can be:
 
 Security Device
 
-&#x20;     |
+      |
 
-&#x20;     | CEF over Syslog
+      | CEF over Syslog
 
-&#x20;     v
+      v
 
 RHEL Collector
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 AMA
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Log Analytics
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 CommonSecurityLog
 
@@ -1270,7 +1270,7 @@ CommonSecurityLog
 
 | summarize Events=count()
 
-&#x20;   by DeviceVendor, DeviceProduct
+    by DeviceVendor, DeviceProduct
 
 | order by Events desc
 
@@ -1290,7 +1290,7 @@ CommonSecurityLog
 
 Raw / Standard Syslog
 
-&#x20;       ↓
+        ↓
 
 Syslog table
 
@@ -1298,7 +1298,7 @@ Syslog table
 
 CEF-formatted Security Events
 
-&#x20;       ↓
+        ↓
 
 CommonSecurityLog table
 
@@ -1330,83 +1330,83 @@ Use this sequence:
 
 SOURCE DEVICE
 
-&#x20;     |
+      |
 
-&#x20;     | 1. Is logging enabled?
+      | 1. Is logging enabled?
 
-&#x20;     v
+      v
 
 NETWORK
 
-&#x20;     |
+      |
 
-&#x20;     | 2. Is routing correct?
+      | 2. Is routing correct?
 
-&#x20;     v
+      v
 
 RHEL
 
-&#x20;     |
+      |
 
-&#x20;     | 3. tcpdump sees packets?
+      | 3. tcpdump sees packets?
 
-&#x20;     v
+      v
 
 RSYSLOG
 
-&#x20;     |
+      |
 
-&#x20;     | 4. Is rsyslog running?
+      | 4. Is rsyslog running?
 
-&#x20;     v
+      v
 
 LOCAL LOG
 
-&#x20;     |
+      |
 
-&#x20;     | 5. Are events written locally?
+      | 5. Are events written locally?
 
-&#x20;     v
+      v
 
 AZURE ARC
 
-&#x20;     |
+      |
 
-&#x20;     | 6. Connected?
+      | 6. Connected?
 
-&#x20;     v
+      v
 
 AMA
 
-&#x20;     |
+      |
 
-&#x20;     | 7. Extension healthy?
+      | 7. Extension healthy?
 
-&#x20;     v
+      v
 
 DCR
 
-&#x20;     |
+      |
 
-&#x20;     | 8. Correct resource/facility/severity?
+      | 8. Correct resource/facility/severity?
 
-&#x20;     v
+      v
 
 LOG ANALYTICS
 
-&#x20;     |
+      |
 
-&#x20;     | 9. Syslog/CommonSecurityLog populated?
+      | 9. Syslog/CommonSecurityLog populated?
 
-&#x20;     v
+      v
 
 SENTINEL
 
-&#x20;     |
+      |
 
-&#x20;     | 10. Detection query working?
+      | 10. Detection query working?
 
-&#x20;     v
+      v
 
 ANALYTICS RULE
 
@@ -1740,7 +1740,7 @@ The goal is:
 
 Security Value
 
-&#x20;     >
+      >
 
 Unnecessary Noise and Cost
 

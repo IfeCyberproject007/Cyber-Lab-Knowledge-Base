@@ -44,15 +44,15 @@ In the lab, `tcpdump` was particularly useful for validating traffic between:
 
 pfSense Firewall
 
-&#x20;     ↓
+      ↓
 
 RHEL Syslog Collector
 
-&#x20;     ↓
+      ↓
 
 Azure Monitor Agent
 
-&#x20;     ↓
+      ↓
 
 Microsoft Sentinel
 
@@ -86,15 +86,15 @@ pfSense says:
 
 "Logs were sent"
 
-&#x20;      ↓
+       ↓
 
 tcpdump on RHEL
 
-&#x20;      ↓
+       ↓
 
 Packets visible?
 
-&#x20;      ↓
+       ↓
 
 YES → Network path working
 
@@ -696,11 +696,11 @@ pfSense
 
 10.1.30.1
 
-&#x20;   |
+    |
 
-&#x20;   | UDP/TCP 514
+    | UDP/TCP 514
 
-&#x20;   v
+    v
 
 RHEL Syslog Collector
 
@@ -734,31 +734,31 @@ There are several possible failure points:
 
 pfSense
 
-&#x20;  ↓
+   ↓
 
 Network
 
-&#x20;  ↓
+   ↓
 
 RHEL
 
-&#x20;  ↓
+   ↓
 
 rsyslog
 
-&#x20;  ↓
+   ↓
 
 Azure Monitor Agent
 
-&#x20;  ↓
+   ↓
 
 Data Collection Rule
 
-&#x20;  ↓
+   ↓
 
 Log Analytics
 
-&#x20;  ↓
+   ↓
 
 Microsoft Sentinel
 
@@ -1406,19 +1406,19 @@ These tools complement each other.
 
 tcpdump
 
-&#x20;  ↓
+   ↓
 
 Capture traffic on Linux
 
-&#x20;  ↓
+   ↓
 
 Save .pcap
 
-&#x20;  ↓
+   ↓
 
 Wireshark
 
-&#x20;  ↓
+   ↓
 
 Detailed graphical analysis
 
@@ -1488,11 +1488,11 @@ A normal TCP connection begins with:
 
 SYN
 
-&#x20;↓
+ ↓
 
 SYN-ACK
 
-&#x20;↓
+ ↓
 
 ACK
 
@@ -1602,7 +1602,7 @@ SYN -------------------->
 
 
 
-&#x20;   <---------------- SYN-ACK
+    <---------------- SYN-ACK
 
 
 
@@ -1752,23 +1752,23 @@ Conceptually:
 
 Port Listening?
 
-&#x20;     ↓
+      ↓
 
 Packets Arriving?
 
-&#x20;     ↓
+      ↓
 
 rsyslog Processing?
 
-&#x20;     ↓
+      ↓
 
 File Written?
 
-&#x20;     ↓
+      ↓
 
 AMA Collecting?
 
-&#x20;     ↓
+      ↓
 
 Sentinel Receiving?
 
@@ -1896,27 +1896,27 @@ Use:
 
 Application Problem
 
-&#x20;      ↓
+       ↓
 
 Is Service Listening?
 
-&#x20;      ↓
+       ↓
 
 Is Traffic Leaving Source?
 
-&#x20;      ↓
+       ↓
 
 Is Traffic Reaching Destination?
 
-&#x20;      ↓
+       ↓
 
 Is Destination Responding?
 
-&#x20;      ↓
+       ↓
 
 Is Response Returning?
 
-&#x20;      ↓
+       ↓
 
 Application Processing?
 
@@ -2312,33 +2312,33 @@ For the Syslog pipeline:
 
 pfSense
 
-&#x20;  |
+   |
 
-&#x20;  | Syslog :514
+   | Syslog :514
 
-&#x20;  v
+   v
 
 RHEL Collector
 
-&#x20;  |
+   |
 
-&#x20;  | rsyslog
+   | rsyslog
 
-&#x20;  v
+   v
 
 Local Log
 
-&#x20;  |
+   |
 
-&#x20;  | Azure Monitor Agent
+   | Azure Monitor Agent
 
-&#x20;  v
+   v
 
 Log Analytics
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Microsoft Sentinel
 

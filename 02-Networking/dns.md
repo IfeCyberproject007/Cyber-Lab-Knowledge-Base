@@ -18,11 +18,11 @@ For example:
 
 www.microsoft.com
 
-&#x20;       ↓
+        ↓
 
-&#x20;      DNS
+       DNS
 
-&#x20;       ↓
+        ↓
 
 IP Address
 
@@ -86,23 +86,23 @@ Conceptually:
 
 Application
 
-&#x20;   ↓
+    ↓
 
 Operating System
 
-&#x20;   ↓
+    ↓
 
 DNS Resolver
 
-&#x20;   ↓
+    ↓
 
 DNS Server
 
-&#x20;   ↓
+    ↓
 
 IP Address
 
-&#x20;   ↓
+    ↓
 
 Connection
 
@@ -212,7 +212,7 @@ Example:
 
 server01.example.local
 
-&#x20;       ↓
+        ↓
 
 10.1.30.20
 
@@ -252,7 +252,7 @@ Example:
 
 server01.example.com
 
-&#x20;       ↓
+        ↓
 
 2001:db8::10
 
@@ -280,7 +280,7 @@ Example:
 
 portal.example.com
 
-&#x20;       ↓
+        ↓
 
 webserver.example.com
 
@@ -308,11 +308,11 @@ Example:
 
 example.com
 
-&#x20;    ↓
+     ↓
 
 MX Record
 
-&#x20;    ↓
+     ↓
 
 Mail Provider
 
@@ -376,11 +376,11 @@ Example:
 
 example.com
 
-&#x20;    ↓
+     ↓
 
 NS
 
-&#x20;    ↓
+     ↓
 
 Authoritative DNS Server
 
@@ -508,15 +508,15 @@ Conceptually:
 
 Windows Client
 
-&#x20;     ↓
+      ↓
 
 Internal DNS
 
-&#x20;     ↓
+      ↓
 
 SRV Records
 
-&#x20;     ↓
+      ↓
 
 Domain Controller
 
@@ -564,19 +564,19 @@ Conceptually:
 
 Windows Client
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Active Directory DNS
 
-&#x20;     |
+      |
 
-&#x20;     +---- Internal Records
+      +---- Internal Records
 
-&#x20;     |
+      |
 
-&#x20;     +---- External DNS Forwarding
+      +---- External DNS Forwarding
 
 ```
 
@@ -606,29 +606,29 @@ Example:
 
 Client
 
-&#x20; ↓
+  ↓
 
 Internal DNS
 
-&#x20; ↓
+  ↓
 
 Does internal record exist?
 
-&#x20; |
+  |
 
-&#x20; +--- Yes → Return internal answer
+  +--- Yes → Return internal answer
 
-&#x20; |
+  |
 
-&#x20; +--- No
+  +--- No
 
-&#x20;       ↓
+        ↓
 
-&#x20;   Forward query
+    Forward query
 
-&#x20;       ↓
+        ↓
 
-&#x20;External Resolver
+ External Resolver
 
 ```
 
@@ -680,15 +680,15 @@ Conceptually:
 
 Client
 
-&#x20; ↓
+  ↓
 
 pfSense DNS Resolver
 
-&#x20; ↓
+  ↓
 
 DNS Resolution
 
-&#x20; ↓
+  ↓
 
 Internet DNS
 
@@ -1210,23 +1210,23 @@ Use:
 
 Does the device have an IP?
 
-&#x20;         ↓
+          ↓
 
 Can it reach its gateway?
 
-&#x20;         ↓
+          ↓
 
 Can it reach a remote IP?
 
-&#x20;         ↓
+          ↓
 
 Can it reach the DNS server?
 
-&#x20;         ↓
+          ↓
 
 Can DNS resolve a hostname?
 
-&#x20;         ↓
+          ↓
 
 Can the application connect?
 
@@ -1380,15 +1380,15 @@ Example:
 
 Client VLAN
 
-&#x20;   ↓
+    ↓
 
 pfSense
 
-&#x20;   ↓
+    ↓
 
 Firewall Rule
 
-&#x20;   ↓
+    ↓
 
 DNS Server VLAN
 
@@ -1564,19 +1564,19 @@ Conceptually:
 
 DNS Change
 
-&#x20;  ↓
+   ↓
 
 Old Cached Record
 
-&#x20;  ↓
+   ↓
 
 TTL Expires
 
-&#x20;  ↓
+   ↓
 
 New Query
 
-&#x20;  ↓
+   ↓
 
 Updated Record
 
@@ -1604,11 +1604,11 @@ Conceptually:
 
 DNS Record
 
-&#x20;   +
+    +
 
 Cryptographic Signature
 
-&#x20;   ↓
+    ↓
 
 Validation
 
@@ -1640,15 +1640,15 @@ For a signed public DNS zone, configuration can involve a chain of trust between
 
 Parent Zone
 
-&#x20;   ↓
+    ↓
 
 DS Record
 
-&#x20;   ↓
+    ↓
 
 Child Zone
 
-&#x20;   ↓
+    ↓
 
 DNSSEC Keys
 
@@ -1782,19 +1782,19 @@ Conceptually:
 
 Outgoing Mail
 
-&#x20;    ↓
+     ↓
 
 DKIM Signature
 
-&#x20;    ↓
+     ↓
 
 Receiver
 
-&#x20;    ↓
+     ↓
 
 DNS Public Key
 
-&#x20;    ↓
+     ↓
 
 Signature Validation
 

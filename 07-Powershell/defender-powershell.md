@@ -74,19 +74,19 @@ Get-MpComputerStatus |
 
 Select-Object AntivirusEnabled,
 
-&#x20;             AntispywareEnabled,
+              AntispywareEnabled,
 
-&#x20;             RealTimeProtectionEnabled,
+              RealTimeProtectionEnabled,
 
-&#x20;             BehaviorMonitorEnabled,
+              BehaviorMonitorEnabled,
 
-&#x20;             IoavProtectionEnabled,
+              IoavProtectionEnabled,
 
-&#x20;             NISEnabled,
+              NISEnabled,
 
-&#x20;             AntivirusSignatureVersion,
+              AntivirusSignatureVersion,
 
-&#x20;             AntivirusSignatureLastUpdated
+              AntivirusSignatureLastUpdated
 
 ```
 
@@ -238,7 +238,7 @@ Get-Service |
 
 Where-Object {
 
-&#x20;   $\_.DisplayName -like "\*Defender\*"
+    $\_.DisplayName -like "\*Defender\*"
 
 }
 
@@ -260,7 +260,7 @@ Get-MpComputerStatus |
 
 Select-Object AntivirusSignatureVersion,
 
-&#x20;             AntivirusSignatureLastUpdated
+              AntivirusSignatureLastUpdated
 
 ```
 
@@ -304,7 +304,7 @@ Get-MpComputerStatus |
 
 Select-Object AntivirusSignatureVersion,
 
-&#x20;             AntivirusSignatureLastUpdated
+              AntivirusSignatureLastUpdated
 
 ```
 
@@ -378,9 +378,9 @@ Scan a particular location:
 
 Start-MpScan `
 
-&#x20;   -ScanType CustomScan `
+    -ScanType CustomScan `
 
-&#x20;   -ScanPath "C:\\Temp"
+    -ScanPath "C:\\Temp"
 
 ```
 
@@ -394,9 +394,9 @@ Another example:
 
 Start-MpScan `
 
-&#x20;   -ScanType CustomScan `
+    -ScanType CustomScan `
 
-&#x20;   -ScanPath "C:\\Users\\<USERNAME>\\Downloads"
+    -ScanPath "C:\\Users\\<USERNAME>\\Downloads"
 
 ```
 
@@ -416,11 +416,11 @@ Get-MpComputerStatus |
 
 Select-Object QuickScanStartTime,
 
-&#x20;             QuickScanEndTime,
+              QuickScanEndTime,
 
-&#x20;             FullScanStartTime,
+              FullScanStartTime,
 
-&#x20;             FullScanEndTime
+              FullScanEndTime
 
 ```
 
@@ -440,9 +440,9 @@ Get-MpComputerStatus |
 
 Select-Object QuickScanStartTime,
 
-&#x20;             QuickScanEndTime,
+              QuickScanEndTime,
 
-&#x20;             QuickScanAge
+              QuickScanAge
 
 ```
 
@@ -462,9 +462,9 @@ Get-MpComputerStatus |
 
 Select-Object FullScanStartTime,
 
-&#x20;             FullScanEndTime,
+              FullScanEndTime,
 
-&#x20;             FullScanAge
+              FullScanAge
 
 ```
 
@@ -560,13 +560,13 @@ Get-MpThreatDetection |
 
 Select-Object ThreatID,
 
-&#x20;             InitialDetectionTime,
+              InitialDetectionTime,
 
-&#x20;             LastThreatStatusChangeTime,
+              LastThreatStatusChangeTime,
 
-&#x20;             ActionSuccess,
+              ActionSuccess,
 
-&#x20;             Resources
+              Resources
 
 ```
 
@@ -618,11 +618,11 @@ Get-MpPreference |
 
 Select-Object ExclusionPath,
 
-&#x20;             ExclusionProcess,
+              ExclusionProcess,
 
-&#x20;             ExclusionExtension,
+              ExclusionExtension,
 
-&#x20;             ExclusionIpAddress
+              ExclusionIpAddress
 
 ```
 
@@ -662,17 +662,17 @@ Conceptually:
 
 Defender
 
-&#x20;  |
+   |
 
-&#x20;  +---- Inspected Location
+   +---- Inspected Location
 
-&#x20;  |
+   |
 
-&#x20;  +---- Excluded Location
+   +---- Excluded Location
 
-&#x20;            ↓
+             ↓
 
-&#x20;      Reduced Inspection
+       Reduced Inspection
 
 ```
 
@@ -736,7 +736,7 @@ Example for an authorised administrative requirement:
 
 Add-MpPreference `
 
-&#x20;   -ExclusionPath "C:\\ApprovedApplication"
+    -ExclusionPath "C:\\ApprovedApplication"
 
 ```
 
@@ -758,7 +758,7 @@ Use exclusions sparingly.
 
 Remove-MpPreference `
 
-&#x20;   -ExclusionPath "C:\\ApprovedApplication"
+    -ExclusionPath "C:\\ApprovedApplication"
 
 ```
 
@@ -784,7 +784,7 @@ Example:
 
 Add-MpPreference `
 
-&#x20;   -ExclusionProcess "<PROCESS>.exe"
+    -ExclusionProcess "<PROCESS>.exe"
 
 ```
 
@@ -812,7 +812,7 @@ Get-MpPreference |
 
 Select-Object MAPSReporting,
 
-&#x20;             SubmitSamplesConsent
+              SubmitSamplesConsent
 
 ```
 
@@ -972,13 +972,13 @@ for ($i = 0; $i -lt $Preference.AttackSurfaceReductionRules\_Ids.Count; $i++) {
 
 
 
-&#x20;   \[PSCustomObject]@{
+    \[PSCustomObject]@{
 
-&#x20;       RuleID = $Preference.AttackSurfaceReductionRules\_Ids\[$i]
+        RuleID = $Preference.AttackSurfaceReductionRules\_Ids\[$i]
 
-&#x20;       Action = $Preference.AttackSurfaceReductionRules\_Actions\[$i]
+        Action = $Preference.AttackSurfaceReductionRules\_Actions\[$i]
 
-&#x20;   }
+    }
 
 }
 
@@ -1056,19 +1056,19 @@ Endpoint security settings may come from several management layers:
 
 Local PowerShell
 
-&#x20;       |
+        |
 
 Group Policy
 
-&#x20;       |
+        |
 
 Microsoft Intune
 
-&#x20;       |
+        |
 
 Microsoft Defender
 
-&#x20;       |
+        |
 
 Security Baseline
 
@@ -1144,11 +1144,11 @@ Get-MpComputerStatus |
 
 Select-Object AMProductVersion,
 
-&#x20;             AMServiceVersion,
+              AMServiceVersion,
 
-&#x20;             AntispywareSignatureVersion,
+              AntispywareSignatureVersion,
 
-&#x20;             AntivirusSignatureVersion
+              AntivirusSignatureVersion
 
 ```
 
@@ -1194,19 +1194,19 @@ Get-MpComputerStatus |
 
 Select-Object `
 
-&#x20;   AntivirusEnabled,
+    AntivirusEnabled,
 
-&#x20;   RealTimeProtectionEnabled,
+    RealTimeProtectionEnabled,
 
-&#x20;   BehaviorMonitorEnabled,
+    BehaviorMonitorEnabled,
 
-&#x20;   NISEnabled,
+    NISEnabled,
 
-&#x20;   IsTamperProtected,
+    IsTamperProtected,
 
-&#x20;   AntivirusSignatureVersion,
+    AntivirusSignatureVersion,
 
-&#x20;   AntivirusSignatureLastUpdated
+    AntivirusSignatureLastUpdated
 
 ```
 
@@ -1226,9 +1226,9 @@ Get-MpComputerStatus |
 
 Export-Csv `
 
-&#x20;   C:\\Temp\\DefenderStatus.csv `
+    C:\\Temp\\DefenderStatus.csv `
 
-&#x20;   -NoTypeInformation
+    -NoTypeInformation
 
 ```
 
@@ -1280,39 +1280,39 @@ A structured workflow:
 
 Defender Problem
 
-&#x20;     ↓
+      ↓
 
 Service Running?
 
-&#x20;     ↓
+      ↓
 
 Antivirus Enabled?
 
-&#x20;     ↓
+      ↓
 
 Real-Time Protection?
 
-&#x20;     ↓
+      ↓
 
 Security Intelligence Current?
 
-&#x20;     ↓
+      ↓
 
 Policy Applied?
 
-&#x20;     ↓
+      ↓
 
 Tamper Protection?
 
-&#x20;     ↓
+      ↓
 
 Exclusions?
 
-&#x20;     ↓
+      ↓
 
 Recent Detections?
 
-&#x20;     ↓
+      ↓
 
 Defender XDR Device Health
 
@@ -1382,7 +1382,7 @@ Get-MpComputerStatus |
 
 Select-Object AntivirusSignatureVersion,
 
-&#x20;             AntivirusSignatureLastUpdated
+              AntivirusSignatureLastUpdated
 
 ```
 
@@ -1434,9 +1434,9 @@ Get-MpPreference |
 
 Select-Object ExclusionPath,
 
-&#x20;             ExclusionProcess,
+              ExclusionProcess,
 
-&#x20;             ExclusionExtension
+              ExclusionExtension
 
 ```
 
@@ -1610,17 +1610,17 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -1648,21 +1648,21 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1730,9 +1730,9 @@ Get-MpPreference |
 
 Select-Object ExclusionPath,
 
-&#x20;             ExclusionProcess,
+              ExclusionProcess,
 
-&#x20;             ExclusionExtension
+              ExclusionExtension
 
 ```
 
@@ -1796,9 +1796,9 @@ Query recent events:
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-Windows Defender/Operational" `
+    -LogName "Microsoft-Windows-Windows Defender/Operational" `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1816,17 +1816,17 @@ Get-WinEvent `
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-Windows Defender/Operational" `
+    -LogName "Microsoft-Windows-Windows Defender/Operational" `
 
-&#x20;   -MaxEvents 200 |
+    -MaxEvents 200 |
 
 Select-Object TimeCreated,
 
-&#x20;             Id,
+              Id,
 
-&#x20;             LevelDisplayName,
+              LevelDisplayName,
 
-&#x20;             Message
+              Message
 
 ```
 
@@ -1872,9 +1872,9 @@ Rather than memorising every ID, first inspect:
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-Windows Defender/Operational" `
+    -LogName "Microsoft-Windows-Windows Defender/Operational" `
 
-&#x20;   -MaxEvents 100 |
+    -MaxEvents 100 |
 
 Group-Object Id |
 
@@ -1900,9 +1900,9 @@ Then investigate the relevant event types.
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-Windows Defender/Operational" `
+    -LogName "Microsoft-Windows-Windows Defender/Operational" `
 
-&#x20;   -MaxEvents 500 |
+    -MaxEvents 500 |
 
 Group-Object Id |
 

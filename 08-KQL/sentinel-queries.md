@@ -88,13 +88,13 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress
+    IpAddress
 
 | order by TimeGenerated desc
 
@@ -120,15 +120,15 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress,
+    IpAddress,
 
-&#x20;   LogonType
+    LogonType
 
 | order by TimeGenerated desc
 
@@ -202,13 +202,13 @@ SecurityEvent
 
 | summarize
 
-&#x20;   FailedAttempts=count(),
+    FailedAttempts=count(),
 
-&#x20;   FirstSeen=min(TimeGenerated),
+    FirstSeen=min(TimeGenerated),
 
-&#x20;   LastSeen=max(TimeGenerated)
+    LastSeen=max(TimeGenerated)
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | order by FailedAttempts desc
 
@@ -234,13 +234,13 @@ SecurityEvent
 
 | summarize
 
-&#x20;   FailedAttempts=count(),
+    FailedAttempts=count(),
 
-&#x20;   FirstSeen=min(TimeGenerated),
+    FirstSeen=min(TimeGenerated),
 
-&#x20;   LastSeen=max(TimeGenerated)
+    LastSeen=max(TimeGenerated)
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | where FailedAttempts > 5
 
@@ -288,11 +288,11 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account
+    Account
 
 | order by TimeGenerated desc
 
@@ -318,13 +318,13 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   SubjectAccount
+    SubjectAccount
 
 | order by TimeGenerated desc
 
@@ -354,11 +354,11 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account
+    Account
 
 | order by TimeGenerated desc
 
@@ -396,11 +396,11 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account
+    Account
 
 | order by TimeGenerated desc
 
@@ -442,11 +442,11 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account
+    Account
 
 | order by TimeGenerated desc
 
@@ -682,7 +682,7 @@ Syslog
 
 | summarize Events=count()
 
-&#x20;   by bin(TimeGenerated, 1h)
+    by bin(TimeGenerated, 1h)
 
 | order by TimeGenerated asc
 
@@ -728,15 +728,15 @@ Syslog
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   HostName,
+    HostName,
 
-&#x20;   Facility,
+    Facility,
 
-&#x20;   SeverityLevel,
+    SeverityLevel,
 
-&#x20;   SyslogMessage
+    SyslogMessage
 
 | order by TimeGenerated desc
 
@@ -764,11 +764,11 @@ Syslog
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   HostName,
+    HostName,
 
-&#x20;   SyslogMessage
+    SyslogMessage
 
 | order by TimeGenerated desc
 
@@ -862,9 +862,9 @@ Syslog
 
 | where SourceIP !in (
 
-&#x20;   "192.0.2.1",
+    "192.0.2.1",
 
-&#x20;   "198.51.100.10"
+    "198.51.100.10"
 
 )
 
@@ -922,13 +922,13 @@ Syslog
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   HostName,
+    HostName,
 
-&#x20;   ProcessName,
+    ProcessName,
 
-&#x20;   SyslogMessage
+    SyslogMessage
 
 | order by TimeGenerated desc
 
@@ -972,7 +972,7 @@ CommonSecurityLog
 
 | summarize Events=count()
 
-&#x20;   by DeviceVendor, DeviceProduct
+    by DeviceVendor, DeviceProduct
 
 | order by Events desc
 
@@ -1062,7 +1062,7 @@ Heartbeat
 
 | summarize LastHeartbeat=max(TimeGenerated)
 
-&#x20;   by Computer
+    by Computer
 
 | order by LastHeartbeat desc
 
@@ -1104,7 +1104,7 @@ Heartbeat
 
 | summarize LastHeartbeat=max(TimeGenerated)
 
-&#x20;   by Computer
+    by Computer
 
 | extend TimeSinceLastHeartbeat = now() - LastHeartbeat
 
@@ -1156,17 +1156,17 @@ AzureActivity
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   OperationNameValue,
+    OperationNameValue,
 
-&#x20;   ResourceGroup,
+    ResourceGroup,
 
-&#x20;   Resource,
+    Resource,
 
-&#x20;   Caller,
+    Caller,
 
-&#x20;   ActivityStatusValue
+    ActivityStatusValue
 
 | order by TimeGenerated desc
 
@@ -1194,15 +1194,15 @@ AzureActivity
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   OperationNameValue,
+    OperationNameValue,
 
-&#x20;   ResourceGroup,
+    ResourceGroup,
 
-&#x20;   Resource,
+    Resource,
 
-&#x20;   Caller
+    Caller
 
 | order by TimeGenerated desc
 
@@ -1230,13 +1230,13 @@ Syslog
 
 | summarize
 
-&#x20;   Events=count(),
+    Events=count(),
 
-&#x20;   FirstSeen=min(TimeGenerated),
+    FirstSeen=min(TimeGenerated),
 
-&#x20;   LastSeen=max(TimeGenerated)
+    LastSeen=max(TimeGenerated)
 
-&#x20;   by HostName
+    by HostName
 
 | order by Events desc
 
@@ -1290,7 +1290,7 @@ Syslog
 
 | summarize Events=count()
 
-&#x20;   by bin(TimeGenerated, 1h)
+    by bin(TimeGenerated, 1h)
 
 | order by TimeGenerated asc
 
@@ -1318,27 +1318,27 @@ SecurityEvent
 
 | where EventID in (
 
-&#x20;   4624,
+    4624,
 
-&#x20;   4625,
+    4625,
 
-&#x20;   4672,
+    4672,
 
-&#x20;   4740
+    4740
 
 )
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   EventID,
+    EventID,
 
-&#x20;   IpAddress
+    IpAddress
 
 | order by TimeGenerated desc
 
@@ -1366,17 +1366,17 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   EventID,
+    EventID,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress,
+    IpAddress,
 
-&#x20;   LogonType
+    LogonType
 
 | order by TimeGenerated asc
 
@@ -1408,13 +1408,13 @@ SecurityEvent
 
 | summarize
 
-&#x20;   FailedAttempts=count(),
+    FailedAttempts=count(),
 
-&#x20;   Accounts=dcount(Account),
+    Accounts=dcount(Account),
 
-&#x20;   AccountList=make\_set(Account, 20)
+    AccountList=make\_set(Account, 20)
 
-&#x20;   by IpAddress
+    by IpAddress
 
 | order by Accounts desc
 
@@ -1446,13 +1446,13 @@ SecurityEvent
 
 | summarize
 
-&#x20;   FailedAttempts=count(),
+    FailedAttempts=count(),
 
-&#x20;   SourceIPs=dcount(IpAddress),
+    SourceIPs=dcount(IpAddress),
 
-&#x20;   IPList=make\_set(IpAddress, 20)
+    IPList=make\_set(IpAddress, 20)
 
-&#x20;   by Account
+    by Account
 
 | order by SourceIPs desc
 
@@ -1478,13 +1478,13 @@ SecurityEvent
 
 | summarize
 
-&#x20;   FirstSeen=min(TimeGenerated),
+    FirstSeen=min(TimeGenerated),
 
-&#x20;   LastSeen=max(TimeGenerated),
+    LastSeen=max(TimeGenerated),
 
-&#x20;   Attempts=count()
+    Attempts=count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | order by Attempts desc
 
@@ -1622,19 +1622,19 @@ Then progressively add filters.
 
 Time
 
-&#x20;↓
+ ↓
 
 Host
 
-&#x20;↓
+ ↓
 
 Process
 
-&#x20;↓
+ ↓
 
 Keyword
 
-&#x20;↓
+ ↓
 
 Specific field
 
@@ -1708,13 +1708,13 @@ Syslog
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   IngestedTime,
+    IngestedTime,
 
-&#x20;   Delay,
+    Delay,
 
-&#x20;   HostName
+    HostName
 
 | order by Delay desc
 
@@ -1738,31 +1738,31 @@ Use KQL after validating the source and collector locally.
 
 pfSense / Cisco
 
-&#x20;     ↓
+      ↓
 
 tcpdump
 
-&#x20;     ↓
+      ↓
 
 rsyslog
 
-&#x20;     ↓
+      ↓
 
 Local log
 
-&#x20;     ↓
+      ↓
 
 Azure Arc
 
-&#x20;     ↓
+      ↓
 
 AMA
 
-&#x20;     ↓
+      ↓
 
 DCR
 
-&#x20;     ↓
+      ↓
 
 Syslog table
 
@@ -1798,31 +1798,31 @@ Syslog
 
 Raw Telemetry
 
-&#x20;    ↓
+     ↓
 
 Broad Query
 
-&#x20;    ↓
+     ↓
 
 Understand Normal Activity
 
-&#x20;    ↓
+     ↓
 
 Summarize
 
-&#x20;    ↓
+     ↓
 
 Add Behaviour Logic
 
-&#x20;    ↓
+     ↓
 
 Add Threshold
 
-&#x20;    ↓
+     ↓
 
 Test
 
-&#x20;    ↓
+     ↓
 
 Analytics Rule
 
@@ -1844,7 +1844,7 @@ SecurityEvent
 
 | summarize FailedAttempts=count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | where FailedAttempts > 5
 
@@ -1928,7 +1928,7 @@ max()
 
 SecurityEvent
 
-&#x20;   =
+    =
 
 Windows Security Event telemetry
 
@@ -1936,7 +1936,7 @@ Windows Security Event telemetry
 
 Syslog
 
-&#x20;   =
+    =
 
 Linux/network Syslog telemetry
 
@@ -1944,7 +1944,7 @@ Linux/network Syslog telemetry
 
 CommonSecurityLog
 
-&#x20;   =
+    =
 
 CEF/security appliance telemetry
 
@@ -1952,7 +1952,7 @@ CEF/security appliance telemetry
 
 Heartbeat
 
-&#x20;   =
+    =
 
 Monitoring/resource reporting context
 
@@ -1960,7 +1960,7 @@ Monitoring/resource reporting context
 
 AzureActivity
 
-&#x20;   =
+    =
 
 Azure control-plane activity
 

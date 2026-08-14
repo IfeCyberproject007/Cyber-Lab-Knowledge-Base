@@ -106,19 +106,19 @@ Conceptually:
 
 Windows Activity
 
-&#x20;     ↓
+      ↓
 
 Event Provider
 
-&#x20;     ↓
+      ↓
 
 Windows Event Log
 
-&#x20;     ↓
+      ↓
 
 PowerShell / SIEM / EDR
 
-&#x20;     ↓
+      ↓
 
 Investigation
 
@@ -198,9 +198,9 @@ View recent Security events:
 
 Get-WinEvent `
 
-&#x20;   -LogName Security `
+    -LogName Security `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -238,17 +238,17 @@ Message
 
 Get-WinEvent `
 
-&#x20;   -LogName Security `
+    -LogName Security `
 
-&#x20;   -MaxEvents 20 |
+    -MaxEvents 20 |
 
 Select-Object TimeCreated,
 
-&#x20;             Id,
+              Id,
 
-&#x20;             ProviderName,
+              ProviderName,
 
-&#x20;             Message
+              Message
 
 ```
 
@@ -266,9 +266,9 @@ Select-Object TimeCreated,
 
 Get-WinEvent `
 
-&#x20;   -LogName System `
+    -LogName System `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -310,9 +310,9 @@ Network-related services
 
 Get-WinEvent `
 
-&#x20;   -LogName Application `
+    -LogName Application `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -342,13 +342,13 @@ Example:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4625
+        Id      = 4625
 
-&#x20;   }
+    }
 
 ```
 
@@ -374,13 +374,13 @@ Events from the last hour:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Security"
+        LogName   = "Security"
 
-&#x20;       StartTime = (Get-Date).AddHours(-1)
+        StartTime = (Get-Date).AddHours(-1)
 
-&#x20;   }
+    }
 
 ```
 
@@ -398,13 +398,13 @@ Get-WinEvent `
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Security"
+        LogName   = "Security"
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   }
+    }
 
 ```
 
@@ -422,13 +422,13 @@ Get-WinEvent `
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4624,4625
+        Id      = 4624,4625
 
-&#x20;   }
+    }
 
 ```
 
@@ -502,15 +502,15 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4624
+        Id      = 4624
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -554,15 +554,15 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4625
+        Id      = 4625
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -602,15 +602,15 @@ Scheduled task authentication failures
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Security"
+        LogName   = "Security"
 
-&#x20;       Id        = 4625
+        Id        = 4625
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   }
+    }
 
 ```
 
@@ -628,17 +628,17 @@ Get-WinEvent `
 
 (
 
-&#x20;   Get-WinEvent `
+    Get-WinEvent `
 
-&#x20;       -FilterHashtable @{
+        -FilterHashtable @{
 
-&#x20;           LogName   = "Security"
+            LogName   = "Security"
 
-&#x20;           Id        = 4625
+            Id        = 4625
 
-&#x20;           StartTime = (Get-Date).AddDays(-1)
+            StartTime = (Get-Date).AddDays(-1)
 
-&#x20;       }
+        }
 
 ).Count
 
@@ -662,15 +662,15 @@ A simple event-count view:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Security"
+        LogName   = "Security"
 
-&#x20;       Id        = 4625
+        Id        = 4625
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   } |
+    } |
 
 Group-Object Id |
 
@@ -806,15 +806,15 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4688
+        Id      = 4688
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -864,19 +864,19 @@ Command-line visibility depends on the audit configuration.
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Security"
+        LogName   = "Security"
 
-&#x20;       Id        = 4688
+        Id        = 4688
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   } |
+    } |
 
 Where-Object {
 
-&#x20;   $\_.Message -match "powershell.exe|pwsh.exe"
+    $\_.Message -match "powershell.exe|pwsh.exe"
 
 }
 
@@ -916,9 +916,9 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-PowerShell/Operational" `
+    -LogName "Microsoft-Windows-PowerShell/Operational" `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -956,15 +956,15 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Microsoft-Windows-PowerShell/Operational"
+        LogName = "Microsoft-Windows-PowerShell/Operational"
 
-&#x20;       Id      = 4104
+        Id      = 4104
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -990,19 +990,19 @@ Example:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Microsoft-Windows-PowerShell/Operational"
+        LogName   = "Microsoft-Windows-PowerShell/Operational"
 
-&#x20;       Id        = 4104
+        Id        = 4104
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   } |
+    } |
 
 Where-Object {
 
-&#x20;   $\_.Message -match "EncodedCommand|Invoke-WebRequest|DownloadString|FromBase64String"
+    $\_.Message -match "EncodedCommand|Invoke-WebRequest|DownloadString|FromBase64String"
 
 }
 
@@ -1072,9 +1072,9 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-Windows Defender/Operational" `
+    -LogName "Microsoft-Windows-Windows Defender/Operational" `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1092,17 +1092,17 @@ Get-WinEvent `
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-Windows Defender/Operational" `
+    -LogName "Microsoft-Windows-Windows Defender/Operational" `
 
-&#x20;   -MaxEvents 100 |
+    -MaxEvents 100 |
 
 Select-Object TimeCreated,
 
-&#x20;             Id,
+              Id,
 
-&#x20;             LevelDisplayName,
+              LevelDisplayName,
 
-&#x20;             Message
+              Message
 
 ```
 
@@ -1140,9 +1140,9 @@ Operational errors
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-Windows Defender/Operational" `
+    -LogName "Microsoft-Windows-Windows Defender/Operational" `
 
-&#x20;   -MaxEvents 500 |
+    -MaxEvents 500 |
 
 Group-Object Id |
 
@@ -1174,15 +1174,15 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4720
+        Id      = 4720
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1204,15 +1204,15 @@ Unexpected account creation should be investigated.
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4726
+        Id      = 4726
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1230,15 +1230,15 @@ Get-WinEvent `
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4740
+        Id      = 4740
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1280,15 +1280,15 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4672
+        Id      = 4672
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1326,15 +1326,15 @@ can indicate that explicit credentials were used.
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4648
+        Id      = 4648
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1364,13 +1364,13 @@ For example:
 
 Get-WinEvent `
 
-&#x20;   -LogName System `
+    -LogName System `
 
-&#x20;   -MaxEvents 100 |
+    -MaxEvents 100 |
 
 Where-Object {
 
-&#x20;   $\_.ProviderName -eq "Service Control Manager"
+    $\_.ProviderName -eq "Service Control Manager"
 
 }
 
@@ -1394,15 +1394,15 @@ A more efficient method:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName      = "System"
+        LogName      = "System"
 
-&#x20;       ProviderName = "Service Control Manager"
+        ProviderName = "Service Control Manager"
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 100
+    -MaxEvents 100
 
 ```
 
@@ -1424,15 +1424,15 @@ Recent System errors:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "System"
+        LogName   = "System"
 
-&#x20;       Level     = 2
+        Level     = 2
 
-&#x20;       StartTime = (Get-Date).AddHours(-24)
+        StartTime = (Get-Date).AddHours(-24)
 
-&#x20;   }
+    }
 
 ```
 
@@ -1470,15 +1470,15 @@ Common level values include:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "System"
+        LogName   = "System"
 
-&#x20;       Level     = 1
+        Level     = 1
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   }
+    }
 
 ```
 
@@ -1500,13 +1500,13 @@ Example:
 
 Get-WinEvent `
 
-&#x20;   -LogName System `
+    -LogName System `
 
-&#x20;   -MaxEvents 500 |
+    -MaxEvents 500 |
 
 Where-Object {
 
-&#x20;   $\_.Message -match "network"
+    $\_.Message -match "network"
 
 }
 
@@ -1538,15 +1538,15 @@ Inspect an event:
 
 $Event = Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4625
+        Id      = 4625
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 1
+    -MaxEvents 1
 
 ```
 
@@ -1660,29 +1660,29 @@ Example:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Security"
+        LogName   = "Security"
 
-&#x20;       Id        = 4625
+        Id        = 4625
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   } |
+    } |
 
 Select-Object TimeCreated,
 
-&#x20;             Id,
+              Id,
 
-&#x20;             ProviderName,
+              ProviderName,
 
-&#x20;             Message |
+              Message |
 
 Export-Csv `
 
-&#x20;   C:\\Temp\\FailedLogons.csv `
+    C:\\Temp\\FailedLogons.csv `
 
-&#x20;   -NoTypeInformation
+    -NoTypeInformation
 
 ```
 
@@ -1920,15 +1920,15 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress,
+    IpAddress,
 
-&#x20;   LogonType
+    LogonType
 
 | order by TimeGenerated desc
 
@@ -1958,9 +1958,9 @@ SecurityEvent
 
 | summarize
 
-&#x20;   FailedAttempts = count()
+    FailedAttempts = count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | where FailedAttempts > 5
 
@@ -2008,15 +2008,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp desc
 
@@ -2078,47 +2078,47 @@ Always understand the source being queried.
 
 Authentication Alert
 
-&#x20;       ↓
+        ↓
 
 Identify Account
 
-&#x20;       ↓
+        ↓
 
 Identify Device
 
-&#x20;       ↓
+        ↓
 
 Check 4625 Failures
 
-&#x20;       ↓
+        ↓
 
 Check 4624 Success
 
-&#x20;       ↓
+        ↓
 
 Review Logon Type
 
-&#x20;       ↓
+        ↓
 
 Identify Source IP
 
-&#x20;       ↓
+        ↓
 
 Check 4672 Privileges
 
-&#x20;       ↓
+        ↓
 
 Check Process Activity
 
-&#x20;       ↓
+        ↓
 
 Check Defender XDR
 
-&#x20;       ↓
+        ↓
 
 Check Sentinel
 
-&#x20;       ↓
+        ↓
 
 Build Timeline
 
@@ -2138,35 +2138,35 @@ Build Timeline
 
 Suspicious PowerShell
 
-&#x20;       ↓
+        ↓
 
 Check Process Creation
 
-&#x20;       ↓
+        ↓
 
 Review 4688
 
-&#x20;       ↓
+        ↓
 
 Review PowerShell Operational Log
 
-&#x20;       ↓
+        ↓
 
 Check 4104
 
-&#x20;       ↓
+        ↓
 
 Review Parent Process
 
-&#x20;       ↓
+        ↓
 
 Review Network Activity
 
-&#x20;       ↓
+        ↓
 
 Review Defender Events
 
-&#x20;       ↓
+        ↓
 
 Correlate with Defender XDR
 
@@ -2190,39 +2190,39 @@ For general Windows troubleshooting:
 
 Problem Reported
 
-&#x20;     ↓
+      ↓
 
 Check Time
 
-&#x20;     ↓
+      ↓
 
 Application Log
 
-&#x20;     ↓
+      ↓
 
 System Log
 
-&#x20;     ↓
+      ↓
 
 Relevant Operational Log
 
-&#x20;     ↓
+      ↓
 
 Filter Event IDs
 
-&#x20;     ↓
+      ↓
 
 Review Errors/Warnings
 
-&#x20;     ↓
+      ↓
 
 Correlate with Service/Process
 
-&#x20;     ↓
+      ↓
 
 Apply Fix
 
-&#x20;     ↓
+      ↓
 
 Validate
 
@@ -2436,25 +2436,13 @@ Get-WinEvent -LogName Application -MaxEvents 50
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4625
+        Id      = 4625
 
-&#x20;   }
-
-```
-
-
-
-```powershell
-
-Get-WinEvent `
-
-&#x20;   -LogName "Microsoft-Windows-PowerShell/Operational" `
-
-&#x20;   -MaxEvents 50
+    }
 
 ```
 
@@ -2464,9 +2452,21 @@ Get-WinEvent `
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-Windows Defender/Operational" `
+    -LogName "Microsoft-Windows-PowerShell/Operational" `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
+
+```
+
+
+
+```powershell
+
+Get-WinEvent `
+
+    -LogName "Microsoft-Windows-Windows Defender/Operational" `
+
+    -MaxEvents 50
 
 ```
 

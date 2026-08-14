@@ -50,43 +50,43 @@ How can the resolution be validated?
 
 Identify the Problem
 
-&#x20;       ↓
+        ↓
 
 Confirm the Symptoms
 
-&#x20;       ↓
+        ↓
 
 Determine the Scope
 
-&#x20;       ↓
+        ↓
 
 Collect Evidence
 
-&#x20;       ↓
+        ↓
 
 Establish a Baseline
 
-&#x20;       ↓
+        ↓
 
 Form a Hypothesis
 
-&#x20;       ↓
+        ↓
 
 Test the Hypothesis
 
-&#x20;       ↓
+        ↓
 
 Implement a Controlled Change
 
-&#x20;       ↓
+        ↓
 
 Validate the Result
 
-&#x20;       ↓
+        ↓
 
 Determine Root Cause
 
-&#x20;       ↓
+        ↓
 
 Document Findings
 
@@ -248,7 +248,7 @@ Example:
 
 One server affected
 
-&#x20;     ↓
+      ↓
 
 Investigate server-specific configuration
 
@@ -256,7 +256,7 @@ Investigate server-specific configuration
 
 All servers affected
 
-&#x20;     ↓
+      ↓
 
 Investigate shared infrastructure
 
@@ -442,35 +442,35 @@ For network communication:
 
 Physical
 
-&#x20;  ↓
+   ↓
 
 Interface
 
-&#x20;  ↓
+   ↓
 
 VLAN
 
-&#x20;  ↓
+   ↓
 
 IP Configuration
 
-&#x20;  ↓
+   ↓
 
 Gateway
 
-&#x20;  ↓
+   ↓
 
 Routing
 
-&#x20;  ↓
+   ↓
 
 Firewall
 
-&#x20;  ↓
+   ↓
 
 DNS
 
-&#x20;  ↓
+   ↓
 
 Application
 
@@ -486,31 +486,31 @@ For Sentinel ingestion:
 
 Log Source
 
-&#x20;  ↓
+   ↓
 
 Network
 
-&#x20;  ↓
+   ↓
 
 Collector
 
-&#x20;  ↓
+   ↓
 
 rsyslog
 
-&#x20;  ↓
+   ↓
 
 Azure Monitor Agent
 
-&#x20;  ↓
+   ↓
 
 Data Collection Rule
 
-&#x20;  ↓
+   ↓
 
 Log Analytics
 
-&#x20;  ↓
+   ↓
 
 Microsoft Sentinel
 
@@ -758,15 +758,15 @@ Prefer:
 
 Change
 
-&#x20;  ↓
+   ↓
 
 Test
 
-&#x20;  ↓
+   ↓
 
 Observe
 
-&#x20;  ↓
+   ↓
 
 Document
 
@@ -790,11 +790,11 @@ Restart services
 
 Reinstall agent
 
-&#x20;       ↓
+        ↓
 
 Problem disappears
 
-&#x20;       ↓
+        ↓
 
 Root cause unknown
 
@@ -940,7 +940,7 @@ Network
 
 Routing
 
-&#x20;       ↓
+        ↓
 
 Likely functioning to the capture point
 
@@ -1078,7 +1078,7 @@ Example:
 
 Windows update installed
 
-&#x20;       +
+        +
 
 Application stopped working
 
@@ -1118,39 +1118,39 @@ For a security alert:
 
 Alert
 
-&#x20;  ↓
+   ↓
 
 Validate telemetry
 
-&#x20;  ↓
+   ↓
 
 Identify affected device/user
 
-&#x20;  ↓
+   ↓
 
 Review process tree
 
-&#x20;  ↓
+   ↓
 
 Review command line
 
-&#x20;  ↓
+   ↓
 
 Review network activity
 
-&#x20;  ↓
+   ↓
 
 Review file activity
 
-&#x20;  ↓
+   ↓
 
 Review authentication
 
-&#x20;  ↓
+   ↓
 
 Correlate evidence
 
-&#x20;  ↓
+   ↓
 
 Classify
 
@@ -1198,27 +1198,27 @@ Example:
 
 Suspicious PowerShell
 
-&#x20;      ↓
+       ↓
 
 Identify parent
 
-&#x20;      ↓
+       ↓
 
 Validate executable
 
-&#x20;      ↓
+       ↓
 
 Check path
 
-&#x20;      ↓
+       ↓
 
 Check hash/signature
 
-&#x20;      ↓
+       ↓
 
 Understand software context
 
-&#x20;      ↓
+       ↓
 
 Tune if justified
 
@@ -1344,11 +1344,11 @@ If a query returns nothing:
 
 15 minutes
 
-&#x20;   ↓
+    ↓
 
 1 hour
 
-&#x20;   ↓
+    ↓
 
 1 day
 
@@ -1392,19 +1392,19 @@ Validation:
 
 Generate firewall activity
 
-&#x20;       ↓
+        ↓
 
 Confirm packet on RHEL
 
-&#x20;       ↓
+        ↓
 
 Confirm local log
 
-&#x20;       ↓
+        ↓
 
 Confirm Syslog table
 
-&#x20;       ↓
+        ↓
 
 Confirm Sentinel detection
 
@@ -1830,35 +1830,35 @@ Retest the original symptom
 
 OBSERVE
 
-&#x20;  ↓
+   ↓
 
 SCOPE
 
-&#x20;  ↓
+   ↓
 
 COLLECT
 
-&#x20;  ↓
+   ↓
 
 ANALYSE
 
-&#x20;  ↓
+   ↓
 
 HYPOTHESISE
 
-&#x20;  ↓
+   ↓
 
 TEST
 
-&#x20;  ↓
+   ↓
 
 REMEDIATE
 
-&#x20;  ↓
+   ↓
 
 VALIDATE
 
-&#x20;  ↓
+   ↓
 
 DOCUMENT
 

@@ -194,9 +194,9 @@ Example — failed logons:
 
 Get-WinEvent -FilterHashtable @{
 
-&#x20;   LogName='Security'
+    LogName='Security'
 
-&#x20;   Id=4625
+    Id=4625
 
 }
 
@@ -232,9 +232,9 @@ Query:
 
 Get-WinEvent -FilterHashtable @{
 
-&#x20;   LogName='Security'
+    LogName='Security'
 
-&#x20;   Id=4624
+    Id=4624
 
 } -MaxEvents 20
 
@@ -270,9 +270,9 @@ Query:
 
 Get-WinEvent -FilterHashtable @{
 
-&#x20;   LogName='Security'
+    LogName='Security'
 
-&#x20;   Id=4625
+    Id=4625
 
 } -MaxEvents 20
 
@@ -332,9 +332,9 @@ Query:
 
 Get-WinEvent -FilterHashtable @{
 
-&#x20;   LogName='Security'
+    LogName='Security'
 
-&#x20;   Id=4740
+    Id=4740
 
 }
 
@@ -742,9 +742,9 @@ $StartTime = (Get-Date).AddHours(-1)
 
 Get-WinEvent -FilterHashtable @{
 
-&#x20;   LogName='Security'
+    LogName='Security'
 
-&#x20;   StartTime=$StartTime
+    StartTime=$StartTime
 
 }
 
@@ -768,11 +768,11 @@ $StartTime = (Get-Date).AddHours(-1)
 
 Get-WinEvent -FilterHashtable @{
 
-&#x20;   LogName='Security'
+    LogName='Security'
 
-&#x20;   Id=4625
+    Id=4625
 
-&#x20;   StartTime=$StartTime
+    StartTime=$StartTime
 
 }
 
@@ -842,7 +842,7 @@ SecurityEvent
 
 | summarize FailedAttempts=count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | where FailedAttempts > 5
 
@@ -884,13 +884,13 @@ DeviceLogonEvents
 
 | project Timestamp,
 
-&#x20;         DeviceName,
+          DeviceName,
 
-&#x20;         AccountName,
+          AccountName,
 
-&#x20;         RemoteIP,
+          RemoteIP,
 
-&#x20;         LogonType
+          LogonType
 
 | order by Timestamp desc
 
@@ -1044,9 +1044,9 @@ Check failed authentication:
 
 Get-WinEvent -FilterHashtable @{
 
-&#x20;   LogName='Security'
+    LogName='Security'
 
-&#x20;   Id=4625
+    Id=4625
 
 } -MaxEvents 20
 

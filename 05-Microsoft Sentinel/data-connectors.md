@@ -18,15 +18,15 @@ A data connector is therefore an important part of the telemetry pipeline:
 
 Log Source
 
-&#x20;   ↓
+    ↓
 
 Data Connector / Collection Method
 
-&#x20;   ↓
+    ↓
 
 Log Analytics Workspace
 
-&#x20;   ↓
+    ↓
 
 Microsoft Sentinel
 
@@ -232,13 +232,13 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress
+    IpAddress
 
 | order by TimeGenerated desc
 
@@ -266,37 +266,37 @@ Lab architecture:
 
 pfSense / Cisco
 
-&#x20;     |
+      |
 
-&#x20;     | Syslog
+      | Syslog
 
-&#x20;     v
+      v
 
 RHEL Syslog Collector
 
-&#x20;     |
+      |
 
-&#x20;     | rsyslog
+      | rsyslog
 
-&#x20;     v
+      v
 
 Azure Monitor Agent
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Data Collection Rule
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Log Analytics
 
-&#x20;     |
+      |
 
-&#x20;     v
+      v
 
 Microsoft Sentinel
 
@@ -372,29 +372,29 @@ Architecture:
 
 Security / Network Device
 
-&#x20;       |
+        |
 
-&#x20;       | CEF over Syslog
+        | CEF over Syslog
 
-&#x20;       v
+        v
 
 Linux Collector
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Azure Monitor Agent
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Log Analytics
 
-&#x20;       |
+        |
 
-&#x20;       v
+        v
 
 Microsoft Sentinel
 
@@ -446,7 +446,7 @@ CommonSecurityLog
 
 | summarize Events=count()
 
-&#x20;   by DeviceVendor, DeviceProduct
+    by DeviceVendor, DeviceProduct
 
 | order by Events desc
 
@@ -470,7 +470,7 @@ Do not treat Syslog and CEF as exactly the same thing.
 
 Syslog
 
-&#x20;  =
+   =
 
 Transport / logging protocol and message format family
 
@@ -478,7 +478,7 @@ Transport / logging protocol and message format family
 
 CEF
 
-&#x20;  =
+   =
 
 Standardised security event format often transported using Syslog
 
@@ -494,7 +494,7 @@ Depending on configuration:
 
 Standard Syslog
 
-&#x20;     ↓
+      ↓
 
 Syslog table
 
@@ -502,7 +502,7 @@ Syslog table
 
 CEF
 
-&#x20;     ↓
+      ↓
 
 CommonSecurityLog table
 
@@ -630,19 +630,19 @@ Before creating an analytics rule:
 
 Connector
 
-&#x20;  ↓
+   ↓
 
 Table
 
-&#x20;  ↓
+   ↓
 
 Data
 
-&#x20;  ↓
+   ↓
 
 KQL
 
-&#x20;  ↓
+   ↓
 
 Analytics Rule
 
@@ -766,31 +766,31 @@ Use:
 
 Is the source generating logs?
 
-&#x20;          ↓
+           ↓
 
 Is the source sending them?
 
-&#x20;          ↓
+           ↓
 
 Is the collector receiving them?
 
-&#x20;          ↓
+           ↓
 
 Is the agent healthy?
 
-&#x20;          ↓
+           ↓
 
 Is the DCR correct?
 
-&#x20;          ↓
+           ↓
 
 Is the workspace correct?
 
-&#x20;          ↓
+           ↓
 
 Is the expected table receiving data?
 
-&#x20;          ↓
+           ↓
 
 Is Sentinel querying that workspace?
 

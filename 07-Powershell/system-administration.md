@@ -72,13 +72,13 @@ Get-ComputerInfo |
 
 Select-Object CsName,
 
-&#x20;             WindowsProductName,
+              WindowsProductName,
 
-&#x20;             WindowsVersion,
+              WindowsVersion,
 
-&#x20;             OsArchitecture,
+              OsArchitecture,
 
-&#x20;             CsDomain
+              CsDomain
 
 ```
 
@@ -430,11 +430,11 @@ Get-CimInstance Win32\_Process |
 
 Select-Object Name,
 
-&#x20;             ProcessId,
+              ProcessId,
 
-&#x20;             ParentProcessId,
+              ParentProcessId,
 
-&#x20;             CommandLine
+              CommandLine
 
 ```
 
@@ -864,9 +864,9 @@ $Password = Read-Host "Enter password" -AsSecureString
 
 New-LocalUser `
 
-&#x20;   -Name "<USERNAME>" `
+    -Name "<USERNAME>" `
 
-&#x20;   -Password $Password
+    -Password $Password
 
 ```
 
@@ -984,9 +984,9 @@ Unexpected administrator accounts should be investigated.
 
 Add-LocalGroupMember `
 
-&#x20;   -Group "Administrators" `
+    -Group "Administrators" `
 
-&#x20;   -Member "<USERNAME>"
+    -Member "<USERNAME>"
 
 ```
 
@@ -1008,9 +1008,9 @@ Administrative membership should follow least privilege.
 
 Remove-LocalGroupMember `
 
-&#x20;   -Group "Administrators" `
+    -Group "Administrators" `
 
-&#x20;   -Member "<USERNAME>"
+    -Member "<USERNAME>"
 
 ```
 
@@ -1086,11 +1086,11 @@ Get-Volume |
 
 Select-Object DriveLetter,
 
-&#x20;             FileSystemLabel,
+              FileSystemLabel,
 
-&#x20;             Size,
+              Size,
 
-&#x20;             SizeRemaining
+              SizeRemaining
 
 ```
 
@@ -1112,9 +1112,9 @@ Where-Object DriveLetter |
 
 Select-Object DriveLetter,
 
-&#x20;   @{Name="SizeGB";Expression={\[math]::Round($\_.Size / 1GB,2)}},
+    @{Name="SizeGB";Expression={\[math]::Round($\_.Size / 1GB,2)}},
 
-&#x20;   @{Name="FreeGB";Expression={\[math]::Round($\_.SizeRemaining / 1GB,2)}}
+    @{Name="FreeGB";Expression={\[math]::Round($\_.SizeRemaining / 1GB,2)}}
 
 ```
 
@@ -1348,7 +1348,7 @@ Get-ChildItem HKLM:\\SOFTWARE
 
 Get-ItemProperty `
 
-&#x20;   "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion"
+    "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion"
 
 ```
 
@@ -1366,9 +1366,9 @@ Get-ItemProperty `
 
 Get-ItemPropertyValue `
 
-&#x20;   -Path "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion" `
+    -Path "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion" `
 
-&#x20;   -Name ProductName
+    -Name ProductName
 
 ```
 
@@ -1390,9 +1390,9 @@ Example:
 
 New-Item `
 
-&#x20;   -Path "HKLM:\\SOFTWARE" `
+    -Path "HKLM:\\SOFTWARE" `
 
-&#x20;   -Name "LabTest"
+    -Name "LabTest"
 
 ```
 
@@ -1414,13 +1414,13 @@ Administrative privileges may be required.
 
 New-ItemProperty `
 
-&#x20;   -Path "HKLM:\\SOFTWARE\\LabTest" `
+    -Path "HKLM:\\SOFTWARE\\LabTest" `
 
-&#x20;   -Name "Enabled" `
+    -Name "Enabled" `
 
-&#x20;   -Value 1 `
+    -Value 1 `
 
-&#x20;   -PropertyType DWord
+    -PropertyType DWord
 
 ```
 
@@ -1438,11 +1438,11 @@ New-ItemProperty `
 
 Set-ItemProperty `
 
-&#x20;   -Path "HKLM:\\SOFTWARE\\LabTest" `
+    -Path "HKLM:\\SOFTWARE\\LabTest" `
 
-&#x20;   -Name "Enabled" `
+    -Name "Enabled" `
 
-&#x20;   -Value 0
+    -Value 0
 
 ```
 
@@ -1460,9 +1460,9 @@ Set-ItemProperty `
 
 Remove-ItemProperty `
 
-&#x20;   -Path "HKLM:\\SOFTWARE\\LabTest" `
+    -Path "HKLM:\\SOFTWARE\\LabTest" `
 
-&#x20;   -Name "Enabled"
+    -Name "Enabled"
 
 ```
 
@@ -1832,11 +1832,11 @@ Get-CimInstance Win32\_OperatingSystem |
 
 Select-Object Caption,
 
-&#x20;             Version,
+              Version,
 
-&#x20;             BuildNumber,
+              BuildNumber,
 
-&#x20;             LastBootUpTime
+              LastBootUpTime
 
 ```
 
@@ -1900,17 +1900,17 @@ Get-CimInstance Win32\_OperatingSystem |
 
 Select-Object `
 
-&#x20;   @{Name="TotalMemoryGB";Expression={
+    @{Name="TotalMemoryGB";Expression={
 
-&#x20;       \[math]::Round($\_.TotalVisibleMemorySize / 1MB,2)
+        \[math]::Round($\_.TotalVisibleMemorySize / 1MB,2)
 
-&#x20;   }},
+    }},
 
-&#x20;   @{Name="FreeMemoryGB";Expression={
+    @{Name="FreeMemoryGB";Expression={
 
-&#x20;       \[math]::Round($\_.FreePhysicalMemory / 1MB,2)
+        \[math]::Round($\_.FreePhysicalMemory / 1MB,2)
 
-&#x20;   }}
+    }}
 
 ```
 
@@ -1936,13 +1936,13 @@ Example:
 
 Invoke-Command `
 
-&#x20;   -ComputerName <SERVER> `
+    -ComputerName <SERVER> `
 
-&#x20;   -ScriptBlock {
+    -ScriptBlock {
 
-&#x20;       Get-Service
+        Get-Service
 
-&#x20;   }
+    }
 
 ```
 
@@ -2016,9 +2016,9 @@ Example:
 
 Get-CimInstance `
 
-&#x20;   -ClassName Win32\_OperatingSystem `
+    -ClassName Win32\_OperatingSystem `
 
-&#x20;   -ComputerName <SERVER>
+    -ComputerName <SERVER>
 
 ```
 
@@ -2090,13 +2090,13 @@ $Computer |
 
 Select-Object CsName,
 
-&#x20;             WindowsProductName,
+              WindowsProductName,
 
-&#x20;             WindowsVersion,
+              WindowsVersion,
 
-&#x20;             OsArchitecture,
+              OsArchitecture,
 
-&#x20;             CsDomain
+              CsDomain
 
 ```
 
@@ -2118,39 +2118,39 @@ A useful approach is:
 
 Identify Problem
 
-&#x20;     ↓
+      ↓
 
 Check System Information
 
-&#x20;     ↓
+      ↓
 
 Check Service
 
-&#x20;     ↓
+      ↓
 
 Check Process
 
-&#x20;     ↓
+      ↓
 
 Check Event Logs
 
-&#x20;     ↓
+      ↓
 
 Check Network
 
-&#x20;     ↓
+      ↓
 
 Check Configuration
 
-&#x20;     ↓
+      ↓
 
 Make Controlled Change
 
-&#x20;     ↓
+      ↓
 
 Validate
 
-&#x20;     ↓
+      ↓
 
 Document
 
@@ -2202,35 +2202,35 @@ Conceptually:
 
 Suspicious Activity
 
-&#x20;      ↓
+       ↓
 
 Process
 
-&#x20;      ↓
+       ↓
 
 Parent Process
 
-&#x20;      ↓
+       ↓
 
 Command Line
 
-&#x20;      ↓
+       ↓
 
 Network Connection
 
-&#x20;      ↓
+       ↓
 
 Persistence
 
-&#x20;      ↓
+       ↓
 
 File
 
-&#x20;      ↓
+       ↓
 
 Hash
 
-&#x20;      ↓
+       ↓
 
 Security Telemetry
 

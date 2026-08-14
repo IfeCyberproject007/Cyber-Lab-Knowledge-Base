@@ -514,13 +514,13 @@ Get-NetFirewallProfile |
 
 Select-Object Name,
 
-&#x20;             LogAllowed,
+              LogAllowed,
 
-&#x20;             LogBlocked,
+              LogBlocked,
 
-&#x20;             LogFileName,
+              LogFileName,
 
-&#x20;             LogMaxSizeKilobytes
+              LogMaxSizeKilobytes
 
 ```
 

@@ -62,43 +62,43 @@ The investigation workflow is:
 
 Failed Logon Alert
 
-&#x20;       ↓
+        ↓
 
 Identify Account
 
-&#x20;       ↓
+        ↓
 
 Identify Source IP
 
-&#x20;       ↓
+        ↓
 
 Identify Device
 
-&#x20;       ↓
+        ↓
 
 Determine Logon Type
 
-&#x20;       ↓
+        ↓
 
 Count Failures
 
-&#x20;       ↓
+        ↓
 
 Check Successful Logons
 
-&#x20;       ↓
+        ↓
 
 Review Post-Authentication Activity
 
-&#x20;       ↓
+        ↓
 
 Scope Across Environment
 
-&#x20;       ↓
+        ↓
 
 Classify
 
-&#x20;       ↓
+        ↓
 
 Contain / Tune / Close
 
@@ -138,7 +138,7 @@ Conceptually:
 
 One Account
 
-&#x20;   ↑
+    ↑
 
 Password 1
 
@@ -164,7 +164,7 @@ Example:
 
 attacker
 
-&#x20;  ↓
+   ↓
 
 admin + password1
 
@@ -198,7 +198,7 @@ Conceptually:
 
 Password123
 
-&#x20;    ↓
+     ↓
 
 user01
 
@@ -238,13 +238,13 @@ Conceptually:
 
 Previously Stolen Credentials
 
-&#x20;           ↓
+            ↓
 
-&#x20;     Authentication
+      Authentication
 
-&#x20;           ↓
+            ↓
 
-&#x20;    Target Environment
+     Target Environment
 
 ```
 
@@ -430,15 +430,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp desc
 
@@ -476,19 +476,19 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FailedAttempts = count(),
+    FailedAttempts = count(),
 
-&#x20;   FirstAttempt = min(Timestamp),
+    FirstAttempt = min(Timestamp),
 
-&#x20;   LastAttempt = max(Timestamp)
+    LastAttempt = max(Timestamp)
 
-&#x20;   by DeviceName,
+    by DeviceName,
 
-&#x20;      AccountName,
+       AccountName,
 
-&#x20;      RemoteIP,
+       RemoteIP,
 
-&#x20;      LogonType
+       LogonType
 
 | where FailedAttempts > 5
 
@@ -620,17 +620,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | order by Timestamp asc
 
@@ -668,17 +668,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | order by Timestamp asc
 
@@ -816,13 +816,13 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp asc
 
@@ -1030,9 +1030,9 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FailedAttempts = count()
+    FailedAttempts = count()
 
-&#x20;   by AccountName
+    by AccountName
 
 | order by FailedAttempts desc
 
@@ -1058,13 +1058,13 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FailedAttempts = count(),
+    FailedAttempts = count(),
 
-&#x20;   Accounts = dcount(AccountName),
+    Accounts = dcount(AccountName),
 
-&#x20;   Devices = dcount(DeviceName)
+    Devices = dcount(DeviceName)
 
-&#x20;   by RemoteIP
+    by RemoteIP
 
 | order by FailedAttempts desc
 
@@ -1094,15 +1094,15 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FailedAttempts = count(),
+    FailedAttempts = count(),
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp)
+    LastSeen = max(Timestamp)
 
-&#x20;   by AccountName,
+    by AccountName,
 
-&#x20;      RemoteIP
+       RemoteIP
 
 | order by FailedAttempts desc
 
@@ -1132,13 +1132,13 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FailedAttempts = count(),
+    FailedAttempts = count(),
 
-&#x20;   TargetAccounts = dcount(AccountName),
+    TargetAccounts = dcount(AccountName),
 
-&#x20;   AccountList = make\_set(AccountName, 20)
+    AccountList = make\_set(AccountName, 20)
 
-&#x20;   by RemoteIP
+    by RemoteIP
 
 | where TargetAccounts >= 5
 
@@ -1174,17 +1174,17 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   FailedAttempts = count(),
+    FailedAttempts = count(),
 
-&#x20;   FirstAttempt = min(Timestamp),
+    FirstAttempt = min(Timestamp),
 
-&#x20;   LastAttempt = max(Timestamp)
+    LastAttempt = max(Timestamp)
 
-&#x20;   by AccountName,
+    by AccountName,
 
-&#x20;      RemoteIP,
+       RemoteIP,
 
-&#x20;      DeviceName
+       DeviceName
 
 | where FailedAttempts > 5
 
@@ -1262,17 +1262,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | order by Timestamp asc
 
@@ -1308,15 +1308,15 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   LogonType
+    LogonType
 
 | order by Timestamp asc
 
@@ -1386,15 +1386,15 @@ Local query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Security"
+        LogName   = "Security"
 
-&#x20;       Id        = 4625
+        Id        = 4625
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   }
+    }
 
 ```
 
@@ -1412,21 +1412,21 @@ Get-WinEvent `
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4625
+        Id      = 4625
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50 |
+    -MaxEvents 50 |
 
 Select-Object TimeCreated,
 
-&#x20;             Id,
+              Id,
 
-&#x20;             Message
+              Message
 
 ```
 
@@ -1488,15 +1488,15 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Security"
+        LogName   = "Security"
 
-&#x20;       Id        = 4624
+        Id        = 4624
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   }
+    }
 
 ```
 
@@ -1522,19 +1522,19 @@ Conceptually:
 
 4625
 
-&#x20; ↓
+  ↓
 
 4625
 
-&#x20; ↓
+  ↓
 
 4625
 
-&#x20; ↓
+  ↓
 
 4624
 
-&#x20; ↓
+  ↓
 
 Investigate Successful Access
 
@@ -1568,15 +1568,15 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress,
+    IpAddress,
 
-&#x20;   LogonType
+    LogonType
 
 | order by TimeGenerated desc
 
@@ -1602,17 +1602,17 @@ SecurityEvent
 
 | summarize
 
-&#x20;   FailedAttempts = count(),
+    FailedAttempts = count(),
 
-&#x20;   FirstAttempt = min(TimeGenerated),
+    FirstAttempt = min(TimeGenerated),
 
-&#x20;   LastAttempt = max(TimeGenerated)
+    LastAttempt = max(TimeGenerated)
 
-&#x20;   by Account,
+    by Account,
 
-&#x20;      IpAddress,
+       IpAddress,
 
-&#x20;      Computer
+       Computer
 
 | where FailedAttempts > 5
 
@@ -1640,15 +1640,15 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress,
+    IpAddress,
 
-&#x20;   LogonType
+    LogonType
 
 | order by TimeGenerated desc
 
@@ -1678,17 +1678,17 @@ SecurityEvent
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   EventID,
+    EventID,
 
-&#x20;   Computer,
+    Computer,
 
-&#x20;   Account,
+    Account,
 
-&#x20;   IpAddress,
+    IpAddress,
 
-&#x20;   LogonType
+    LogonType
 
 | order by TimeGenerated asc
 
@@ -1880,15 +1880,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -1918,19 +1918,19 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -1956,17 +1956,17 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -1992,17 +1992,17 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -2074,35 +2074,35 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "whoami",
+    "whoami",
 
-&#x20;   "hostname",
+    "hostname",
 
-&#x20;   "ipconfig",
+    "ipconfig",
 
-&#x20;   "arp -a",
+    "arp -a",
 
-&#x20;   "net user",
+    "net user",
 
-&#x20;   "net localgroup",
+    "net localgroup",
 
-&#x20;   "systeminfo",
+    "systeminfo",
 
-&#x20;   "route print"
+    "route print"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -2228,11 +2228,11 @@ Get-CimInstance Win32\_Service |
 
 Select-Object Name,
 
-&#x20;             State,
+              State,
 
-&#x20;             StartMode,
+              StartMode,
 
-&#x20;             PathName
+              PathName
 
 ```
 
@@ -2274,15 +2274,15 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   Attempts = count(),
+    Attempts = count(),
 
-&#x20;   Accounts = dcount(AccountName),
+    Accounts = dcount(AccountName),
 
-&#x20;   Devices = dcount(DeviceName),
+    Devices = dcount(DeviceName),
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp)
+    LastSeen = max(Timestamp)
 
 ```
 
@@ -2306,9 +2306,9 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   Attempts = count()
+    Attempts = count()
 
-&#x20;   by AccountName
+    by AccountName
 
 | order by Attempts desc
 
@@ -2334,9 +2334,9 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   Attempts = count()
+    Attempts = count()
 
-&#x20;   by DeviceName
+    by DeviceName
 
 | order by Attempts desc
 
@@ -2366,13 +2366,13 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   Attempts = count()
+    Attempts = count()
 
-&#x20;   by RemoteIP,
+    by RemoteIP,
 
-&#x20;      DeviceName,
+       DeviceName,
 
-&#x20;      ActionType
+       ActionType
 
 | order by Attempts desc
 
@@ -2402,19 +2402,19 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -2464,19 +2464,19 @@ Conceptually:
 
 Authentication Failure
 
-&#x20;       ↓
+        ↓
 
 Source IP
 
-&#x20;       ↓
+        ↓
 
 Firewall Logs
 
-&#x20;       ↓
+        ↓
 
 Was connection allowed?
 
-&#x20;       ↓
+        ↓
 
 Which destination?
 
@@ -2614,19 +2614,19 @@ Evidence:
 
 Single account
 
-&#x20;     ↓
+      ↓
 
 Hundreds of failures
 
-&#x20;     ↓
+      ↓
 
 Single external IP
 
-&#x20;     ↓
+      ↓
 
 Short time period
 
-&#x20;     ↓
+      ↓
 
 No legitimate explanation
 
@@ -2662,15 +2662,15 @@ Evidence:
 
 Single source IP
 
-&#x20;     ↓
+      ↓
 
 Many different accounts
 
-&#x20;     ↓
+      ↓
 
 Small number of attempts per account
 
-&#x20;     ↓
+      ↓
 
 Common password pattern
 
@@ -2706,19 +2706,19 @@ Evidence:
 
 Repeated failures
 
-&#x20;     ↓
+      ↓
 
 Internal server
 
-&#x20;     ↓
+      ↓
 
 Service Logon
 
-&#x20;     ↓
+      ↓
 
 Known service account
 
-&#x20;     ↓
+      ↓
 
 Password recently changed
 
@@ -2758,19 +2758,19 @@ Evidence:
 
 5 failed attempts
 
-&#x20;     ↓
+      ↓
 
 Known workstation
 
-&#x20;     ↓
+      ↓
 
 Normal user
 
-&#x20;     ↓
+      ↓
 
 Successful login shortly afterwards
 
-&#x20;     ↓
+      ↓
 
 No suspicious post-login activity
 
@@ -2806,23 +2806,23 @@ Evidence:
 
 External source
 
-&#x20;     ↓
+      ↓
 
 Repeated failures
 
-&#x20;     ↓
+      ↓
 
 Successful RemoteInteractive logon
 
-&#x20;     ↓
+      ↓
 
 PowerShell execution
 
-&#x20;     ↓
+      ↓
 
 External network connection
 
-&#x20;     ↓
+      ↓
 
 Persistence created
 

@@ -18,35 +18,35 @@ This provides a practical detection-engineering workflow:
 
 Security Hypothesis
 
-&#x20;      ↓
+       ↓
 
 Advanced Hunting
 
-&#x20;      ↓
+       ↓
 
 KQL Query
 
-&#x20;      ↓
+       ↓
 
 Validate Results
 
-&#x20;      ↓
+       ↓
 
 Custom Detection
 
-&#x20;      ↓
+       ↓
 
 Alert
 
-&#x20;      ↓
+       ↓
 
 Incident
 
-&#x20;      ↓
+       ↓
 
 Investigation
 
-&#x20;      ↓
+       ↓
 
 Detection Tuning
 
@@ -74,7 +74,7 @@ Advanced Hunting and Custom Detections are closely related but serve different p
 
 Advanced Hunting
 
-&#x20;      =
+       =
 
 Analyst manually searches telemetry
 
@@ -82,7 +82,7 @@ Analyst manually searches telemetry
 
 Custom Detection
 
-&#x20;      =
+       =
 
 Defender automatically runs detection logic
 
@@ -128,47 +128,47 @@ Will it create excessive noise?
 
 Identify Behaviour
 
-&#x20;      ↓
+       ↓
 
 Find Telemetry
 
-&#x20;      ↓
+       ↓
 
 Develop KQL
 
-&#x20;      ↓
+       ↓
 
 Test
 
-&#x20;      ↓
+       ↓
 
 Generate Controlled Activity
 
-&#x20;      ↓
+       ↓
 
 Analyse Results
 
-&#x20;      ↓
+       ↓
 
 Create Detection
 
-&#x20;      ↓
+       ↓
 
 Validate Alert
 
-&#x20;      ↓
+       ↓
 
 Investigate False Positives
 
-&#x20;      ↓
+       ↓
 
 Tune
 
-&#x20;      ↓
+       ↓
 
 Retest
 
-&#x20;      ↓
+       ↓
 
 Monitor
 
@@ -210,33 +210,33 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessAccountName,
+    InitiatingProcessAccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -304,7 +304,7 @@ However:
 
 Indicator
 
-&#x20;   ≠
+    ≠
 
 Proof of malicious activity
 
@@ -332,25 +332,25 @@ Conceptually:
 
 PowerShell Started
 
-&#x20;      ↓
+       ↓
 
 Inspect Command Line
 
-&#x20;      ↓
+       ↓
 
 Suspicious Keyword Present?
 
-&#x20;      |
+       |
 
-&#x20;   +--+--+
+    +--+--+
 
-&#x20;   |     |
+    |     |
 
-&#x20;  YES    NO
+   YES    NO
 
-&#x20;   |     |
+    |     |
 
-&#x20;   v     v
+    v     v
 
 Detection  Ignore
 
@@ -440,11 +440,11 @@ This demonstrated an important detection-engineering principle:
 
 Suspicious Behaviour
 
-&#x20;       +
+        +
 
 Legitimate Context
 
-&#x20;       =
+        =
 
 Potential Benign Positive
 
@@ -518,21 +518,21 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath,
+    InitiatingProcessFolderPath,
 
-&#x20;   InitiatingProcessSHA1,
+    InitiatingProcessSHA1,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -568,33 +568,33 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessAccountName,
+    InitiatingProcessAccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -660,21 +660,21 @@ Conceptually:
 
 PowerShell
 
-&#x20;  |
+   |
 
-&#x20;  +--> Known validated management process
+   +--> Known validated management process
 
-&#x20;  |          ↓
+   |          ↓
 
-&#x20;  |        Exclude
+   |        Exclude
 
-&#x20;  |
+   |
 
-&#x20;  +--> Other suspicious initiator
+   +--> Other suspicious initiator
 
-&#x20;             ↓
+              ↓
 
-&#x20;           Detect
+            Detect
 
 ```
 
@@ -1002,15 +1002,15 @@ Example:
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessAccountName,
+    InitiatingProcessAccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -1036,27 +1036,27 @@ After creating the detection:
 
 Generate Controlled Test Activity
 
-&#x20;       ↓
+        ↓
 
 Confirm Event in Advanced Hunting
 
-&#x20;       ↓
+        ↓
 
 Wait for Detection Execution
 
-&#x20;       ↓
+        ↓
 
 Check Alert
 
-&#x20;       ↓
+        ↓
 
 Review Evidence
 
-&#x20;       ↓
+        ↓
 
 Confirm Device
 
-&#x20;       ↓
+        ↓
 
 Confirm Command Line
 
@@ -1162,17 +1162,17 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath,
+    InitiatingProcessFolderPath,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1202,25 +1202,25 @@ DeviceNetworkEvents
 
 | where InitiatingProcessFileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1246,25 +1246,25 @@ DeviceFileEvents
 
 | where InitiatingProcessFileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1290,25 +1290,25 @@ DeviceRegistryEvents
 
 | where InitiatingProcessFileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp desc
 
@@ -1336,19 +1336,19 @@ Example:
 
 20:10 Remote logon
 
-&#x20;     ↓
+      ↓
 
 20:12 PowerShell launched
 
-&#x20;     ↓
+      ↓
 
 20:13 External connection
 
-&#x20;     ↓
+      ↓
 
 20:14 File created
 
-&#x20;     ↓
+      ↓
 
 20:16 Registry modified
 
@@ -1384,49 +1384,49 @@ on its own.
 
 Alert Generated
 
-&#x20;      ↓
+       ↓
 
 Investigate Evidence
 
-&#x20;      ↓
+       ↓
 
 Expected Activity?
 
-&#x20;   /             \\
+    /             \\
 
-&#x20; YES             NO
+  YES             NO
 
-&#x20;  |               |
+   |               |
 
-&#x20;  v               v
+   v               v
 
 Validate         Incident
 
 Source           Response
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Determine Safe
 
 Tuning Condition
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Modify Query
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Retest
 
-&#x20;  |
+   |
 
-&#x20;  v
+   v
 
 Monitor
 
@@ -1450,7 +1450,7 @@ Avoid:
 
 Alert is noisy
 
-&#x20;     ↓
+      ↓
 
 Immediately disable rule
 
@@ -1466,19 +1466,19 @@ Instead:
 
 Alert is noisy
 
-&#x20;     ↓
+      ↓
 
 Analyse results
 
-&#x20;     ↓
+      ↓
 
 Identify recurring benign pattern
 
-&#x20;     ↓
+      ↓
 
 Validate pattern
 
-&#x20;     ↓
+      ↓
 
 Create narrow tuning
 
@@ -1592,15 +1592,15 @@ A useful detection balances:
 
 Threat Coverage
 
-&#x20;     +
+      +
 
 Detection Accuracy
 
-&#x20;     +
+      +
 
 Useful Context
 
-&#x20;     +
+      +
 
 Manageable Alert Volume
 
@@ -1616,7 +1616,7 @@ Poor detection:
 
 PowerShell executed
 
-&#x20;     ↓
+      ↓
 
 Alert
 
@@ -1632,19 +1632,19 @@ Better detection:
 
 PowerShell executed
 
-&#x20;     ↓
+      ↓
 
 Suspicious behaviour present
 
-&#x20;     ↓
+      ↓
 
 Known legitimate activity removed
 
-&#x20;     ↓
+      ↓
 
 Relevant context retained
 
-&#x20;     ↓
+      ↓
 
 Alert
 

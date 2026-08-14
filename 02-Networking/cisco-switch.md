@@ -70,33 +70,33 @@ Example:
 
 ```text
 
-&#x20;                   Internet
+                    Internet
 
-&#x20;                      |
+                       |
 
-&#x20;                   pfSense
+                    pfSense
 
-&#x20;                      |
+                       |
 
-&#x20;                   802.1Q
+                    802.1Q
 
-&#x20;                    Trunk
+                     Trunk
 
-&#x20;                      |
+                       |
 
-&#x20;                Cisco Switch
+                 Cisco Switch
 
-&#x20;                /     |     \\
+                 /     |     \\
 
-&#x20;               /      |      \\
+                /      |      \\
 
-&#x20;          VLAN 10  VLAN 20  VLAN 30
+           VLAN 10  VLAN 20  VLAN 30
 
-&#x20;             |        |        |
+              |        |        |
 
-&#x20;         Clients    Lab      Servers /
+          Clients    Lab      Servers /
 
-&#x20;                             Management
+                              Management
 
 ```
 
@@ -130,19 +130,19 @@ Flat Network
 
 PC
 
-&#x20;|
+ |
 
 Server
 
-&#x20;|
+ |
 
 Hypervisor
 
-&#x20;|
+ |
 
 Management
 
-&#x20;|
+ |
 
 Other Devices
 
@@ -256,7 +256,7 @@ Create VLAN 10:
 
 vlan 10
 
-&#x20;name VLAN10
+ name VLAN10
 
 ```
 
@@ -270,7 +270,7 @@ Create VLAN 20:
 
 vlan 20
 
-&#x20;name VLAN20
+ name VLAN20
 
 ```
 
@@ -284,7 +284,7 @@ Create VLAN 30:
 
 vlan 30
 
-&#x20;name VLAN30
+ name VLAN30
 
 ```
 
@@ -334,11 +334,11 @@ Example:
 
 PC
 
-&#x20;|
+ |
 
 Access Port
 
-&#x20;|
+ |
 
 VLAN 10
 
@@ -358,11 +358,11 @@ configure terminal
 
 interface GigabitEthernet0/2
 
-&#x20;switchport mode access
+ switchport mode access
 
-&#x20;switchport access vlan 10
+ switchport access vlan 10
 
-&#x20;no shutdown
+ no shutdown
 
 
 
@@ -404,11 +404,11 @@ configure terminal
 
 interface GigabitEthernet0/3
 
-&#x20;switchport mode access
+ switchport mode access
 
-&#x20;switchport access vlan 30
+ switchport access vlan 30
 
-&#x20;no shutdown
+ no shutdown
 
 
 
@@ -440,19 +440,19 @@ Example:
 
 ```text
 
-&#x20;              VLAN 10
+               VLAN 10
 
-&#x20;                 \\
+                  \\
 
-&#x20;                  \\
+                   \\
 
 pfSense ===== Cisco Switch ===== ESXi
 
-&#x20;                  /
+                   /
 
-&#x20;                 /
+                  /
 
-&#x20;              VLAN 30
+               VLAN 30
 
 ```
 
@@ -482,11 +482,11 @@ configure terminal
 
 interface GigabitEthernet0/1
 
-&#x20;switchport mode trunk
+ switchport mode trunk
 
-&#x20;switchport trunk allowed vlan 10,20,30
+ switchport trunk allowed vlan 10,20,30
 
-&#x20;no shutdown
+ no shutdown
 
 
 
@@ -588,17 +588,17 @@ Conceptually:
 
 Trunk
 
-&#x20;|
+ |
 
-&#x20;+--- VLAN 10
+ +--- VLAN 10
 
-&#x20;|
+ |
 
-&#x20;+--- VLAN 20
+ +--- VLAN 20
 
-&#x20;|
+ |
 
-&#x20;+--- VLAN 30
+ +--- VLAN 30
 
 ```
 
@@ -716,25 +716,25 @@ For multiple VM VLANs:
 
 Cisco Switch
 
-&#x20;     |
+      |
 
-&#x20;  Trunk
+   Trunk
 
-&#x20;     |
+      |
 
-&#x20;  ESXi Host
+   ESXi Host
 
-&#x20;     |
+      |
 
 Virtual Switch
 
-&#x20;     |
+      |
 
 Port Groups
 
-&#x20;  /   |   \\
+   /   |   \\
 
-&#x20;10   20   30
+ 10   20   30
 
 ```
 
@@ -792,23 +792,23 @@ In this lab:
 
 Device VLAN
 
-&#x20;    ↓
+     ↓
 
 Cisco Switch
 
-&#x20;    ↓
+     ↓
 
 Trunk
 
-&#x20;    ↓
+     ↓
 
 pfSense
 
-&#x20;    ↓
+     ↓
 
 Firewall Rules
 
-&#x20;    ↓
+     ↓
 
 Destination VLAN
 
@@ -1006,19 +1006,19 @@ Example troubleshooting path:
 
 Device
 
-&#x20; ↓
+  ↓
 
 MAC Address
 
-&#x20; ↓
+  ↓
 
 Switch MAC Table
 
-&#x20; ↓
+  ↓
 
 Physical Port
 
-&#x20; ↓
+  ↓
 
 VLAN
 
@@ -1110,15 +1110,15 @@ Example:
 
 PC
 
-&#x20;↓
+ ↓
 
 Default Gateway
 
-&#x20;↓
+ ↓
 
 Other permitted network
 
-&#x20;↓
+ ↓
 
 Internet
 
@@ -1326,35 +1326,35 @@ Troubleshooting flow:
 
 Endpoint
 
-&#x20;  ↓
+   ↓
 
 Correct IP?
 
-&#x20;  ↓
+   ↓
 
 Correct VLAN?
 
-&#x20;  ↓
+   ↓
 
 Switch port?
 
-&#x20;  ↓
+   ↓
 
 VLAN 30 exists?
 
-&#x20;  ↓
+   ↓
 
 VLAN 30 allowed on trunk?
 
-&#x20;  ↓
+   ↓
 
 pfSense VLAN 30 configured?
 
-&#x20;  ↓
+   ↓
 
 Gateway configured?
 
-&#x20;  ↓
+   ↓
 
 Firewall rule permits traffic?
 
@@ -1418,7 +1418,7 @@ This prevents configuration loss after a reboot.
 
 Running Configuration
 
-&#x20;       =
+        =
 
 Current active configuration
 
@@ -1426,7 +1426,7 @@ Current active configuration
 
 Startup Configuration
 
-&#x20;       =
+        =
 
 Configuration loaded after reboot
 

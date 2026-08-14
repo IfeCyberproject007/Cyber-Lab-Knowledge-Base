@@ -50,43 +50,43 @@ A useful investigation model is:
 
 Alert / Suspicious Activity
 
-&#x20;         ↓
+          ↓
 
 Process
 
-&#x20;         ↓
+          ↓
 
 Command Line
 
-&#x20;         ↓
+          ↓
 
 Parent Process
 
-&#x20;         ↓
+          ↓
 
 Network Activity
 
-&#x20;         ↓
+          ↓
 
 Files
 
-&#x20;         ↓
+          ↓
 
 Persistence
 
-&#x20;         ↓
+          ↓
 
 Accounts
 
-&#x20;         ↓
+          ↓
 
 Event Logs
 
-&#x20;         ↓
+          ↓
 
 Defender XDR
 
-&#x20;         ↓
+          ↓
 
 Timeline / Conclusion
 
@@ -110,23 +110,23 @@ Before changing anything on a potentially compromised system:
 
 Observe
 
-&#x20;  ↓
+   ↓
 
 Collect
 
-&#x20;  ↓
+   ↓
 
 Correlate
 
-&#x20;  ↓
+   ↓
 
 Understand
 
-&#x20;  ↓
+   ↓
 
 Contain if required
 
-&#x20;  ↓
+   ↓
 
 Remediate
 
@@ -236,13 +236,13 @@ Get-ComputerInfo |
 
 Select-Object CsName,
 
-&#x20;             CsDomain,
+              CsDomain,
 
-&#x20;             WindowsProductName,
+              WindowsProductName,
 
-&#x20;             WindowsVersion,
+              WindowsVersion,
 
-&#x20;             OsArchitecture
+              OsArchitecture
 
 ```
 
@@ -324,13 +324,13 @@ Get-CimInstance Win32\_Process |
 
 Select-Object Name,
 
-&#x20;             ProcessId,
+              ProcessId,
 
-&#x20;             ParentProcessId,
+              ParentProcessId,
 
-&#x20;             ExecutablePath,
+              ExecutablePath,
 
-&#x20;             CommandLine
+              CommandLine
 
 ```
 
@@ -372,23 +372,23 @@ Get-CimInstance Win32\_Process |
 
 Where-Object {
 
-&#x20;   $\_.Name -in @(
+    $\_.Name -in @(
 
-&#x20;       "powershell.exe",
+        "powershell.exe",
 
-&#x20;       "pwsh.exe"
+        "pwsh.exe"
 
-&#x20;   )
+    )
 
 } |
 
 Select-Object ProcessId,
 
-&#x20;             ParentProcessId,
+              ParentProcessId,
 
-&#x20;             ExecutablePath,
+              ExecutablePath,
 
-&#x20;             CommandLine
+              CommandLine
 
 ```
 
@@ -454,19 +454,19 @@ Get-CimInstance Win32\_Process |
 
 Where-Object {
 
-&#x20;   $\_.CommandLine -match
+    $\_.CommandLine -match
 
-&#x20;   "EncodedCommand|ExecutionPolicy Bypass|WindowStyle Hidden|Invoke-WebRequest|DownloadString|FromBase64String"
+    "EncodedCommand|ExecutionPolicy Bypass|WindowStyle Hidden|Invoke-WebRequest|DownloadString|FromBase64String"
 
 } |
 
 Select-Object Name,
 
-&#x20;             ProcessId,
+              ProcessId,
 
-&#x20;             ParentProcessId,
+              ParentProcessId,
 
-&#x20;             CommandLine
+              CommandLine
 
 ```
 
@@ -494,11 +494,11 @@ Get-CimInstance Win32\_Process |
 
 Select-Object Name,
 
-&#x20;             ProcessId,
+              ProcessId,
 
-&#x20;             ParentProcessId,
+              ParentProcessId,
 
-&#x20;             CommandLine
+              CommandLine
 
 ```
 
@@ -512,11 +512,11 @@ Example investigation:
 
 winword.exe
 
-&#x20;   ↓
+    ↓
 
 powershell.exe
 
-&#x20;   ↓
+    ↓
 
 Network Connection
 
@@ -532,7 +532,7 @@ may deserve more investigation than:
 
 explorer.exe
 
-&#x20;   ↓
+    ↓
 
 powershell.exe
 
@@ -602,11 +602,11 @@ Where-Object ProcessId -eq $Process.ParentProcessId |
 
 Select-Object Name,
 
-&#x20;             ProcessId,
+              ProcessId,
 
-&#x20;             ParentProcessId,
+              ParentProcessId,
 
-&#x20;             CommandLine
+              CommandLine
 
 ```
 
@@ -630,9 +630,9 @@ Get-CimInstance Win32\_Process |
 
 Select-Object Name,
 
-&#x20;             ProcessId,
+              ProcessId,
 
-&#x20;             ExecutablePath
+              ExecutablePath
 
 ```
 
@@ -696,13 +696,13 @@ Where-Object State -eq "Established" |
 
 Select-Object LocalAddress,
 
-&#x20;             LocalPort,
+              LocalPort,
 
-&#x20;             RemoteAddress,
+              RemoteAddress,
 
-&#x20;             RemotePort,
+              RemotePort,
 
-&#x20;             OwningProcess
+              OwningProcess
 
 ```
 
@@ -726,29 +726,29 @@ ForEach-Object {
 
 
 
-&#x20;   $Process = Get-Process `
+    $Process = Get-Process `
 
-&#x20;       -Id $\_.OwningProcess `
+        -Id $\_.OwningProcess `
 
-&#x20;       -ErrorAction SilentlyContinue
+        -ErrorAction SilentlyContinue
 
 
 
-&#x20;   \[PSCustomObject]@{
+    \[PSCustomObject]@{
 
-&#x20;       LocalAddress  = $\_.LocalAddress
+        LocalAddress  = $\_.LocalAddress
 
-&#x20;       LocalPort     = $\_.LocalPort
+        LocalPort     = $\_.LocalPort
 
-&#x20;       RemoteAddress = $\_.RemoteAddress
+        RemoteAddress = $\_.RemoteAddress
 
-&#x20;       RemotePort    = $\_.RemotePort
+        RemotePort    = $\_.RemotePort
 
-&#x20;       PID           = $\_.OwningProcess
+        PID           = $\_.OwningProcess
 
-&#x20;       Process       = $Process.ProcessName
+        Process       = $Process.ProcessName
 
-&#x20;   }
+    }
 
 }
 
@@ -812,9 +812,9 @@ Get-NetTCPConnection -State Listen |
 
 Select-Object LocalAddress,
 
-&#x20;             LocalPort,
+              LocalPort,
 
-&#x20;             OwningProcess
+              OwningProcess
 
 ```
 
@@ -838,9 +838,9 @@ Get-NetUDPEndpoint |
 
 Select-Object LocalAddress,
 
-&#x20;             LocalPort,
+              LocalPort,
 
-&#x20;             OwningProcess
+              OwningProcess
 
 ```
 
@@ -880,13 +880,13 @@ Get-Item "C:\\Path\\SuspiciousFile.exe" |
 
 Select-Object Name,
 
-&#x20;             FullName,
+              FullName,
 
-&#x20;             Length,
+              Length,
 
-&#x20;             CreationTime,
+              CreationTime,
 
-&#x20;             LastWriteTime
+              LastWriteTime
 
 ```
 
@@ -908,9 +908,9 @@ SHA256:
 
 Get-FileHash `
 
-&#x20;   "C:\\Path\\SuspiciousFile.exe" `
+    "C:\\Path\\SuspiciousFile.exe" `
 
-&#x20;   -Algorithm SHA256
+    -Algorithm SHA256
 
 ```
 
@@ -954,11 +954,11 @@ Example:
 
 Get-ChildItem C:\\Temp -File -Recurse `
 
-&#x20;   -ErrorAction SilentlyContinue |
+    -ErrorAction SilentlyContinue |
 
 Where-Object {
 
-&#x20;   $\_.LastWriteTime -gt (Get-Date).AddDays(-1)
+    $\_.LastWriteTime -gt (Get-Date).AddDays(-1)
 
 } |
 
@@ -966,11 +966,11 @@ Sort-Object LastWriteTime -Descending |
 
 Select-Object FullName,
 
-&#x20;             Length,
+              Length,
 
-&#x20;             CreationTime,
+              CreationTime,
 
-&#x20;             LastWriteTime
+              LastWriteTime
 
 ```
 
@@ -996,7 +996,7 @@ PowerShell scripts:
 
 Get-ChildItem C:\\Users -Filter "\*.ps1" -Recurse `
 
-&#x20;   -ErrorAction SilentlyContinue
+    -ErrorAction SilentlyContinue
 
 ```
 
@@ -1100,9 +1100,9 @@ Get-ScheduledTask |
 
 Select-Object TaskName,
 
-&#x20;             TaskPath,
+              TaskPath,
 
-&#x20;             State
+              State
 
 ```
 
@@ -1124,19 +1124,19 @@ ForEach-Object {
 
 
 
-&#x20;   \[PSCustomObject]@{
+    \[PSCustomObject]@{
 
-&#x20;       TaskName = $\_.TaskName
+        TaskName = $\_.TaskName
 
-&#x20;       TaskPath = $\_.TaskPath
+        TaskPath = $\_.TaskPath
 
-&#x20;       State    = $\_.State
+        State    = $\_.State
 
-&#x20;       Actions  = ($\_.Actions.Execute -join ", ")
+        Actions  = ($\_.Actions.Execute -join ", ")
 
-&#x20;       Arguments = ($\_.Actions.Arguments -join ", ")
+        Arguments = ($\_.Actions.Arguments -join ", ")
 
-&#x20;   }
+    }
 
 }
 
@@ -1322,15 +1322,15 @@ Get-CimInstance Win32\_Service |
 
 Select-Object Name,
 
-&#x20;             DisplayName,
+              DisplayName,
 
-&#x20;             State,
+              State,
 
-&#x20;             StartMode,
+              StartMode,
 
-&#x20;             StartName,
+              StartName,
 
-&#x20;             PathName
+              PathName
 
 ```
 
@@ -1354,19 +1354,19 @@ Get-CimInstance Win32\_Service |
 
 Where-Object {
 
-&#x20;   $\_.PathName -match "AppData|Temp|Users"
+    $\_.PathName -match "AppData|Temp|Users"
 
 } |
 
 Select-Object Name,
 
-&#x20;             State,
+              State,
 
-&#x20;             StartMode,
+              StartMode,
 
-&#x20;             StartName,
+              StartName,
 
-&#x20;             PathName
+              PathName
 
 ```
 
@@ -1390,9 +1390,9 @@ Get-LocalUser |
 
 Select-Object Name,
 
-&#x20;             Enabled,
+              Enabled,
 
-&#x20;             LastLogon
+              LastLogon
 
 ```
 
@@ -1544,15 +1544,15 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4625
+        Id      = 4625
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1586,15 +1586,15 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4624
+        Id      = 4624
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1628,15 +1628,15 @@ may record process creation when the appropriate audit policy is enabled.
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Security"
+        LogName = "Security"
 
-&#x20;       Id      = 4688
+        Id      = 4688
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1670,9 +1670,9 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-PowerShell/Operational" `
+    -LogName "Microsoft-Windows-PowerShell/Operational" `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1710,15 +1710,15 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Microsoft-Windows-PowerShell/Operational"
+        LogName = "Microsoft-Windows-PowerShell/Operational"
 
-&#x20;       Id      = 4104
+        Id      = 4104
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 50
+    -MaxEvents 50
 
 ```
 
@@ -1744,13 +1744,13 @@ Example:
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-PowerShell/Operational" `
+    -LogName "Microsoft-Windows-PowerShell/Operational" `
 
-&#x20;   -MaxEvents 500 |
+    -MaxEvents 500 |
 
 Where-Object {
 
-&#x20;   $\_.Message -match "EncodedCommand|DownloadString|Invoke-WebRequest"
+    $\_.Message -match "EncodedCommand|DownloadString|Invoke-WebRequest"
 
 }
 
@@ -1792,13 +1792,13 @@ Get-MpComputerStatus |
 
 Select-Object AntivirusEnabled,
 
-&#x20;             RealTimeProtectionEnabled,
+              RealTimeProtectionEnabled,
 
-&#x20;             BehaviorMonitorEnabled,
+              BehaviorMonitorEnabled,
 
-&#x20;             AntivirusSignatureVersion,
+              AntivirusSignatureVersion,
 
-&#x20;             AntivirusSignatureLastUpdated
+              AntivirusSignatureLastUpdated
 
 ```
 
@@ -1874,9 +1874,9 @@ Get-MpPreference |
 
 Select-Object ExclusionPath,
 
-&#x20;             ExclusionProcess,
+              ExclusionProcess,
 
-&#x20;             ExclusionExtension
+              ExclusionExtension
 
 ```
 
@@ -1906,11 +1906,11 @@ Conceptually:
 
 Security Exclusion
 
-&#x20;     ↓
+      ↓
 
 Reduced Inspection
 
-&#x20;     ↓
+      ↓
 
 Potential Blind Spot
 
@@ -1938,11 +1938,11 @@ Create a directory:
 
 New-Item `
 
-&#x20;   -ItemType Directory `
+    -ItemType Directory `
 
-&#x20;   -Path C:\\Temp\\Investigation `
+    -Path C:\\Temp\\Investigation `
 
-&#x20;   -Force
+    -Force
 
 ```
 
@@ -1958,19 +1958,19 @@ Get-CimInstance Win32\_Process |
 
 Select-Object Name,
 
-&#x20;             ProcessId,
+              ProcessId,
 
-&#x20;             ParentProcessId,
+              ParentProcessId,
 
-&#x20;             ExecutablePath,
+              ExecutablePath,
 
-&#x20;             CommandLine |
+              CommandLine |
 
 Export-Csv `
 
-&#x20;   C:\\Temp\\Investigation\\processes.csv `
+    C:\\Temp\\Investigation\\processes.csv `
 
-&#x20;   -NoTypeInformation
+    -NoTypeInformation
 
 ```
 
@@ -1986,9 +1986,9 @@ Get-NetTCPConnection |
 
 Export-Csv `
 
-&#x20;   C:\\Temp\\Investigation\\network-connections.csv `
+    C:\\Temp\\Investigation\\network-connections.csv `
 
-&#x20;   -NoTypeInformation
+    -NoTypeInformation
 
 ```
 
@@ -2004,9 +2004,9 @@ Get-CimInstance Win32\_Service |
 
 Export-Csv `
 
-&#x20;   C:\\Temp\\Investigation\\services.csv `
+    C:\\Temp\\Investigation\\services.csv `
 
-&#x20;   -NoTypeInformation
+    -NoTypeInformation
 
 ```
 
@@ -2100,7 +2100,7 @@ For example:
 
 Local PowerShell
 
-&#x20;     ↓
+      ↓
 
 What is happening now?
 
@@ -2108,7 +2108,7 @@ What is happening now?
 
 Defender XDR
 
-&#x20;     ↓
+      ↓
 
 What happened earlier?
 
@@ -2142,19 +2142,19 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -2180,33 +2180,33 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 | order by Timestamp desc
 
@@ -2278,25 +2278,25 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   LocalIP,
+    LocalIP,
 
-&#x20;   LocalPort,
+    LocalPort,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp desc
 
@@ -2324,19 +2324,19 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -2360,19 +2360,19 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp desc
 
@@ -2396,17 +2396,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | order by Timestamp desc
 
@@ -2430,47 +2430,47 @@ A useful workflow is:
 
 Defender Alert
 
-&#x20;     ↓
+      ↓
 
 Identify Device
 
-&#x20;     ↓
+      ↓
 
 Identify User
 
-&#x20;     ↓
+      ↓
 
 Identify Process
 
-&#x20;     ↓
+      ↓
 
 Check Parent Process
 
-&#x20;     ↓
+      ↓
 
 Review Command Line
 
-&#x20;     ↓
+      ↓
 
 Check Network Activity
 
-&#x20;     ↓
+      ↓
 
 Check File Activity
 
-&#x20;     ↓
+      ↓
 
 Check Registry
 
-&#x20;     ↓
+      ↓
 
 Check Logons
 
-&#x20;     ↓
+      ↓
 
 Build Timeline
 
-&#x20;     ↓
+      ↓
 
 Determine Scope
 
@@ -2500,17 +2500,17 @@ Get-CimInstance Win32\_Process |
 
 Where-Object {
 
-&#x20;   $\_.Name -in @("powershell.exe","pwsh.exe")
+    $\_.Name -in @("powershell.exe","pwsh.exe")
 
 } |
 
 Select-Object ProcessId,
 
-&#x20;             ParentProcessId,
+              ParentProcessId,
 
-&#x20;             ExecutablePath,
+              ExecutablePath,
 
-&#x20;             CommandLine
+              CommandLine
 
 ```
 

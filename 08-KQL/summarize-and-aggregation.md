@@ -128,7 +128,7 @@ SecurityEvent
 
 | summarize FailedAttempts=count()
 
-&#x20;   by Account, IpAddress
+    by Account, IpAddress
 
 | order by FailedAttempts desc
 
@@ -156,7 +156,7 @@ SecurityEvent
 
 | summarize FailedAttempts=count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | order by FailedAttempts desc
 
@@ -204,7 +204,7 @@ SecurityEvent
 
 | summarize FailedAttempts=count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | where FailedAttempts > 5
 
@@ -268,11 +268,11 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   TotalLogons=count(),
+    TotalLogons=count(),
 
-&#x20;   FailedLogons=countif(ActionType == "LogonFailed")
+    FailedLogons=countif(ActionType == "LogonFailed")
 
-&#x20;   by DeviceName
+    by DeviceName
 
 ```
 
@@ -362,9 +362,9 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   Devices=make\_set(DeviceName, 20)
+    Devices=make\_set(DeviceName, 20)
 
-&#x20;   by FileName
+    by FileName
 
 ```
 
@@ -394,9 +394,9 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   DeviceCount=dcount(DeviceName),
+    DeviceCount=dcount(DeviceName),
 
-&#x20;   Devices=make\_set(DeviceName, 20)
+    Devices=make\_set(DeviceName, 20)
 
 ```
 
@@ -480,11 +480,11 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp)
+    LastSeen=max(Timestamp)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 | order by LastSeen desc
 
@@ -512,17 +512,17 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp),
+    LastSeen=max(Timestamp),
 
-&#x20;   Executions=count(),
+    Executions=count(),
 
-&#x20;   DeviceCount=dcount(DeviceName),
+    DeviceCount=dcount(DeviceName),
 
-&#x20;   Devices=make\_set(DeviceName, 20)
+    Devices=make\_set(DeviceName, 20)
 
-&#x20;   by FileName, SHA1
+    by FileName, SHA1
 
 | order by DeviceCount asc
 
@@ -562,7 +562,7 @@ SecurityEvent
 
 | summarize FailedLogons=count()
 
-&#x20;   by bin(TimeGenerated, 1h)
+    by bin(TimeGenerated, 1h)
 
 | order by TimeGenerated asc
 
@@ -590,7 +590,7 @@ DeviceLogonEvents
 
 | summarize Attempts=count()
 
-&#x20;   by bin(Timestamp, 5m)
+    by bin(Timestamp, 5m)
 
 | order by Timestamp asc
 
@@ -620,7 +620,7 @@ DeviceLogonEvents
 
 | summarize FailedAttempts=count()
 
-&#x20;   by RemoteIP, bin(Timestamp, 1h)
+    by RemoteIP, bin(Timestamp, 1h)
 
 | order by Timestamp asc
 
@@ -646,7 +646,7 @@ Syslog
 
 | summarize Events=count()
 
-&#x20;   by bin(TimeGenerated, 1h)
+    by bin(TimeGenerated, 1h)
 
 | order by TimeGenerated asc
 
@@ -718,7 +718,7 @@ DeviceProcessEvents
 
 | summarize Executions=count()
 
-&#x20;   by DeviceName, FileName
+    by DeviceName, FileName
 
 | order by Executions desc
 
@@ -796,9 +796,9 @@ DeviceNetworkEvents
 
 | summarize
 
-&#x20;   UniqueRemoteIPs=dcount(RemoteIP)
+    UniqueRemoteIPs=dcount(RemoteIP)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 | order by UniqueRemoteIPs desc
 
@@ -822,9 +822,9 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   UniqueProcesses=dcount(FileName)
+    UniqueProcesses=dcount(FileName)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 | order by UniqueProcesses desc
 
@@ -886,17 +886,17 @@ DeviceInfo
 
 | project
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   OSPlatform,
+    OSPlatform,
 
-&#x20;   OSVersion,
+    OSVersion,
 
-&#x20;   ExposureLevel,
+    ExposureLevel,
 
-&#x20;   RiskScore,
+    RiskScore,
 
-&#x20;   Timestamp
+    Timestamp
 
 ```
 
@@ -956,13 +956,13 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -992,7 +992,7 @@ DeviceLogonEvents
 
 | summarize IPs=make\_list(RemoteIP, 20)
 
-&#x20;   by AccountName
+    by AccountName
 
 ```
 
@@ -1040,9 +1040,9 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   TotalEvents=count(),
+    TotalEvents=count(),
 
-&#x20;   UniqueAccounts=dcount(AccountName)
+    UniqueAccounts=dcount(AccountName)
 
 ```
 
@@ -1152,15 +1152,15 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   Executions=count(),
+    Executions=count(),
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp),
+    LastSeen=max(Timestamp),
 
-&#x20;   Devices=dcount(DeviceName)
+    Devices=dcount(DeviceName)
 
-&#x20;   by FileName
+    by FileName
 
 | order by Executions desc
 
@@ -1188,27 +1188,27 @@ DeviceProcessEvents
 
 | where FileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe",
+    "pwsh.exe",
 
-&#x20;   "cmd.exe"
+    "cmd.exe"
 
 )
 
 | summarize
 
-&#x20;   Executions=count(),
+    Executions=count(),
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp),
+    LastSeen=max(Timestamp),
 
-&#x20;   DeviceCount=dcount(DeviceName),
+    DeviceCount=dcount(DeviceName),
 
-&#x20;   Devices=make\_set(DeviceName, 20)
+    Devices=make\_set(DeviceName, 20)
 
-&#x20;   by FileName
+    by FileName
 
 | order by Executions desc
 
@@ -1234,13 +1234,13 @@ SecurityEvent
 
 | summarize
 
-&#x20;   Lockouts=count(),
+    Lockouts=count(),
 
-&#x20;   FirstSeen=min(TimeGenerated),
+    FirstSeen=min(TimeGenerated),
 
-&#x20;   LastSeen=max(TimeGenerated)
+    LastSeen=max(TimeGenerated)
 
-&#x20;   by Account, Computer
+    by Account, Computer
 
 | order by Lockouts desc
 
@@ -1270,7 +1270,7 @@ DeviceLogonEvents
 
 | summarize Attempts=count()
 
-&#x20;   by AccountName, RemoteIP, DeviceName
+    by AccountName, RemoteIP, DeviceName
 
 | where Attempts >= 5
 
@@ -1336,7 +1336,7 @@ DeviceProcessEvents
 
 | summarize DailyExecutions=count()
 
-&#x20;   by DeviceName, bin(Timestamp, 1d)
+    by DeviceName, bin(Timestamp, 1d)
 
 ```
 
@@ -1366,23 +1366,23 @@ Aggregation often follows this pattern:
 
 Raw Events
 
-&#x20;   ↓
+    ↓
 
 Group
 
-&#x20;   ↓
+    ↓
 
 Count
 
-&#x20;   ↓
+    ↓
 
 Rank
 
-&#x20;   ↓
+    ↓
 
 Identify Outlier
 
-&#x20;   ↓
+    ↓
 
 Pivot Back to Raw Events
 
@@ -1402,7 +1402,7 @@ DeviceLogonEvents
 
 | summarize Attempts=count()
 
-&#x20;   by RemoteIP
+    by RemoteIP
 
 | order by Attempts desc
 
@@ -1446,15 +1446,15 @@ Example:
 
 10,000 events
 
-&#x20;    ↓
+     ↓
 
 summarize
 
-&#x20;    ↓
+     ↓
 
 5 interesting source IPs
 
-&#x20;    ↓
+     ↓
 
 Detailed investigation
 
@@ -1518,13 +1518,13 @@ DeviceLogonEvents
 
 | summarize
 
-&#x20;   Attempts=count(),
+    Attempts=count(),
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp)
+    LastSeen=max(Timestamp)
 
-&#x20;   by RemoteIP, AccountName, DeviceName
+    by RemoteIP, AccountName, DeviceName
 
 | where Attempts >= 5
 

@@ -338,23 +338,23 @@ A useful workflow:
 
 15 minutes
 
-&#x20;   ↓
+    ↓
 
 No results
 
-&#x20;   ↓
+    ↓
 
 1 hour
 
-&#x20;   ↓
+    ↓
 
 No results
 
-&#x20;   ↓
+    ↓
 
 1 day
 
-&#x20;   ↓
+    ↓
 
 Results
 
@@ -388,7 +388,7 @@ SecurityEvent
 
 | where TimeGenerated >
 
-&#x20;   datetime(2026-08-01 10:00:00)
+    datetime(2026-08-01 10:00:00)
 
 ```
 
@@ -408,11 +408,11 @@ SecurityEvent
 
 | where TimeGenerated between (
 
-&#x20;   datetime(2026-08-01 10:00:00)
+    datetime(2026-08-01 10:00:00)
 
-&#x20;   ..
+    ..
 
-&#x20;   datetime(2026-08-01 11:00:00)
+    datetime(2026-08-01 11:00:00)
 
 )
 
@@ -446,11 +446,11 @@ DeviceProcessEvents
 
 | where Timestamp between (
 
-&#x20;   datetime(2026-08-01 14:00:00)
+    datetime(2026-08-01 14:00:00)
 
-&#x20;   ..
+    ..
 
-&#x20;   datetime(2026-08-01 14:30:00)
+    datetime(2026-08-01 14:30:00)
 
 )
 
@@ -496,11 +496,11 @@ DeviceProcessEvents
 
 | where Timestamp between (
 
-&#x20;   AlertTime - 15m
+    AlertTime - 15m
 
-&#x20;   ..
+    ..
 
-&#x20;   AlertTime + 15m
+    AlertTime + 15m
 
 )
 
@@ -650,7 +650,7 @@ Syslog
 
 | summarize LastRecord=max(TimeGenerated)
 
-&#x20;   by HostName
+    by HostName
 
 | order by LastRecord desc
 
@@ -694,11 +694,11 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp)
+    LastSeen=max(Timestamp)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 ```
 
@@ -724,11 +724,11 @@ Conceptually:
 
 Start Time
 
-&#x20;   ↓
+    ↓
 
 End Time
 
-&#x20;   ↓
+    ↓
 
 Duration
 
@@ -746,11 +746,11 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   FirstSeen=min(Timestamp),
+    FirstSeen=min(Timestamp),
 
-&#x20;   LastSeen=max(Timestamp)
+    LastSeen=max(Timestamp)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 | extend Duration = LastSeen - FirstSeen
 
@@ -782,7 +782,7 @@ SecurityEvent
 
 | summarize Events=count()
 
-&#x20;   by bin(TimeGenerated, 1h)
+    by bin(TimeGenerated, 1h)
 
 | order by TimeGenerated asc
 
@@ -812,7 +812,7 @@ DeviceLogonEvents
 
 | summarize Attempts=count()
 
-&#x20;   by bin(Timestamp, 5m)
+    by bin(Timestamp, 5m)
 
 | order by Timestamp asc
 
@@ -840,7 +840,7 @@ DeviceProcessEvents
 
 | summarize Events=count()
 
-&#x20;   by bin(Timestamp, 1d)
+    by bin(Timestamp, 1d)
 
 | order by Timestamp asc
 
@@ -866,7 +866,7 @@ Syslog
 
 | summarize Events=count()
 
-&#x20;   by bin(TimeGenerated, 1h)
+    by bin(TimeGenerated, 1h)
 
 | order by TimeGenerated asc
 
@@ -896,7 +896,7 @@ SecurityEvent
 
 | summarize FailedLogons=count()
 
-&#x20;   by bin(TimeGenerated, 1h)
+    by bin(TimeGenerated, 1h)
 
 | order by TimeGenerated asc
 
@@ -922,7 +922,7 @@ DeviceLogonEvents
 
 | summarize Attempts=count()
 
-&#x20;   by RemoteIP, bin(Timestamp, 1h)
+    by RemoteIP, bin(Timestamp, 1h)
 
 | order by Timestamp asc
 
@@ -956,7 +956,7 @@ Normal Working Hours
 
 Activity at 03:00
 
-&#x20;       ↓
+        ↓
 
 May deserve additional review
 
@@ -1184,9 +1184,9 @@ DeviceProcessEvents
 
 | where Timestamp between (
 
-&#x20;   LogonTime ..
+    LogonTime ..
 
-&#x20;   LogonTime + 10m
+    LogonTime + 10m
 
 )
 
@@ -1264,11 +1264,11 @@ DeviceLogonEvents
 
 | join (
 
-&#x20;   DeviceProcessEvents
+    DeviceProcessEvents
 
-&#x20;   | where Timestamp > ago(1d)
+    | where Timestamp > ago(1d)
 
-&#x20;   ...
+    ...
 
 )
 
@@ -1496,13 +1496,13 @@ Syslog
 
 | project
 
-&#x20;   TimeGenerated,
+    TimeGenerated,
 
-&#x20;   Ingested,
+    Ingested,
 
-&#x20;   Delay,
+    Delay,
 
-&#x20;   HostName
+    HostName
 
 | order by Delay desc
 
@@ -1528,9 +1528,9 @@ Syslog
 
 | summarize
 
-&#x20;   Oldest=min(TimeGenerated),
+    Oldest=min(TimeGenerated),
 
-&#x20;   Newest=max(TimeGenerated)
+    Newest=max(TimeGenerated)
 
 ```
 
@@ -1606,7 +1606,7 @@ DeviceLogonEvents
 
 | summarize Attempts=count()
 
-&#x20;   by AccountName, RemoteIP, DeviceName
+    by AccountName, RemoteIP, DeviceName
 
 | where Attempts >= 5
 
@@ -1718,23 +1718,23 @@ If no results appear:
 
 Remove the time filter
 
-&#x20;       ↓
+        ↓
 
 Confirm table has data
 
-&#x20;       ↓
+        ↓
 
 Add 7 days
 
-&#x20;       ↓
+        ↓
 
 Add 1 day
 
-&#x20;       ↓
+        ↓
 
 Add 1 hour
 
-&#x20;       ↓
+        ↓
 
 Find the useful range
 
@@ -1822,7 +1822,7 @@ bin()           Group time intervals
 
 ingestion\_time()
 
-&#x20;               Cloud ingestion timestamp where supported
+                Cloud ingestion timestamp where supported
 
 ```
 

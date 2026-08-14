@@ -56,31 +56,31 @@ Use:
 
 Start Broad
 
-&#x20;  ↓
+   ↓
 
 Confirm Table
 
-&#x20;  ↓
+   ↓
 
 Confirm Data Exists
 
-&#x20;  ↓
+   ↓
 
 Check Time Range
 
-&#x20;  ↓
+   ↓
 
 Check Field Names
 
-&#x20;  ↓
+   ↓
 
 Add Filters One at a Time
 
-&#x20;  ↓
+   ↓
 
 Review Output
 
-&#x20;  ↓
+   ↓
 
 Add Aggregation / Detection Logic
 
@@ -900,7 +900,7 @@ SecurityEvent
 
 | summarize FailedAttempts=count()
 
-&#x20;   by Account, IpAddress, Computer
+    by Account, IpAddress, Computer
 
 | where FailedAttempts > 5
 
@@ -928,23 +928,23 @@ Use:
 
 Alert
 
-&#x20;↓
+ ↓
 
 Investigate
 
-&#x20;↓
+ ↓
 
 Identify recurring benign pattern
 
-&#x20;↓
+ ↓
 
 Validate pattern
 
-&#x20;↓
+ ↓
 
 Create narrow exclusion
 
-&#x20;↓
+ ↓
 
 Retest
 
@@ -1014,7 +1014,7 @@ SecurityEvent
 
 | summarize Count=count()
 
-&#x20;   by Account, Computer, IpAddress
+    by Account, Computer, IpAddress
 
 ```
 
@@ -1060,7 +1060,7 @@ SecurityEvent
 
 | summarize Count=count()
 
-&#x20;   by Account, Computer, IpAddress, EventID
+    by Account, Computer, IpAddress, EventID
 
 ```
 
@@ -1266,13 +1266,13 @@ Normalise the output:
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   EventType,
+    EventType,
 
-&#x20;   Detail
+    Detail
 
 ```
 
@@ -1648,23 +1648,23 @@ Use:
 
 Raw data
 
-&#x20;  ↓
+   ↓
 
 Working query
 
-&#x20;  ↓
+   ↓
 
 Expected results
 
-&#x20;  ↓
+   ↓
 
 Known false positives
 
-&#x20;  ↓
+   ↓
 
 Threshold/tuning
 
-&#x20;  ↓
+   ↓
 
 Detection
 
@@ -1762,31 +1762,31 @@ Use:
 
 OBSERVE
 
-&#x20;  ↓
+   ↓
 
 CONFIRM DATA
 
-&#x20;  ↓
+   ↓
 
 REDUCE COMPLEXITY
 
-&#x20;  ↓
+   ↓
 
 TEST ONE CONDITION
 
-&#x20;  ↓
+   ↓
 
 IDENTIFY FAILURE POINT
 
-&#x20;  ↓
+   ↓
 
 FIX
 
-&#x20;  ↓
+   ↓
 
 VALIDATE
 
-&#x20;  ↓
+   ↓
 
 DOCUMENT
 
@@ -1852,13 +1852,13 @@ Then:
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 

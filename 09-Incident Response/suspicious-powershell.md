@@ -82,59 +82,59 @@ Investigation workflow:
 
 PowerShell Alert
 
-&#x20;      ↓
+       ↓
 
 Review Detection
 
-&#x20;      ↓
+       ↓
 
 Identify Device/User
 
-&#x20;      ↓
+       ↓
 
 Inspect Command Line
 
-&#x20;      ↓
+       ↓
 
 Identify Parent Process
 
-&#x20;      ↓
+       ↓
 
 Decode if Required
 
-&#x20;      ↓
+       ↓
 
 Review Child Processes
 
-&#x20;      ↓
+       ↓
 
 Review Network Activity
 
-&#x20;      ↓
+       ↓
 
 Review File Activity
 
-&#x20;      ↓
+       ↓
 
 Review Registry Activity
 
-&#x20;      ↓
+       ↓
 
 Check Persistence
 
-&#x20;      ↓
+       ↓
 
 Scope Environment
 
-&#x20;      ↓
+       ↓
 
 Validate Legitimate Activity
 
-&#x20;      ↓
+       ↓
 
 Classify
 
-&#x20;      ↓
+       ↓
 
 Contain / Tune / Close
 
@@ -322,33 +322,33 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   ProcessCommandLine
+    ProcessCommandLine
 
 ```
 
@@ -528,17 +528,17 @@ DeviceLogonEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   LogonType,
+    LogonType,
 
-&#x20;   RemoteIP
+    RemoteIP
 
 | order by Timestamp asc
 
@@ -574,23 +574,23 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   SHA256
+    SHA256
 
 | order by Timestamp asc
 
@@ -690,7 +690,7 @@ Example:
 
 explorer.exe
 
-&#x20;    ↓
+     ↓
 
 powershell.exe
 
@@ -710,7 +710,7 @@ Another example:
 
 management-agent.exe
 
-&#x20;       ↓
+        ↓
 
 powershell.exe
 
@@ -730,11 +730,11 @@ Another:
 
 document-application.exe
 
-&#x20;       ↓
+        ↓
 
 powershell.exe
 
-&#x20;       ↓
+        ↓
 
 external connection
 
@@ -766,21 +766,21 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessFolderPath,
+    InitiatingProcessFolderPath,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   InitiatingProcessSHA256
+    InitiatingProcessSHA256
 
 | order by Timestamp asc
 
@@ -1002,7 +1002,7 @@ $Encoded = "<BASE64>"
 
 \[System.Text.Encoding]::Unicode.GetString(
 
-&#x20;   \[System.Convert]::FromBase64String($Encoded)
+    \[System.Convert]::FromBase64String($Encoded)
 
 )
 
@@ -1060,11 +1060,11 @@ The investigation goal is:
 
 Decode
 
-&#x20; ↓
+  ↓
 
 Read
 
-&#x20; ↓
+  ↓
 
 Analyse
 
@@ -1080,7 +1080,7 @@ not:
 
 Decode
 
-&#x20; ↓
+  ↓
 
 Execute
 
@@ -1118,19 +1118,19 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessId,
+    InitiatingProcessId,
 
-&#x20;   ProcessId
+    ProcessId
 
 | order by Timestamp asc
 
@@ -1208,31 +1208,31 @@ DeviceNetworkEvents
 
 | where InitiatingProcessFileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine,
+    InitiatingProcessCommandLine,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemotePort,
+    RemotePort,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   Protocol,
+    Protocol,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -1292,15 +1292,15 @@ DeviceNetworkEvents
 
 | summarize
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp),
+    LastSeen = max(Timestamp),
 
-&#x20;   Connections = count()
+    Connections = count()
 
-&#x20;   by DeviceName,
+    by DeviceName,
 
-&#x20;      InitiatingProcessFileName
+       InitiatingProcessFileName
 
 | order by Connections desc
 
@@ -1326,17 +1326,17 @@ DeviceNetworkEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   RemoteIP,
+    RemoteIP,
 
-&#x20;   RemoteUrl,
+    RemoteUrl,
 
-&#x20;   ActionType
+    ActionType
 
 | order by Timestamp asc
 
@@ -1382,19 +1382,19 @@ Conceptually:
 
 PowerShell
 
-&#x20;   ↓
+    ↓
 
 DeviceNetworkEvents
 
-&#x20;   ↓
+    ↓
 
 Remote IP
 
-&#x20;   ↓
+    ↓
 
 Firewall Logs
 
-&#x20;   ↓
+    ↓
 
 Connection Correlation
 
@@ -1428,27 +1428,27 @@ DeviceFileEvents
 
 | where InitiatingProcessFileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256,
+    SHA256,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp asc
 
@@ -1506,17 +1506,17 @@ DeviceFileEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   FolderPath,
+    FolderPath,
 
-&#x20;   SHA256
+    SHA256
 
 | order by Timestamp asc
 
@@ -1536,9 +1536,9 @@ DeviceFileEvents
 
 Get-FileHash `
 
-&#x20;   "C:\\Path\\File.exe" `
+    "C:\\Path\\File.exe" `
 
-&#x20;   -Algorithm SHA256
+    -Algorithm SHA256
 
 ```
 
@@ -1570,27 +1570,27 @@ DeviceRegistryEvents
 
 | where InitiatingProcessFileName in\~ (
 
-&#x20;   "powershell.exe",
+    "powershell.exe",
 
-&#x20;   "pwsh.exe"
+    "pwsh.exe"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp asc
 
@@ -1646,25 +1646,25 @@ DeviceRegistryEvents
 
 | where RegistryKey has\_any (
 
-&#x20;   @"\\CurrentVersion\\Run",
+    @"\\CurrentVersion\\Run",
 
-&#x20;   @"\\CurrentVersion\\RunOnce"
+    @"\\CurrentVersion\\RunOnce"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -1694,9 +1694,9 @@ Get-ScheduledTask |
 
 Select-Object TaskName,
 
-&#x20;             TaskPath,
+              TaskPath,
 
-&#x20;             State
+              State
 
 ```
 
@@ -1714,17 +1714,17 @@ ForEach-Object {
 
 
 
-&#x20;   \[PSCustomObject]@{
+    \[PSCustomObject]@{
 
-&#x20;       TaskName   = $\_.TaskName
+        TaskName   = $\_.TaskName
 
-&#x20;       TaskPath   = $\_.TaskPath
+        TaskPath   = $\_.TaskPath
 
-&#x20;       Executable = ($\_.Actions.Execute -join ", ")
+        Executable = ($\_.Actions.Execute -join ", ")
 
-&#x20;       Arguments  = ($\_.Actions.Arguments -join ", ")
+        Arguments  = ($\_.Actions.Arguments -join ", ")
 
-&#x20;   }
+    }
 
 }
 
@@ -1784,15 +1784,15 @@ Get-CimInstance Win32\_Service |
 
 Select-Object Name,
 
-&#x20;             DisplayName,
+              DisplayName,
 
-&#x20;             State,
+              State,
 
-&#x20;             StartMode,
+              StartMode,
 
-&#x20;             StartName,
+              StartName,
 
-&#x20;             PathName
+              PathName
 
 ```
 
@@ -1848,9 +1848,9 @@ Get-MpPreference |
 
 Select-Object ExclusionPath,
 
-&#x20;             ExclusionProcess,
+              ExclusionProcess,
 
-&#x20;             ExclusionExtension
+              ExclusionExtension
 
 ```
 
@@ -1874,21 +1874,21 @@ DeviceRegistryEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   ActionType,
+    ActionType,
 
-&#x20;   RegistryKey,
+    RegistryKey,
 
-&#x20;   RegistryValueName,
+    RegistryValueName,
 
-&#x20;   RegistryValueData,
+    RegistryValueData,
 
-&#x20;   InitiatingProcessFileName,
+    InitiatingProcessFileName,
 
-&#x20;   InitiatingProcessCommandLine
+    InitiatingProcessCommandLine
 
 | order by Timestamp asc
 
@@ -1962,9 +1962,9 @@ Query:
 
 Get-WinEvent `
 
-&#x20;   -LogName "Microsoft-Windows-PowerShell/Operational" `
+    -LogName "Microsoft-Windows-PowerShell/Operational" `
 
-&#x20;   -MaxEvents 100
+    -MaxEvents 100
 
 ```
 
@@ -1998,15 +1998,15 @@ can provide script-block content.
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName = "Microsoft-Windows-PowerShell/Operational"
+        LogName = "Microsoft-Windows-PowerShell/Operational"
 
-&#x20;       Id      = 4104
+        Id      = 4104
 
-&#x20;   } `
+    } `
 
-&#x20;   -MaxEvents 100
+    -MaxEvents 100
 
 ```
 
@@ -2024,19 +2024,19 @@ Get-WinEvent `
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Microsoft-Windows-PowerShell/Operational"
+        LogName   = "Microsoft-Windows-PowerShell/Operational"
 
-&#x20;       Id        = 4104
+        Id        = 4104
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   } |
+    } |
 
 Where-Object {
 
-&#x20;   $\_.Message -match "EncodedCommand|Invoke-WebRequest|DownloadString|FromBase64String"
+    $\_.Message -match "EncodedCommand|Invoke-WebRequest|DownloadString|FromBase64String"
 
 }
 
@@ -2100,19 +2100,19 @@ may provide process-creation evidence when the required auditing is enabled.
 
 Get-WinEvent `
 
-&#x20;   -FilterHashtable @{
+    -FilterHashtable @{
 
-&#x20;       LogName   = "Security"
+        LogName   = "Security"
 
-&#x20;       Id        = 4688
+        Id        = 4688
 
-&#x20;       StartTime = (Get-Date).AddDays(-1)
+        StartTime = (Get-Date).AddDays(-1)
 
-&#x20;   } |
+    } |
 
 Where-Object {
 
-&#x20;   $\_.Message -match "powershell.exe|pwsh.exe"
+    $\_.Message -match "powershell.exe|pwsh.exe"
 
 }
 
@@ -2172,35 +2172,35 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "whoami",
+    "whoami",
 
-&#x20;   "hostname",
+    "hostname",
 
-&#x20;   "ipconfig",
+    "ipconfig",
 
-&#x20;   "arp -a",
+    "arp -a",
 
-&#x20;   "net user",
+    "net user",
 
-&#x20;   "net localgroup",
+    "net localgroup",
 
-&#x20;   "systeminfo",
+    "systeminfo",
 
-&#x20;   "route print"
+    "route print"
 
 )
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -2382,17 +2382,17 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   FileName,
+    FileName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -2420,13 +2420,13 @@ DeviceProcessEvents
 
 | summarize
 
-&#x20;   Executions = count(),
+    Executions = count(),
 
-&#x20;   FirstSeen = min(Timestamp),
+    FirstSeen = min(Timestamp),
 
-&#x20;   LastSeen = max(Timestamp)
+    LastSeen = max(Timestamp)
 
-&#x20;   by DeviceName
+    by DeviceName
 
 | order by Executions desc
 
@@ -2456,15 +2456,15 @@ DeviceProcessEvents
 
 | project
 
-&#x20;   Timestamp,
+    Timestamp,
 
-&#x20;   DeviceName,
+    DeviceName,
 
-&#x20;   AccountName,
+    AccountName,
 
-&#x20;   ProcessCommandLine,
+    ProcessCommandLine,
 
-&#x20;   InitiatingProcessFileName
+    InitiatingProcessFileName
 
 | order by Timestamp asc
 
@@ -2562,11 +2562,11 @@ A detection might show:
 
 management-agent.exe
 
-&#x20;       ↓
+        ↓
 
 powershell.exe
 
-&#x20;       ↓
+        ↓
 
 \-ExecutionPolicy Bypass
 
@@ -2858,23 +2858,23 @@ Evidence:
 
 Unexpected remote login
 
-&#x20;       ↓
+        ↓
 
 PowerShell
 
-&#x20;       ↓
+        ↓
 
 Encoded command
 
-&#x20;       ↓
+        ↓
 
 External download
 
-&#x20;       ↓
+        ↓
 
 Payload execution
 
-&#x20;       ↓
+        ↓
 
 Persistence
 
@@ -2910,19 +2910,19 @@ Evidence:
 
 Known management agent
 
-&#x20;       ↓
+        ↓
 
 Expected path
 
-&#x20;       ↓
+        ↓
 
 PowerShell Bypass
 
-&#x20;       ↓
+        ↓
 
 Approved configuration script
 
-&#x20;       ↓
+        ↓
 
 No suspicious follow-on activity
 
@@ -2958,15 +2958,15 @@ Evidence:
 
 PowerShell alert
 
-&#x20;     ↓
+      ↓
 
 Command unavailable
 
-&#x20;     ↓
+      ↓
 
 Parent unclear
 
-&#x20;     ↓
+      ↓
 
 Historical telemetry expired
 
@@ -3088,27 +3088,27 @@ Workflow:
 
 Alert Noise
 
-&#x20;   ↓
+    ↓
 
 Investigate
 
-&#x20;   ↓
+    ↓
 
 Confirm Legitimate Activity
 
-&#x20;   ↓
+    ↓
 
 Identify Stable Characteristics
 
-&#x20;   ↓
+    ↓
 
 Create Narrow Exclusion
 
-&#x20;   ↓
+    ↓
 
 Test
 
-&#x20;   ↓
+    ↓
 
 Monitor
 
@@ -3136,19 +3136,19 @@ DeviceProcessEvents
 
 | where ProcessCommandLine has\_any (
 
-&#x20;   "-EncodedCommand",
+    "-EncodedCommand",
 
-&#x20;   "-ExecutionPolicy Bypass",
+    "-ExecutionPolicy Bypass",
 
-&#x20;   "-WindowStyle Hidden",
+    "-WindowStyle Hidden",
 
-&#x20;   "DownloadString",
+    "DownloadString",
 
-&#x20;   "Invoke-WebRequest",
+    "Invoke-WebRequest",
 
-&#x20;   "IEX",
+    "IEX",
 
-&#x20;   "FromBase64String"
+    "FromBase64String"
 
 )
 
@@ -3168,9 +3168,9 @@ For example:
 
 | where not (
 
-&#x20;   InitiatingProcessFileName =\~ "<VALIDATED-PROCESS>"
+    InitiatingProcessFileName =\~ "<VALIDATED-PROCESS>"
 
-&#x20;   and InitiatingProcessFolderPath =\~ "<VALIDATED-PATH>"
+    and InitiatingProcessFolderPath =\~ "<VALIDATED-PATH>"
 
 )
 
@@ -3570,23 +3570,23 @@ A stronger conclusion comes from correlation:
 
 Suspicious Authentication
 
-&#x20;       +
+        +
 
 Suspicious PowerShell
 
-&#x20;       +
+        +
 
 External Communication
 
-&#x20;       +
+        +
 
 Payload Creation
 
-&#x20;       +
+        +
 
 Persistence
 
-&#x20;       =
+        =
 
 Much Stronger Evidence
 

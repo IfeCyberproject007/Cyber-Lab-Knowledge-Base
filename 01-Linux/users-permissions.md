@@ -248,27 +248,27 @@ Conceptually:
 
 Username
 
-&#x20;  :
+   :
 
 Password Placeholder
 
-&#x20;  :
+   :
 
 UID
 
-&#x20;  :
+   :
 
 GID
 
-&#x20;  :
+   :
 
 Description
 
-&#x20;  :
+   :
 
 Home Directory
 
-&#x20;  :
+   :
 
 Login Shell
 
@@ -1982,7 +1982,7 @@ Instead of:
 
 Everyone
 
-&#x20;  ↓
+   ↓
 
 Full Access
 
@@ -1998,7 +1998,7 @@ prefer:
 
 User / Service
 
-&#x20;     ↓
+      ↓
 
 Only Required Permissions
 
@@ -2026,31 +2026,31 @@ When reviewing permissions:
 
 Identify Resource
 
-&#x20;     ↓
+      ↓
 
 Check Owner
 
-&#x20;     ↓
+      ↓
 
 Check Group
 
-&#x20;     ↓
+      ↓
 
 Check Permissions
 
-&#x20;     ↓
+      ↓
 
 Identify Required Users
 
-&#x20;     ↓
+      ↓
 
 Remove Unnecessary Access
 
-&#x20;     ↓
+      ↓
 
 Test
 
-&#x20;     ↓
+      ↓
 
 Document
 

@@ -34,27 +34,27 @@ The playbook then sends an email notification.
 
 Security Telemetry
 
-&#x20;      ↓
+       ↓
 
 Analytics Rule
 
-&#x20;      ↓
+       ↓
 
 Alert
 
-&#x20;      ↓
+       ↓
 
 Sentinel Incident
 
-&#x20;      ↓
+       ↓
 
 Automation Rule
 
-&#x20;      ↓
+       ↓
 
 Logic App Playbook
 
-&#x20;      ↓
+       ↓
 
 Email Notification
 
@@ -70,15 +70,15 @@ This separates:
 
 Detection
 
-&#x20;   ↓
+    ↓
 
 Incident Management
 
-&#x20;   ↓
+    ↓
 
 Automation
 
-&#x20;   ↓
+    ↓
 
 Response Action
 
@@ -122,11 +122,11 @@ Example:
 
 More than 5 failed logons
 
-&#x20;       ↓
+        ↓
 
 Generate Alert
 
-&#x20;       ↓
+        ↓
 
 Create Incident
 
@@ -158,7 +158,7 @@ Example:
 
 High Severity Incident
 
-&#x20;       ↓
+        ↓
 
 Run Playbook
 
@@ -182,7 +182,7 @@ These are also different components.
 
 Automation Rule
 
-&#x20;     =
+      =
 
 Determines when automation should happen
 
@@ -190,7 +190,7 @@ Determines when automation should happen
 
 Playbook
 
-&#x20;     =
+      =
 
 Performs the automated workflow
 
@@ -206,15 +206,15 @@ Example:
 
 Incident Created
 
-&#x20;     ↓
+      ↓
 
 Automation Rule
 
-&#x20;     ↓
+      ↓
 
 Run Playbook
 
-&#x20;     ↓
+      ↓
 
 Send Email
 
@@ -432,15 +432,15 @@ Workflow:
 
 New High Severity Incident
 
-&#x20;         ↓
+          ↓
 
 Automation Rule
 
-&#x20;         ↓
+          ↓
 
 Playbook
 
-&#x20;         ↓
+          ↓
 
 Notification
 
@@ -468,15 +468,15 @@ Example:
 
 Incident Created
 
-&#x20;     ↓
+      ↓
 
 Severity = High
 
-&#x20;     ↓
+      ↓
 
 Analytics Rule = Suspicious PowerShell
 
-&#x20;     ↓
+      ↓
 
 Run Playbook
 
@@ -536,15 +536,15 @@ Example:
 
 Incident Created
 
-&#x20;     ↓
+      ↓
 
 Specific Condition Matched
 
-&#x20;     ↓
+      ↓
 
 Change Severity
 
-&#x20;     ↓
+      ↓
 
 High
 
@@ -576,11 +576,11 @@ Example:
 
 Incident Created
 
-&#x20;     ↓
+      ↓
 
 Automation Rule
 
-&#x20;     ↓
+      ↓
 
 Assign Owner
 
@@ -634,11 +634,11 @@ Example:
 
 Failed Logon Incident
 
-&#x20;      ↓
+       ↓
 
 Automation Rule
 
-&#x20;      ↓
+       ↓
 
 Add Tag:
 
@@ -676,19 +676,19 @@ Example:
 
 Incident Created
 
-&#x20;     ↓
+      ↓
 
 Automation Rule
 
-&#x20;     ↓
+      ↓
 
 Run Playbook
 
-&#x20;     ↓
+      ↓
 
 Logic App
 
-&#x20;     ↓
+      ↓
 
 Send Email
 
@@ -766,19 +766,19 @@ Conceptually:
 
 Logic App
 
-&#x20;   ↓
+    ↓
 
 Managed Identity
 
-&#x20;   ↓
+    ↓
 
 Microsoft Entra ID
 
-&#x20;   ↓
+    ↓
 
 Azure RBAC
 
-&#x20;   ↓
+    ↓
 
 Azure Resource
 
@@ -890,23 +890,23 @@ The lab workflow:
 
 Sentinel Detection
 
-&#x20;      ↓
+       ↓
 
 Alert Generated
 
-&#x20;      ↓
+       ↓
 
 Incident Created
 
-&#x20;      ↓
+       ↓
 
 Automation Rule Triggered
 
-&#x20;      ↓
+       ↓
 
 Logic App Playbook Executed
 
-&#x20;      ↓
+       ↓
 
 Email Sent
 
@@ -938,31 +938,31 @@ Automation should be tested end-to-end.
 
 1\. Generate test security activity
 
-&#x20;           ↓
+            ↓
 
 2\. Confirm telemetry
 
-&#x20;           ↓
+            ↓
 
 3\. Confirm analytics rule match
 
-&#x20;           ↓
+            ↓
 
 4\. Confirm alert
 
-&#x20;           ↓
+            ↓
 
 5\. Confirm incident
 
-&#x20;           ↓
+            ↓
 
 6\. Confirm automation rule
 
-&#x20;           ↓
+            ↓
 
 7\. Confirm playbook execution
 
-&#x20;           ↓
+            ↓
 
 8\. Confirm final action
 
@@ -1188,43 +1188,43 @@ Use:
 
 Did the detection trigger?
 
-&#x20;       |
+        |
 
-&#x20;      YES
+       YES
 
-&#x20;       ↓
+        ↓
 
 Was an incident created?
 
-&#x20;       |
+        |
 
-&#x20;      YES
+       YES
 
-&#x20;       ↓
+        ↓
 
 Did automation run?
 
-&#x20;       |
+        |
 
-&#x20;      YES
+       YES
 
-&#x20;       ↓
+        ↓
 
 Did the playbook start?
 
-&#x20;       |
+        |
 
-&#x20;      YES
+       YES
 
-&#x20;       ↓
+        ↓
 
 Did the Logic App succeed?
 
-&#x20;       |
+        |
 
-&#x20;      YES
+       YES
 
-&#x20;       ↓
+        ↓
 
 Did the final action occur?
 
@@ -1268,7 +1268,7 @@ For example:
 
 Alert
 
-&#x20;  ↓
+   ↓
 
 Automatically disable account
 
@@ -1288,19 +1288,19 @@ A safer initial automation may be:
 
 Alert
 
-&#x20;  ↓
+   ↓
 
 Incident
 
-&#x20;  ↓
+   ↓
 
 Notify Analyst
 
-&#x20;  ↓
+   ↓
 
 Human Validation
 
-&#x20;  ↓
+   ↓
 
 Contain if required
 
@@ -1388,27 +1388,27 @@ Higher-impact actions require stronger detection confidence and appropriate safe
 
 Suspicious Authentication
 
-&#x20;       ↓
+        ↓
 
 Sentinel Incident
 
-&#x20;       ↓
+        ↓
 
 Automation Rule
 
-&#x20;       ↓
+        ↓
 
 Playbook
 
-&#x20;       ↓
+        ↓
 
 Email Security Analyst
 
-&#x20;       ↓
+        ↓
 
 Analyst Investigates
 
-&#x20;       ↓
+        ↓
 
 Response Decision
 
@@ -1436,15 +1436,15 @@ For example:
 
 Sentinel Incident
 
-&#x20;      ↓
+       ↓
 
 Automation Rule
 
-&#x20;      ↓
+       ↓
 
 Logic App
 
-&#x20;      ↓
+       ↓
 
 Connector / Actions
 
