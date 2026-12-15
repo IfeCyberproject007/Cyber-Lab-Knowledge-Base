@@ -79,6 +79,12 @@ remote_webauthn process.
 The positioning of the Force parameter was unusual.
 Successful process termination was not independently verified.
 
+### Supporting Evidence – Microsoft Defender XDR Alert
+
+![Initial Defender XDR Alert](Screenshots/01-initial-alert.png)
+
+*Figure 1: Suspicious PowerShell execution detected by a Microsoft Defender XDR custom detection rule on 11 December 2026.*
+
 ## 5. Process Ancestry Investigation
 
 The following KQL query was used to investigate the process
